@@ -1,0 +1,116 @@
+import API_CONFIG from '../constants/api-config';
+import apiClient from '../utils/request';
+import configureStore from '../store';
+const { store } = configureStore();
+
+export function getListCellSector(body) {
+    var functionName = "getListCellSector";
+    return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName },
+        {
+            headers: {
+                'Accept-Language': store.getState().languageState.code
+            }
+        });
+}
+export function deleteCellSector(id) {
+    var functionName = "deleteCellSector";
+    return apiClient.post(API_CONFIG.REDIRECT_FUN, { functionName, id });
+}
+
+export function uploadCellSectorData(fileCreateRequest,
+    cellCode,
+    technology,
+    sector,
+    antenHightColumn,
+    antenHightLand,
+    frequencyBand,
+    azimuth,
+    mechanicalTilt,
+    electricTilt,
+    antenType,
+    stationHouseCode,
+    provinceId,
+    problem,
+    longitude,
+    latitude) {
+    console.log(cellCode,
+        technology,
+        sector,
+        antenHightColumn,
+        antenHightLand,
+        frequencyBand,
+        azimuth,
+        mechanicalTilt,
+        electricTilt,
+        antenType,
+        stationHouseCode,
+        provinceId,
+        problem);
+    return apiClient.post(API_CONFIG.UP_CELL_SECTOR_DATA, fileCreateRequest, {
+        params: {
+            cellCode,
+            technology,
+            sector,
+            antenHightColumn,
+            antenHightLand,
+            frequencyBand,
+            azimuth,
+            mechanicalTilt,
+            electricTilt,
+            antenType,
+            stationHouseCode,
+            provinceId,
+            problem,
+            longitude,
+            latitude
+        }, headers: {
+            'Accept-Language': store.getState().languageState.code, "Content-Type": "multipart/form-data"
+        }
+    });
+}
+
+export function editCellSectorData(fileCreateRequest,
+    id,
+    cellCode,
+    technology,
+    sector,
+    antenHightColumn,
+    antenHightLand,
+    frequencyBand,
+    azimuth,
+    mechanicalTilt,
+    electricTilt,
+    antenType,
+    stationHouseCode,
+    provinceId,
+    problem,
+    longitude,
+    latitude) {
+    return apiClient.post(API_CONFIG.EDIT_CELL_SECTOR_DATA, fileCreateRequest, {
+        params: {
+            id,
+            cellCode,
+            technology,
+            sector,
+            antenHightColumn,
+            antenHightLand,
+            frequencyBand,
+            azimuth,
+            mechanicalTilt,
+            electricTilt,
+            antenType,
+            stationHouseCode,
+            provinceId,
+            problem,
+            longitude,
+            latitude
+        }, headers: {
+            'Accept-Language': store.getState().languageState.code, "Content-Type": "multipart/form-data"
+        }
+    });
+}
+
+export function approveAndRejectCellSector(body) {
+    var functionName = "updateBrowserCellSector";
+    return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName });
+}
