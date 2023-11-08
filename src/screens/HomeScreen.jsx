@@ -171,7 +171,7 @@ function HomeScreen({ navigation }) {
           </View>
         </View>
         <SizedBox height={50} />
-        <View style={{ flex: 1, flexDirection: 'row', justifyContent: 'space-evenly' }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-evenly' }}>
           <TouchableOpacity style={{ height: sizes.width / 3, width: sizes.width / 3, borderColor: colors.white, borderWidth: 2, borderRadius: 20, justifyContent: 'center', alignItems: 'center', backgroundColor: '#ff8330' }}
             onPress={() => { navigation.navigate('StationHouseScreen') }}
           >
@@ -187,6 +187,24 @@ function HomeScreen({ navigation }) {
               <IconIonicons name={'cellular'} color={colors.white} size={40} style={style.toptext} />
             </View>
             <CText type='bold' size={13} label={languageData.CELL_SECTOR_DATA} color={'white'} style={[style.bottomtext, { flex: 1, justifyContent: 'center', alignItems: 'center' }]} />
+          </TouchableOpacity>
+        </View>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', paddingTop: sizes.width / 9 }}>
+          <TouchableOpacity style={{ height: sizes.width / 3, width: sizes.width / 3, borderColor: colors.white, borderWidth: 2, borderRadius: 20, justifyContent: 'center', alignItems: 'center', backgroundColor: '#ff8330' }}
+            onPress={() => { navigation.navigate('KpiOssScreen') }}
+          >
+            <View style={[style.toptext, { flex: 2, justifyContent: 'center', alignItems: 'center' }]}>
+              <IconMaterialCommunityIcons name={'transmission-tower'} color={colors.white} size={40} />
+            </View>
+            <CText type='bold' size={13} label={languageData.STATION_HOUSE_DATA} color={'white'} style={[style.bottomtext, { flex: 1, justifyContent: 'center', alignItems: 'center' }]} />
+          </TouchableOpacity>
+          <TouchableOpacity style={{ height: sizes.width / 3, width: sizes.width / 3, borderRadius: 20, justifyContent: 'center', alignItems: 'center' }}
+            // onPress={() => { navigation.navigate('CellSectorScreen') }}
+          >
+            <View style={[style.toptext, { flex: 2, justifyContent: 'center', alignItems: 'center' }]}>
+              {/* <IconIonicons name={'cellular'} color={colors.white} size={40} style={style.toptext} /> */}
+            </View>
+            {/* <CText type='bold' size={13} label={languageData.CELL_SECTOR_DATA} color={'white'} style={[style.bottomtext, { flex: 1, justifyContent: 'center', alignItems: 'center' }]} /> */}
           </TouchableOpacity>
         </View>
       </ImageBackground>

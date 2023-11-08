@@ -29,6 +29,7 @@ import Image from 'react-native-image-progress';
 import ProgressBar from 'react-native-progress/Bar.js';
 import FastImage from 'react-native-fast-image';
 import { getLstProvince } from '../store/actions/location.action.js';
+import { FlashList } from '@shopify/flash-list';
 
 var isDay = new Date();
 
@@ -741,7 +742,8 @@ function CellSectorScreen({ navigation, route }) {
                 ? <LoadingIndicator />
 
                 :
-                <FlatList style={{ paddingHorizontal: sizes.padding, flex: 1, paddingHorizontal: 7 }}
+                <FlashList
+                    estimatedItemSize={100}
                     data={cellSectorState.listCellSector}
                     renderItem={({ item }) => {
                         return (

@@ -1,0 +1,12 @@
+import API_CONFIG from '../constants/api-config';
+import apiClient from '../utils/request';
+
+export function getAllCell(body) {
+    var functionName = "getAllCell";
+    return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName });
+} 
+
+export function getCellData(body) {
+    var functionName = "getCellData";
+    return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName });
+} 

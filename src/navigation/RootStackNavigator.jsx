@@ -17,7 +17,9 @@ import {
   AddCellSectorScreen,
   EditCellSectorScreen,
   StationHouseDetailScreen,
-  CellSectorDetailScreen
+  CellSectorDetailScreen,
+  KpiOssScreen,
+  KpiMimoScreen
 } from '../screens';
 import { useSelector } from 'react-redux';
 import MainStackNavigator from './MainStackNavigator.jsx';
@@ -152,6 +154,14 @@ export default function RootStackNavigator() {
                 <RootStack.Screen
                   name="CellSectorDetailScreen"
                   component={CellSectorDetailScreen}
+                />
+                <RootStack.Screen
+                  name="KpiOssScreen"
+                  component={KpiOssScreen}
+                />
+                <RootStack.Screen
+                  name="KpiMimoScreen"
+                  component={KpiMimoScreen}
                 />
               </>
 

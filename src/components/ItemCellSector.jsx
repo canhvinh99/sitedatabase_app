@@ -11,7 +11,7 @@ import {
     Alert, Platform
 } from 'react-native';
 import { colors, sizes } from '../constants/theme.js';
-import React, { useEffect, useState,memo } from 'react';
+import React, { useEffect, useState, memo } from 'react';
 import CText from '../components/Text.jsx';
 import SizedBox from '../components/SizedBox.jsx';
 import Divider from '../components/Divider.jsx';
@@ -486,51 +486,6 @@ const ItemCellSector = ({
                         <CText style={{ flex: 1 }} size={14} color={mappingColorStatus(item.status)}>{mappingStatus(item.status, languageData)}</CText>
                     </View>
                 </View>
-                {/* {(item.approvedBy && item.status == "3") ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' color={mappingColorStatus(item.status)}>{languageData.APPROVE_BY}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} color={mappingColorStatus(item.status)}>{item.approvedBy}</CText>
-                    </View>
-                </View> : null}
-                {(item.approvedDatetime && item.status == "3") ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' color={mappingColorStatus(item.status)}>{languageData.APPROVE_DATETIME}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} color={mappingColorStatus(item.status)}>{item.approvedDatetime}</CText>
-                    </View>
-                </View> : null}
-                {(item.reasonRefuse && item.status == "2") ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' color={colors.red}>{languageData.REASON_REFUSE}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} color={colors.red}>{item.reasonRefuse}</CText>
-                    </View>
-                </View> : null}
-                {(item.rejectBy && item.status == "2") ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' color={mappingColorStatus(item.status)}>{languageData.REJECT_BY}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} color={mappingColorStatus(item.status)}>{item.rejectBy}</CText>
-                    </View>
-                </View> : null}
-                {(item.rejectDatetime && item.status == "2") ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' color={mappingColorStatus(item.status)}>{languageData.REJECT_DATETIME}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} color={mappingColorStatus(item.status)}>{item.rejectDatetime}</CText>
-                    </View>
-                </View> : null} */}
             </View>
             <View style={{ justifyContent: 'space-around' }}>
                 <TouchableOpacity style={{}}

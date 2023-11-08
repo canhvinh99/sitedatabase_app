@@ -172,3 +172,24 @@ export const mappingColorStatus = (status) => {
       return 'Chờ duyệt';
   }
 };
+
+export function convertYMDHMS(str) {
+  var date = new Date(str),
+    year = date.getFullYear(),
+    month = ("0" + (date.getMonth() + 1)).slice(-2),
+    day = ("0" + date.getDate()).slice(-2),
+    hours = ("0" + date.getHours()).slice(-2),
+    minutes = ("0" + date.getMinutes()).slice(-2),
+    seconds = ("0" + date.getSeconds()).slice(-2);
+
+  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+}
+
+export function convertYMD(str) {
+  var date = new Date(str),
+    year = date.getFullYear(),
+    month = ("0" + (date.getMonth() + 1)).slice(-2),
+    day = ("0" + date.getDate()).slice(-2);
+
+  return `${year}-${month}-${day}`;
+}

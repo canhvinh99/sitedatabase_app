@@ -9,6 +9,7 @@ import reportReducer from './report.reducer.js';
 import cellSectorReducer from './cellsector.reducer.js';
 import stationHouseReducer from './stationhouse.reducer.js';
 import cbxReducer from './cbx.reducer.js';
+import kpiReducer from './kpi.reducer.js';
 const rootReducer = {
     authState: authReducer,
     locationState: locationReducer,
@@ -20,6 +21,7 @@ const rootReducer = {
     reportState: reportReducer,
     stationHouseState: stationHouseReducer,
     cellSectorState: cellSectorReducer,
-    cbxState: cbxReducer
+    cbxState: cbxReducer,
+    kpiState : kpiReducer
 };
 export default rootReducer;
