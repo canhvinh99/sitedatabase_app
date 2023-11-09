@@ -49,7 +49,7 @@ function KpiMimoScreen({ navigation, route }) {
         labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
         datasets: [
             {
-                data: [50, 45, (45+70)/2, 70, 55, 80],
+                data: [50, 45, (45 + 70) / 2, 70, 55, 80],
             },
             {
                 data: [12, 34, 23, 12, 43, 2],
@@ -66,7 +66,15 @@ function KpiMimoScreen({ navigation, route }) {
     };
 
     useEffect(() => {
-        onSearchPress();
+        // setInterval(() => { console.log("hi"); onSearchPress() }
+        // ,10000)
+        const interval = setInterval(() => {
+            onSearchPress();
+            console.log("hi");
+        }, 10000);
+
+        // Chúng ta cần xóa interval này khi useEffect bị hủy
+        return () => clearInterval(interval);
     }, []);
 
     const onSearchPress = () => {

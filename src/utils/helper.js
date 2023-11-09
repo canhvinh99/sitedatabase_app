@@ -184,6 +184,17 @@ export function convertYMDHMS(str) {
 
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 }
+export function convertDMYHMS(str) {
+  var date = new Date(str),
+    year = date.getFullYear(),
+    month = ("0" + (date.getMonth() + 1)).slice(-2),
+    day = ("0" + date.getDate()).slice(-2),
+    hours = ("0" + date.getHours()).slice(-2),
+    minutes = ("0" + date.getMinutes()).slice(-2),
+    seconds = ("0" + date.getSeconds()).slice(-2);
+
+  return `${day}-${month}-${year} ${hours}:${minutes}:${seconds}`;
+}
 
 export function convertYMD(str) {
   var date = new Date(str),
@@ -192,4 +203,12 @@ export function convertYMD(str) {
     day = ("0" + date.getDate()).slice(-2);
 
   return `${year}-${month}-${day}`;
+}
+
+function convertToFormattedString(number) {
+  if (Number.isInteger(number)) {
+    return number.toString();
+  } else {
+    return number.toString();
+  }
 }

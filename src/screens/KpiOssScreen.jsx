@@ -52,7 +52,8 @@ function KpiOssScreen({ navigation }) {
             fromDate: convertYMD(fromDate),
             toDate: convertYMD(toDate),
             limitValue: (pageIndex + 1) * PAGE_SIZE,
-            fromRow: 0
+            fromRow: 0,
+            cellName: cellCode
         }
         dispatch(fetchAllCell(body));
     }
@@ -62,7 +63,8 @@ function KpiOssScreen({ navigation }) {
             fromDate: convertYMD(fromDate),
             toDate: convertYMD(toDate),
             limitValue: PAGE_SIZE,
-            fromRow: 0
+            fromRow: 0,
+            cellName: cellCode
         }
         dispatch(fetchAllCell(body));
     }

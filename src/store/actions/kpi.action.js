@@ -1,5 +1,7 @@
+import { processColor } from 'react-native';
 import { getAllCell, getCellData } from '../../services/kpi.service.js';
 import { TYPES } from '../types.js';
+import { convertDMYHMS } from '../../utils/helper.js';
 export const fetchAllCell = (body) => {
     return async (dispatch) => {
         try {
@@ -16,33 +18,83 @@ export const fetchAllCell = (body) => {
         }
     };
 };
+const COLOR_SHOW = ["#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9'];
 
 export const fetchCelLData = (body) => {
     return async (dispatch) => {
         try {
-            dispatch({ type: TYPES.GET_CELL_DATA_KPI });
+            dispatch({ type: TYPES.GET_ALL_CELL_KPI });
             const { data } = await getCellData(body);
-            console.log(JSON.stringify(data));
+            var dataSets = [];
+            const dateArray = [];
             if (data && data.data) {
-                var labels = [];
+                // const intervalMinutes = 15;
+                // let currentDate = new Date(data.fromDateRoot);
+                // while (currentDate <= new Date(data.toDateRoot)) {
+                //     // const formattedDate = convertDMYHMS(currentDate);
+                //     dateArray.push(currentDate);
+                //     currentDate = new Date(currentDate.getTime() + intervalMinutes * 60000);
+                // }
+                dateArray.push(data.fromDateRoot);
                 for (var line in data.data) {
                     if (data.data.hasOwnProperty(line)) {
                         var items = data.data[line];
+                        var values = [];
                         for (var i = 0; i < items.length; i++) {
-                            var collectTimeLabel = items[i].collectTimeLabel;
-                            labels.push(collectTimeLabel);
+                            // var collectTimeLabel = items[i].collectTimeLabel;
+                            values.push({
+                                x: 1, y: items[i].value,
+                                collectTime: items[i].collectTime,
+                                marker: items[i].value + "\n" + items[i].collectTimeLabel
+                            });
+                            dateArray.push(items[i].collectTime);
                         }
+                        values.sort((a, b) => new Date(a.collectTime) - new Date(b.collectTime));
+                        values.forEach((item, index) => {
+                            item.x = index + 1;
+                        });
+                        dataSets.push({
+                            values: values,
+                            label: line,
+                            config: {
+                                lineWidth: 2,
+                                drawValues: true,
+                                circleRadius: 5,
+                                highlightEnabled: true,
+                                drawHighlightIndicators: true,
+                                color: processColor(COLOR_SHOW[dataSets.length]),
+                                drawFilled: true,
+                                valueTextSize: 10,
+                                fillColor: processColor('white'),
+                                fillAlpha: 45,
+                                valueFormatter: "###.###",
+                                circleColor: processColor(COLOR_SHOW[dataSets.length]),
+                            }
+                        });
                     }
                 }
-                console.log("lables nè: " + labels);
             }
-            // if (data && Array.isArray(data)) {
-            //     dispatch({ type: TYPES.GET_CELL_DATA_KPI_SUCCESS, payload: data });
-            // }else{
-            //     dispatch({ type: TYPES.GET_CELL_DATA_KPI_SUCCESS, payload: [] });
-            // }
+            dateArray.push(data.toDateRoot);
+            dateArray.sort((a, b) => new Date(a.collectTime) - new Date(b.collectTime));
+            dataSets.forEach((dataSet) => {
+                // Duyệt qua mỗi phần tử trong dataSet
+                dataSet.values.forEach((dataPoint) => {
+                    // Tìm vị trí của mốc thời gian tương ứng trong dateArray
+
+                    const index = dateArray.findIndex((date) => date == dataPoint.collectTime);
+                    if (index !== -1) {
+                        dataPoint.x = index;
+                    }
+                });
+            });
+            if (Array.isArray(dataSets)) {
+                dispatch({ type: TYPES.GET_KPI_MIMO_CHART_SUCCESS, payload: { dataSets, dateArray } });
+            }
         } catch (e) {
+            throw e;
             // dispatch({ type: TYPES.GET_CELL_DATA_KPI_SUCCESS, payload: [] });
         }
     };
 };
+
+

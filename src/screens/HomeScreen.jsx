@@ -19,6 +19,7 @@ import authActions from '../store/actions/auth.action.js';
 import { TYPES } from '../store/types.js';
 import CText from '../components/Text.jsx';
 import Icon from 'react-native-vector-icons/Feather';
+import IconAntDesign from 'react-native-vector-icons/AntDesign';
 import IconMaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import IconFontAwesome from 'react-native-vector-icons/FontAwesome';
 import IconEntypo from 'react-native-vector-icons/Entypo';
@@ -32,6 +33,8 @@ import { LA } from '../store/la.js';
 import { getLstProvince } from '../store/actions/location.action.js';
 import VersionCheck from 'react-native-version-check';
 import { Linking } from 'react-native';
+import { Icons } from '../components/Icon.jsx';
+import ItemFunction from '../components/ItemFunction.jsx';
 
 var isDay = new Date();
 function HomeScreen({ navigation }) {
@@ -49,23 +52,6 @@ function HomeScreen({ navigation }) {
   useEffect(() => {
     dispatch(getLstProvince());
     dispatch({ type: TYPES.RE_SET_LANGUAGE });
-    // VersionCheck.getLatestVersion({
-    //   provider: Platform.OS == 'android' ? 'playStore' : 'appStore'
-    // })
-    //   .then(latestVersion => {
-    //     if (latestVersion != VersionCheck.getCurrentVersion()) {
-    //       Alert.alert(languageData.NOTIFICATION, languageData.UPDATE_APP, [
-    //         {
-    //           text: languageData.UPDATE,
-    //           onPress: async () => {
-    //             await AsyncStorage.removeItem('token');
-    //             dispatch(authActions.logOut());
-    //             Platform.OS == 'android' ? Linking.openURL('https://play.google.com/store/apps/details?id=com.sitedatabase&pli=1') : Linking.openURL('https://apps.apple.com/us/app/sitedatabase/id6449591156') ;
-    //           },
-    //         }
-    //       ]);
-    //     }
-    //   });
     VersionCheck.needUpdate()
       .then(async res => {
         console.log(res.isNeeded);    // true
@@ -94,6 +80,13 @@ function HomeScreen({ navigation }) {
       code: 'la', name: "ພາສາລາວ", data: LA, flag: icons.laos
     },
   ];
+
+  const listFunction = [
+    { iconName: 'transmission-tower', iconType: Icons.MaterialCommunityIcons, label: languageData.STATION_HOUSE_DATA, screenName: 'StationHouseScreen' },
+    { iconName: 'cellular', iconType: Icons.Ionicons, label: languageData.CELL_SECTOR_DATA, screenName: 'CellSectorScreen' },
+    { iconName: 'linechart', iconType: Icons.AntDesign, label: "HÍ", screenName: 'KpiOssScreen' }
+  ];
+
   return (
     <Container style={style.container}>
       <TopNavigation
@@ -171,42 +164,17 @@ function HomeScreen({ navigation }) {
           </View>
         </View>
         <SizedBox height={50} />
-        <View style={{ flexDirection: 'row', justifyContent: 'space-evenly' }}>
-          <TouchableOpacity style={{ height: sizes.width / 3, width: sizes.width / 3, borderColor: colors.white, borderWidth: 2, borderRadius: 20, justifyContent: 'center', alignItems: 'center', backgroundColor: '#ff8330' }}
-            onPress={() => { navigation.navigate('StationHouseScreen') }}
-          >
-            <View style={[style.toptext, { flex: 2, justifyContent: 'center', alignItems: 'center' }]}>
-              <IconMaterialCommunityIcons name={'transmission-tower'} color={colors.white} size={40} />
-            </View>
-            <CText type='bold' size={13} label={languageData.STATION_HOUSE_DATA} color={'white'} style={[style.bottomtext, { flex: 1, justifyContent: 'center', alignItems: 'center' }]} />
-          </TouchableOpacity>
-          <TouchableOpacity style={{ height: sizes.width / 3, width: sizes.width / 3, borderColor: colors.white, borderWidth: 2, borderRadius: 20, justifyContent: 'center', alignItems: 'center', backgroundColor: '#ff8330' }}
-            onPress={() => { navigation.navigate('CellSectorScreen') }}
-          >
-            <View style={[style.toptext, { flex: 2, justifyContent: 'center', alignItems: 'center' }]}>
-              <IconIonicons name={'cellular'} color={colors.white} size={40} style={style.toptext} />
-            </View>
-            <CText type='bold' size={13} label={languageData.CELL_SECTOR_DATA} color={'white'} style={[style.bottomtext, { flex: 1, justifyContent: 'center', alignItems: 'center' }]} />
-          </TouchableOpacity>
-        </View>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', paddingTop: sizes.width / 9 }}>
-          <TouchableOpacity style={{ height: sizes.width / 3, width: sizes.width / 3, borderColor: colors.white, borderWidth: 2, borderRadius: 20, justifyContent: 'center', alignItems: 'center', backgroundColor: '#ff8330' }}
-            onPress={() => { navigation.navigate('KpiOssScreen') }}
-          >
-            <View style={[style.toptext, { flex: 2, justifyContent: 'center', alignItems: 'center' }]}>
-              <IconMaterialCommunityIcons name={'transmission-tower'} color={colors.white} size={40} />
-            </View>
-            <CText type='bold' size={13} label={languageData.STATION_HOUSE_DATA} color={'white'} style={[style.bottomtext, { flex: 1, justifyContent: 'center', alignItems: 'center' }]} />
-          </TouchableOpacity>
-          <TouchableOpacity style={{ height: sizes.width / 3, width: sizes.width / 3, borderRadius: 20, justifyContent: 'center', alignItems: 'center' }}
-            // onPress={() => { navigation.navigate('CellSectorScreen') }}
-          >
-            <View style={[style.toptext, { flex: 2, justifyContent: 'center', alignItems: 'center' }]}>
-              {/* <IconIonicons name={'cellular'} color={colors.white} size={40} style={style.toptext} /> */}
-            </View>
-            {/* <CText type='bold' size={13} label={languageData.CELL_SECTOR_DATA} color={'white'} style={[style.bottomtext, { flex: 1, justifyContent: 'center', alignItems: 'center' }]} /> */}
-          </TouchableOpacity>
-        </View>
+        <FlatList
+          contentContainerStyle={{  }}
+          columnWrapperStyle={{ justifyContent: 'space-around' }}
+          // stickyHeaderIndices={[1]}
+          data={listFunction}
+          numColumns={2}
+          renderItem={({ item, index }) => { return <ItemFunction item={item} index={index} /> }}
+          keyExtractor={(item, index) => {
+            return item.screenName;
+          }}
+        />
       </ImageBackground>
       <Modal animationType='slide' transparent={true} visible={visibleModalLang}>
         <View style={style.modalContainer}>
