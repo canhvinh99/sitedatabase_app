@@ -3,6 +3,8 @@ import { TYPES } from '../types.js';
 const initState = {
     loading: false,
     loadingMore: false,
+    loadingCbx: false,
+    listFilterCellName: [],
     kpiMimoChartData: [],
     rangeX: [],
     listKpiOss: [],
@@ -40,6 +42,17 @@ const kpiReducer = (state = initState, { type, payload }) => {
                 rangeX: [],
                 errorMessage: payload.message,
                 loading: false
+            };
+        case TYPES.GET_FILTER_CELL_NAME:
+            return {
+                ...state,
+                loadingCbx: true
+            };
+        case TYPES.GET_FILTER_CELL_NAME_SUCCESS:
+            return {
+                ...state,
+                listFilterCellName: payload,
+                loadingCbx: false
             };
         default:
             return state;

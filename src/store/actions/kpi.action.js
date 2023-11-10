@@ -1,5 +1,5 @@
 import { processColor } from 'react-native';
-import { getAllCell, getCellData } from '../../services/kpi.service.js';
+import { filterCellName, getAllCell, getCellData } from '../../services/kpi.service.js';
 import { TYPES } from '../types.js';
 import { convertDMYHMS } from '../../utils/helper.js';
 export const fetchAllCell = (body) => {
@@ -95,6 +95,23 @@ export const fetchCelLData = (body) => {
             dispatch({ type: TYPES.GET_KPI_MIMO_CHART_FAIL, payload: { message: data } });
             throw e;
             // dispatch({ type: TYPES.GET_CELL_DATA_KPI_SUCCESS, payload: [] });
+        }
+    };
+};
+
+export const fetchFilterCellName = (body) => {
+    return async (dispatch) => {
+        try {
+            dispatch({ type: TYPES.GET_FILTER_CELL_NAME });
+            const { data } = await filterCellName(body);
+            if (data && Array.isArray(data)) {
+                dispatch({ type: TYPES.GET_FILTER_CELL_NAME_SUCCESS, payload: data });
+            } else {
+                dispatch({ type: TYPES.GET_FILTER_CELL_NAME_SUCCESS, payload: [] });
+            }
+        } catch (e) {
+            dispatch({ type: TYPES.GET_FILTER_CELL_NAME_SUCCESS, payload: [] });
+            throw e;
         }
     };
 };

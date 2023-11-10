@@ -10,9 +10,12 @@ import _ from 'lodash';
 import { LineChart } from 'react-native-charts-wrapper';
 import { useSelector } from 'react-redux';
 import CText from './Text';
+import languageReducer from '../store/reducers/language.reducer';
 
 const KpiMimoChart = () => {
     const kpiState = useSelector((state) => state.kpiState);
+    const { languageData, code, name, flag } = useSelector((state) => state.languageState);
+
     const [chartData, setChartData] = useState({
         data: {},
         legend: {
@@ -39,7 +42,7 @@ const KpiMimoChart = () => {
         selectedEntry: "",
         yAxis: { left: { axisMaximum: 100 }, right: { enabled: false } },
         xAxis: {
-            valueFormatter: ['ALo', 'em à', 'anh đây'],
+            valueFormatter: ['ALo', 'Blo', 'Clo'],
             granularityEnabled: true,
             granularity: 1,
             axisMaximum: 3,
@@ -79,7 +82,7 @@ const KpiMimoChart = () => {
                         ? <LineChart
                             style={styles.chart}
                             data={chartData.data}
-                            chartDescription={{ text: 'KPI CHART', textSize: 14 }}
+                            chartDescription={{ text: languageData.KPI_MIMO_CHART, textSize: 14 }}
                             legend={chartData.legend}
                             marker={chartData.marker}
                             borderWidth={1}

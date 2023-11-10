@@ -203,5 +203,19 @@ export const LA = {
   HYBIRD: "ປະສົມ",
   TERRANIN: "ພູມສັນຖານ",
   VIEW_MODE: "ໂໝດເບິ່ງ",
-  CELL_PEAK_HOUR_KPI_MIMO: "KPI MIMO ການຄຸ້ມຄອງຄຸນນະພາບເຄືອຂ່າຍ"
+  CELL_PEAK_HOUR_KPI_MIMO: "KPI MIMO",
+  KPI_MIMO_CHART: "ຕາຕະລາງ KPI MIMO",
+  SEARCH_OPTION: "ທາງເລືອກຄົ້ນຫາ",
+  DEFAULT: "ຄ່າເລີ່ມຕົ້ນ",
+  REFRESH_TIME: "ເວລາໂຫຼດຂໍ້ມູນຄືນໃໝ່",
+  TO_DAY: "ມື້ນີ້",
+  ONE_DAY_AGO: "1 ມື້ກ່ອນ",
+  THREE_DAYS_AGO: "3 ມື້ກ່ອນ",
+  SEVEN_DAYS_AGO:"7 ມື້ກ່ອນ",
+  TEN_SECONDS:"10 ວິນາທີ",
+  THIRTY_SECONDS: "30 ວິນາທີ",
+  ONE_MIN:"1 ນາທີ",
+  FIVE_MINS: "5 ນາທີ",
+  TEN_MINS:"10 ນາທີ",
+  FIFTEEN_MINS: "15 ນາທີ"
 };

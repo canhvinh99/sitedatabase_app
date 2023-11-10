@@ -212,3 +212,17 @@ function convertToFormattedString(number) {
     return number.toString();
   }
 }
+
+export const formatMiniTime = (seconds) => {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const remainingSeconds = seconds % 60;
+
+  const formatNumber = (number) => (number < 10 ? `0${number}` : `${number}`);
+
+  const formattedHours = formatNumber(hours);
+  const formattedMinutes = formatNumber(minutes);
+  const formattedSeconds = formatNumber(remainingSeconds);
+
+  return `${formattedMinutes}:${formattedSeconds}`;
+};

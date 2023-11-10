@@ -202,5 +202,19 @@ export const EN = {
   HYBIRD: "Hybird",
   TERRANIN: "Terranin",
   VIEW_MODE: "View mode",
-  CELL_PEAK_HOUR_KPI_MIMO: "KPI MIMO network quality management"
+  CELL_PEAK_HOUR_KPI_MIMO: "KPI MIMO",
+  KPI_MIMO_CHART: "KPI MIMO chart",
+  SEARCH_OPTION: "Search option",
+  DEFAULT: "Default",
+  REFRESH_TIME: "Refresh time",
+  TO_DAY:"To day",
+  ONE_DAY_AGO:"1 day ago",
+  THREE_DAYS_AGO:"3 days ago",
+  SEVEN_DAYS_AGO:"7 days ago",
+  TEN_SECONDS:"10 seconds",
+  THIRTY_SECONDS:"30 seconds",
+  ONE_MIN:"1 minute",
+  FIVE_MINS:"5 minutes",
+  TEN_MINS:"10 minutes",
+  FIFTEEN_MINS:"15 minutes"
 };

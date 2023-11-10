@@ -11,7 +11,7 @@ import Container from '../components/Container.jsx';
 import TopNavigation from '../components/TopNavigation.jsx';
 import TopNavigationIcon from '../components/TopNavigationIcon.jsx';
 import Divider from '../components/Divider.jsx';
-import { convert, convertYMD } from '../utils/helper.js';
+import { changealias, convert, convertYMD } from '../utils/helper.js';
 import { useSelector, useDispatch } from 'react-redux';
 import Combobox from '../components/Combobox.jsx';
 import Icon from 'react-native-vector-icons/Feather';
@@ -21,10 +21,13 @@ import DatePicker from 'react-native-date-picker';
 import { FlashList } from '@shopify/flash-list';
 import SizedBox from '../components/SizedBox.jsx';
 import { getAllCell } from '../services/kpi.service.js';
-import { fetchAllCell } from '../store/actions/kpi.action.js';
+import { fetchAllCell, fetchFilterCellName } from '../store/actions/kpi.action.js';
 import Button from '../components/Button.jsx';
 import ItemKpiOss from '../components/ItemKpiOss.jsx';
 import { useEffect } from 'react';
+import SelectDropdown from 'react-native-select-dropdown';
+import { useRef } from 'react';
+import LoadingIndicator from '../components/LoadingIndicator.jsx';
 
 var isDay = new Date();
 const PAGE_SIZE = 10;
@@ -34,17 +37,31 @@ function KpiOssScreen({ navigation }) {
     const kpiState = useSelector((state) => state.kpiState);
     const [cellCode, setCellCode] = useState();
     const [showSearchTab, setShowSearchTab] = useState(true);
-    const [fromDate, setFromDate] = useState(new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate() - 6));
+    const [fromDate, setFromDate] = useState(new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate() - 1));
     const [toDate, setToDate] = useState(isDay);
     const [fromDateOpen, setFromDateOpen] = useState(false);
     const [toDateOpen, setToDateOpen] = useState(false);
     const [pageIndex, setPageIndex] = useState(1);
+    const dropdownRef = useRef({});
+    const [filter, setFilter] = useState();
+    const [cbxCellName, setCbxCellName] = useState(kpiState.listFilterCellName);
 
     useEffect(() => {
-        onSearchPress();
-    }, []);
+        dispatch(fetchFilterCellName({}));
+    }, [filter]);
+    useEffect(() => {
+        setCbxCellName(kpiState.listFilterCellName);
+    }, [kpiState.loadingCbx]);
+    const onSearchCellName = (value) => {
+        const current = kpiState.listFilterCellName.filter((item) => {
+            return changealias(item).toLowerCase().includes(changealias(value).toLowerCase())
+        });
+        setCellCode(value);
+        setCbxCellName(current);
+    };
 
     const onEndReached = () => {
+        console.log('reach');
         if (kpiState.listKpiOss.length > 0) {
             setPageIndex(pageIndex + 1)
         }
@@ -113,13 +130,60 @@ function KpiOssScreen({ navigation }) {
                             label={languageData.CELL_CODE + ":"}
                         />
                     </View>
-                    <Input
-                        style={styles.rightRow}
-                        value={cellCode}
-                        onChangeText={setCellCode}
-                        placeholder={languageData.CELL_CODE}
-                        placeholderTextColor={colors.gray}
-                    // ref={inputRef}
+                    <SelectDropdown
+                        ref={dropdownRef}
+                        data={cbxCellName}
+                        // onFocus={() => { dispatch(fetchFilterCellName({})); }}
+                        // defaultValueByIndex={1}
+                        defaultValue={cellCode}
+                        onSelect={(item, index) => {
+                            setCellCode(item);
+                        }}
+                        defaultButtonText={cellCode ? cellCode : languageData.DEFAULT}
+                        buttonTextAfterSelection={(selectedItem, index) => {
+                            return selectedItem;
+                        }}
+                        rowTextForSelection={(item, index) => {
+                            return item;
+                        }}
+                        buttonStyle={[styles.rightRow, {
+                            backgroundColor: colors.lightGray,
+                            borderRadius: 30,
+                            alignItems: 'center',
+                            height: 40
+                        }]}
+                        buttonTextStyle={{
+                            fontFamily: 'HelveticaNeue',
+                            color: colors.black,
+                            fontSize: 14,
+                            textAlign: 'left',
+                            marginLeft: 3,
+                            opacity: cellCode ? 1 : 0.4
+                        }}
+                        renderDropdownIcon={isOpened => {
+                            return <TouchableOpacity onPress={() => {
+                                dropdownRef.current.reset(), setCellCode()
+                            }}>
+                                <IconIonicons name={'refresh'} color={'green'} size={23} />
+                            </TouchableOpacity>
+                        }}
+                        dropdownIconPosition={'right'}
+                        // dropdownStyle={styles.dropdown1DropdownStyle}
+                        rowStyle={{ backgroundColor: colors.white }}
+                        rowTextStyle={styles.dropdown1RowTxtStyle}
+                        // selectedRowStyle={{ backgroundColor: '#FFE4E1' }}
+                        search
+                        searchInputStyle={styles.dropdown1searchInputStyleStyle}
+                        searchPlaceHolder={languageData.TYPE}
+                        searchPlaceHolderColor={'darkgrey'}
+                        renderSearchInputLeftIcon={() => {
+                            return <TouchableOpacity onPress={() => { dispatch(fetchFilterCellName({})) }}>
+                                {kpiState.loadingCbx ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
+                            </TouchableOpacity>
+                        }}
+                        onChangeSearchInputText={(value) => {
+                            onSearchCellName(value);
+                        }}
                     />
                 </View>
                 <View style={{ alignItems: 'center', marginVertical: 5 }}>
@@ -151,7 +215,7 @@ function KpiOssScreen({ navigation }) {
                     );
                 }}
                 keyExtractor={(item) => item.cellName}
-                onEndReachedThreshold={0.5}
+                onEndReachedThreshold={0.6}
                 onEndReached={onEndReached}
                 ListEmptyComponent={
                     <Container center>
@@ -229,6 +293,12 @@ const styles = StyleSheet.create({
     },
     rightRow: {
         flex: 2
+    },
+    dropdown1RowTxtStyle: {
+        fontFamily: 'HelveticaNeue-Medium',
+        color: colors.black,
+        fontSize: 13,
+        textAlign: 'left'
     },
 });
 

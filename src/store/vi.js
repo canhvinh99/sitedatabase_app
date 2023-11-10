@@ -207,6 +207,20 @@ export const VI = {
     HYBIRD: "Tổng hợp",
     TERRANIN: "Địa hình",
     VIEW_MODE: "Chế độ xem",
-    CELL_PEAK_HOUR_KPI_MIMO: "Quản lý chất lượng mạng KPI MIMO"
+    CELL_PEAK_HOUR_KPI_MIMO: "KPI MIMO",
+    KPI_MIMO_CHART: "Biểu đồ KPI MIMO",
+    SEARCH_OPTION: "Tìm kiếm theo",
+    DEFAULT: "Mặc định",
+    REFRESH_TIME: "Thời gian cập nhật",
+    TO_DAY:"Hôm nay",
+    ONE_DAY_AGO:"1 ngày trước",
+    THREE_DAYS_AGO:"3 ngày trước",
+    SEVEN_DAYS_AGO:"1 ngày trước",
+    TEN_SECONDS:"10 giây",
+    THIRTY_SECONDS:"30 giây",
+    ONE_MIN:"1 phút",
+    FIVE_MINS:"5 phút",
+    TEN_MINS:"10 phút",
+    FIFTEEN_MINS:"15 phút"
   };
   
