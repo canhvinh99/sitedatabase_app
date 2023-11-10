@@ -201,5 +201,6 @@ export const EN = {
   SATELLITE: "Satellite",
   HYBIRD: "Hybird",
   TERRANIN: "Terranin",
-  VIEW_MODE: "View mode"
+  VIEW_MODE: "View mode",
+  CELL_PEAK_HOUR_KPI_MIMO: "KPI MIMO network quality management"
 };

@@ -27,6 +27,7 @@ import ItemKpiOss from '../components/ItemKpiOss.jsx';
 import { useEffect } from 'react';
 import { Dimensions } from 'react-native';
 import KpiMimoChart from '../components/KpiMimoChart.jsx';
+import { useRef } from 'react';
 
 var isDay = new Date();
 const PAGE_SIZE = 10;
@@ -39,23 +40,16 @@ function KpiMimoScreen({ navigation, route }) {
     const [showSearchTab, setShowSearchTab] = useState(true);
     const [fromDate, setFromDate] = useState(new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate()));
     const [toDate, setToDate] = useState(isDay);
+    const fromDateRef = useRef(fromDate);
+    const toDateRef = useRef(toDate);
     const [fromDateOpen, setFromDateOpen] = useState(false);
     const [toDateOpen, setToDateOpen] = useState(false);
     const [pageIndex, setPageIndex] = useState(1);
 
-    const screenWidth = Dimensions.get('window').width;
-
-    const data = {
-        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-        datasets: [
-            {
-                data: [50, 45, (45 + 70) / 2, 70, 55, 80],
-            },
-            {
-                data: [12, 34, 23, 12, 43, 2],
-            },
-        ],
-    };
+    useEffect(() => {
+        fromDateRef.current = fromDate;
+        toDateRef.current = toDate;
+    }, [fromDate, toDate]);
 
     const chartConfig = {
         backgroundGradientFrom: '#ffffff',
@@ -66,22 +60,21 @@ function KpiMimoScreen({ navigation, route }) {
     };
 
     useEffect(() => {
-        // setInterval(() => { console.log("hi"); onSearchPress() }
-        // ,10000)
         const interval = setInterval(() => {
             onSearchPress();
-            console.log("hi");
         }, 10000);
-
-        // Chúng ta cần xóa interval này khi useEffect bị hủy
         return () => clearInterval(interval);
+    }, []);
+
+    useEffect(() => {
+        onSearchPress();
     }, []);
 
     const onSearchPress = () => {
         setPageIndex(1);
         var body = {
-            fromDate: convertYMDHMS(fromDate),
-            toDate: convertYMDHMS(toDate),
+            fromDate: convertYMDHMS(fromDateRef.current),
+            toDate: convertYMDHMS(toDateRef.current),
             cellName: props.cellName ? props.cellName : '',
         }
         dispatch(fetchCelLData(body));
@@ -149,16 +142,6 @@ function KpiMimoScreen({ navigation, route }) {
                     />
                 </View>
             </View>
-
-            <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }} onPress={() => setShowSearchTab(!showSearchTab)}>
-                <CText numberOfLines={4} size={10} type={'bold'} style={{ marginHorizontal: 20, flex: 1, textAlign: 'left' }}>{languageData.SEARCH_RESULT + " (" + kpiState.listKpiOss.length + ')'}</CText>
-                {
-                    showSearchTab
-                        ? <Icon name={"chevron-down"} size={28} color={colors.black} />
-                        : <Icon name={"chevron-up"} size={28} color={colors.black} />
-                }
-                <CText numberOfLines={4} size={10} type={'bold'} style={{ marginHorizontal: 20, flex: 1, textAlign: 'right' }}></CText>
-            </TouchableOpacity>
             <Divider />
             <KpiMimoChart />
             <DatePicker

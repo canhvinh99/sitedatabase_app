@@ -202,5 +202,6 @@ export const LA = {
   SATELLITE: "ດາວທຽມ",
   HYBIRD: "ປະສົມ",
   TERRANIN: "ພູມສັນຖານ",
-  VIEW_MODE: "ໂໝດເບິ່ງ"
+  VIEW_MODE: "ໂໝດເບິ່ງ",
+  CELL_PEAK_HOUR_KPI_MIMO: "KPI MIMO ການຄຸ້ມຄອງຄຸນນະພາບເຄືອຂ່າຍ"
 };

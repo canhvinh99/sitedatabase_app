@@ -4,9 +4,10 @@ const initState = {
     loading: false,
     loadingMore: false,
     kpiMimoChartData: [],
-    rangeX:[],
+    rangeX: [],
     listKpiOss: [],
-    listKpiMimo: []
+    listKpiMimo: [],
+    errorMessage: null
 };
 
 const kpiReducer = (state = initState, { type, payload }) => {
@@ -14,12 +15,14 @@ const kpiReducer = (state = initState, { type, payload }) => {
         case TYPES.GET_ALL_CELL_KPI:
             return {
                 ...state,
+                errorMessage: null,
                 loading: true
             };
         case TYPES.GET_ALL_CELL_KPI_SUCCESS:
             return {
                 ...state,
                 listKpiOss: payload,
+                errorMessage: null,
                 loading: false
             };
         case TYPES.GET_KPI_MIMO_CHART_SUCCESS:
@@ -27,6 +30,15 @@ const kpiReducer = (state = initState, { type, payload }) => {
                 ...state,
                 kpiMimoChartData: payload.dataSets,
                 rangeX: payload.dateArray,
+                errorMessage: null,
+                loading: false
+            };
+        case TYPES.GET_KPI_MIMO_CHART_FAIL:
+            return {
+                ...state,
+                kpiMimoChartData: [],
+                rangeX: [],
+                errorMessage: payload.message,
                 loading: false
             };
         default:

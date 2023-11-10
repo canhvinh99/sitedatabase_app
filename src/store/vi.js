@@ -206,6 +206,7 @@ export const VI = {
     SATELLITE: "Vệ tinh",
     HYBIRD: "Tổng hợp",
     TERRANIN: "Địa hình",
-    VIEW_MODE: "Chế độ xem"
+    VIEW_MODE: "Chế độ xem",
+    CELL_PEAK_HOUR_KPI_MIMO: "Quản lý chất lượng mạng KPI MIMO"
   };
   

@@ -84,7 +84,8 @@ function HomeScreen({ navigation }) {
   const listFunction = [
     { iconName: 'transmission-tower', iconType: Icons.MaterialCommunityIcons, label: languageData.STATION_HOUSE_DATA, screenName: 'StationHouseScreen' },
     { iconName: 'cellular', iconType: Icons.Ionicons, label: languageData.CELL_SECTOR_DATA, screenName: 'CellSectorScreen' },
-    { iconName: 'linechart', iconType: Icons.AntDesign, label: "HÍ", screenName: 'KpiOssScreen' }
+    { iconName: 'linechart', iconType: Icons.AntDesign, label: languageData.CELL_PEAK_HOUR_KPI_MIMO, screenName: 'KpiOssScreen' },
+    { iconName: 'linechart', iconType: Icons.AntDesign, label: "HÍ", screenName: 'KpiOssScreen', hide: true }
   ];
 
   return (
@@ -166,7 +167,7 @@ function HomeScreen({ navigation }) {
         <SizedBox height={50} />
         <FlatList
           contentContainerStyle={{  }}
-          columnWrapperStyle={{ justifyContent: 'space-around' }}
+          columnWrapperStyle={{ justifyContent: 'space-around', alignItems: 'center' }}
           // stickyHeaderIndices={[1]}
           data={listFunction}
           numColumns={2}

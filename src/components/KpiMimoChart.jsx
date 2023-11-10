@@ -9,6 +9,7 @@ import update from 'immutability-helper';
 import _ from 'lodash';
 import { LineChart } from 'react-native-charts-wrapper';
 import { useSelector } from 'react-redux';
+import CText from './Text';
 
 const KpiMimoChart = () => {
     const kpiState = useSelector((state) => state.kpiState);
@@ -38,7 +39,7 @@ const KpiMimoChart = () => {
         selectedEntry: "",
         yAxis: { left: { axisMaximum: 100 }, right: { enabled: false } },
         xAxis: {
-            valueFormatter: ['ALo','em à','anh đây'],
+            valueFormatter: ['ALo', 'em à', 'anh đây'],
             granularityEnabled: true,
             granularity: 1,
             axisMaximum: 3,
@@ -46,11 +47,10 @@ const KpiMimoChart = () => {
             // centerAxisLabels: true,
             labelCount: 10,
             position: "BOTTOM",
-            yOffset:10,
+            yOffset: 10,
             labelRotationAngle: -45
         },
     });
-    // console.log(kpiState.rangeX);
     useEffect(() => {
         const size = 80;
         setChartData(
@@ -60,10 +60,11 @@ const KpiMimoChart = () => {
                         dataSets: [...kpiState.kpiMimoChartData],
                     },
                 },
-                xAxis:{
+                xAxis: {
                     $set: {
-                        valueFormatter: [...kpiState.rangeX],
-                        axisMaximum: kpiState.rangeX.length
+                        ...chartData.xAxis,
+                        valueFormatter: kpiState.rangeX ? [...kpiState.rangeX] : [1, 2, 3],
+                        axisMaximum: kpiState.rangeX ? kpiState.rangeX.length : 3
                     },
                 }
             })
@@ -73,21 +74,26 @@ const KpiMimoChart = () => {
     return (
         <View style={styles.container}>
             <View style={styles.chartContainer}>
-                <LineChart
-                    style={styles.chart}
-                    data={chartData.data}
-                    chartDescription={{ text: 'KPI CHART',textSize: 14 }}
-                    legend={chartData.legend}
-                    marker={chartData.marker}
-                    // drawGridBackground={true}
-                    // borderColor={processColor("red")}
-                    borderWidth={1}
-                    drawBorders={true}
-                    yAxis={chartData.yAxis}
-                    xAxis={chartData.xAxis}
-                    // onChange={(event) => console.log(event.nativeEvent)}
-                // ref="chart"
-                />
+                {
+                    !kpiState.errorMessage
+                        ? <LineChart
+                            style={styles.chart}
+                            data={chartData.data}
+                            chartDescription={{ text: 'KPI CHART', textSize: 14 }}
+                            legend={chartData.legend}
+                            marker={chartData.marker}
+                            borderWidth={1}
+                            drawBorders={true}
+                            yAxis={chartData.yAxis}
+                            xAxis={chartData.xAxis}
+                        />
+                        :
+                        <View style={{ marginVertical: 20, marginHorizontal: 10 }}>
+                            <CText label={kpiState.errorMessage} style={{ textAlign: 'center' }} type={'bold'} size={16} />
+                        </View>
+
+                }
+
             </View>
         </View>
     );

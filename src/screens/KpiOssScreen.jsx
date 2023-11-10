@@ -75,7 +75,7 @@ function KpiOssScreen({ navigation }) {
         }}>
             <TopNavigation
                 style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
-                title={"KPI OSS"}
+                title={languageData.CELL_PEAK_HOUR_KPI_MIMO}
                 leftAction={(
                     <TouchableOpacity onPress={() => { navigation.goBack() }}>
                         <Icon name={"chevron-left"} size={30} color={colors.white} />
