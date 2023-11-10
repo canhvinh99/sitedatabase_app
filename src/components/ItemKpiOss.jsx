@@ -1,11 +1,14 @@
 import {
-    StyleSheet, TouchableOpacity, View
+    StyleSheet, TouchableOpacity, View, Animated
 } from 'react-native';
 import { colors } from '../constants/theme.js';
 import React, { useEffect, useState, memo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import CText from './Text.jsx';
+import { Divider } from 'react-native-paper';
+import { generateRandomColor } from '../utils/helper.js';
+import { useRef } from 'react';
 
 var isDay = new Date();
 const ItemKpiOss = ({
@@ -13,15 +16,37 @@ const ItemKpiOss = ({
 }) => {
     const navigation = useNavigation();
     const dispatch = useDispatch();
+    const translateX = useRef(new Animated.Value(50)).current;
+    const opacity = useRef(new Animated.Value(0)).current;
+    useEffect(() => {
+        Animated.parallel([
+            Animated.timing(translateX, {
+                toValue: 0,
+                duration: 400,
+                delay: index * (400 / 3),
+                useNativeDriver: true,
+            }),
+            Animated.timing(opacity, {
+                toValue: 1,
+                duration: 400,
+                delay: index * (400 / 3),
+                useNativeDriver: true,
+            }),
+        ]).start();
+    });
+
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
     const authState = useSelector((state) => state.authState);
     const { admin } = useSelector((state) => state.authState);
 
     return (
-        <TouchableOpacity style={[style.edit, { backgroundColor: index % 2 == 0 ? '#fff4de' : 'white' }]}
-            onPress={() => { navigation.navigate('KpiMimoScreen', { cellName: item.cellName }) }}
+        <Animated.View
+        style={[style.edit,{ backgroundColor: index % 2 == 0 ? 'white' : 'white' },{ opacity, transform: [{ translateX }] }]}
         >
-            <View style={{ flex: 1, flexDirection: 'row' }}>
+            <TouchableOpacity style={{flex:1}}
+                onPress={() => { navigation.navigate('KpiMimoScreen', { cellName: item.cellName }) }}
+            >
+                {/* <View style={{ flex: 1, flexDirection: 'row' }}>
                 <View style={{ flex: 1, marginHorizontal: 4 }}>
                     <CText label={'cell'} size={10} />
                     <CText label={item.cellName} size={16} type={'bold'} />
@@ -34,30 +59,57 @@ const ItemKpiOss = ({
                     <CText label={'nodeId'} size={10} />
                     <CText label={item.nodeId} size={16} type={'bold'} />
                 </View>
-            </View>
-            <View style={{ flex: 1, marginTop: 5, marginHorizontal: 4 }}>
-                <CText label={'moName'} size={10} />
-                <CText label={item.moName} size={16} type={'bold'} />
-            </View>
-        </TouchableOpacity>
+            </View> */}
+                <View style={[style.oneRow, { marginHorizontal: 8 }]}>
+                    <CText label={item.cellName} size={20} type={'bold'} color={generateRandomColor()} />
+                </View>
+                <Divider />
+                <View style={style.oneRow}>
+                    <View style={style.oneCol}>
+                        <CText label={'nodeId'} size={10} />
+                        <CText label={item.nodeId} size={16} type={'bold'} />
+                    </View>
+                    <View style={style.oneCol}>
+                        <CText label={"cellId: "} size={10} />
+                        <CText label={item.cellId} size={16} type={'bold'} />
+                    </View>
+                    <View style={style.oneCol}>
+                        <CText label={"euTranCell: "} size={10} />
+                        <CText label={item.euTranCell} size={16} type={'bold'} />
+                    </View>
+                </View>
+                <View style={{ flex: 1, marginHorizontal: 8 }}>
+                    <CText label={'moName'} size={10} />
+                    <CText label={item.moName} size={16} type={'bold'} />
+                </View>
+
+            </TouchableOpacity>
+        </Animated.View>
     );
 };
 const style = StyleSheet.create({
     edit: {
         // justifyContent: 'center',
         // alignItems: 'center',
-        borderColor: colors.primary,
-        borderWidth: 1,
+        borderColor: colors.gray,
+        // borderWidth: 0.2,
         // backgroundColor: "#FFFFCC",
         borderRadius: 10,
-        margin: 2,
-        padding: 5
+        margin: 7,
+        padding: 5,
+        elevation: 7,
+        shadowColor: 'black',
+        shadowOffset: { width: 5, height: 5 },
+        shadowOpacity: 1,
+        shadowRadius: 8,
     },
     left: {
         flex: 1, justifyContent: 'flex-start', alignItems: 'flex-start', flexDirection: 'row', marginRight: 5
     },
     right: {
         flex: 1.3, justifyContent: 'flex-start', alignItems: 'flex-start', marginLeft: 5
-    }
+    },
+    oneRow: { flex: 1, marginTop: 5, marginHorizontal: 4, flexDirection: 'row', alignItems: 'flex-end' },
+    oneCol: { flex: 1, marginTop: 5, marginHorizontal: 4 }
 });
 export default memo(ItemKpiOss);

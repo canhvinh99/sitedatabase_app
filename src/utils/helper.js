@@ -226,3 +226,20 @@ export const formatMiniTime = (seconds) => {
 
   return `${formattedMinutes}:${formattedSeconds}`;
 };
+
+export function generateRandomColor() {
+  // Sinh ra giá trị ngẫu nhiên cho mỗi thành phần màu (0-255)
+  const red = Math.floor(Math.random() * 256);
+  const green = Math.floor(Math.random() * 256);
+  const blue = Math.floor(Math.random() * 256);
+
+  // Chuyển đổi thành chuỗi hex
+  const redHex = red.toString(16).padStart(2, '0');
+  const greenHex = green.toString(16).padStart(2, '0');
+  const blueHex = blue.toString(16).padStart(2, '0');
+
+  // Kết hợp thành mã màu hex tổng cộng
+  const hexColor = `#${redHex}${greenHex}${blueHex}`;
+
+  return hexColor;
+}

@@ -88,7 +88,7 @@ function KpiOssScreen({ navigation }) {
     return (
         <Container style={{
             flex: 1,
-            backgroundColor: colors.white
+            // backgroundColor: colors.white
         }}>
             <TopNavigation
                 style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
@@ -100,7 +100,7 @@ function KpiOssScreen({ navigation }) {
                 )}
             />
             <Divider />
-            <View style={{ paddingTop: 5, display: showSearchTab ? "flex" : "none" }}>
+            <View style={{ paddingTop: 5, display: showSearchTab ? "flex" : "none", backgroundColor: colors.white}}>
                 <View style={styles.row}>
                     <Combobox
                         style={styles.rightRow}
@@ -205,7 +205,7 @@ function KpiOssScreen({ navigation }) {
                 }
                 <CText numberOfLines={4} size={10} type={'bold'} style={{ marginHorizontal: 20, flex: 1, textAlign: 'right' }}></CText>
             </TouchableOpacity>
-            <Divider />
+            {/* <Divider /> */}
             <FlashList
                 estimatedItemSize={100}
                 data={kpiState.listKpiOss}
@@ -225,6 +225,8 @@ function KpiOssScreen({ navigation }) {
                         </CText>
                     </Container>
                 }
+                showsVerticalScrollIndicator={false}
+                showsHorizontalScrollIndicator={false}
             />
             <DatePicker
                 maximumDate={toDate}
