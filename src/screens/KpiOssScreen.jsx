@@ -51,7 +51,7 @@ function KpiOssScreen({ navigation }) {
     const [cbxCellName, setCbxCellName] = useState(kpiState.listFilterCellName);
     const [lstCellName, setLstCellName] = useState([]);
     const [euTranCell, setEuTranCell] = useState();
-    const [checkAll, setCheckAll] = useState(true);
+    const [checkAll, setCheckAll] = useState(false);
 
     useEffect(() => {
         dispatch(fetchFilterCellName({}));
