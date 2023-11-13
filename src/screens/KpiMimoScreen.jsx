@@ -164,168 +164,169 @@ function KpiMimoScreen({ navigation, route }) {
             flex: 1,
             backgroundColor: colors.white
         }}>
-            <TopNavigation
-                style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
-                title={'KPI MIMO'}
-                leftAction={(
-                    <TouchableOpacity onPress={() => { dispatch({ type: TYPES.GET_ALL_CELL_KPI_SUCCESS, payload: [] }); navigation.goBack() }}>
-                        <Icon name={"chevron-left"} size={30} color={colors.white} />
-                    </TouchableOpacity>
-                )}
-            />
-            <Divider />
-            <View style={{ paddingTop: 5, display: showSearchTab ? "flex" : "none" }}>
-                <View style={styles.row}>
-                    <Combobox
-                        style={styles.rightRow}
-                        value={convertDMYHMS(fromDate)}
-                        onPress={() => { setFromDateOpen(true) }}
-                        editable={false}
-                        rightAction={
-                            <IconFontAwesome name='calendar' size={15} style={{ marginRight: 5 }} color={'green'} />
-                        }
-                    />
-                    <View style={{ justifyContent: 'center' }}><Text> --- </Text></View>
-                    <Combobox
-                        style={styles.rightRow}
-                        value={convertDMYHMS(toDate)}
-                        onPress={() => { setToDateOpen(true) }}
-                        editable={false}
-                        rightAction={
-                            <IconFontAwesome name='calendar' size={15} style={{ marginRight: 5 }} color={'green'} />
-                        }
-                    />
-                </View>
-                <View style={styles.row} >
-                    <View style={styles.leftRow}>
-                        <CText
-                            type='bold'
-                            size={15}
-                            label={languageData.SEARCH_OPTION + ":"}
+            <ScrollView>
+                <TopNavigation
+                    style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
+                    title={'KPI MIMO'}
+                    leftAction={(
+                        <TouchableOpacity onPress={() => { dispatch({ type: TYPES.GET_ALL_CELL_KPI_SUCCESS, payload: [] }); navigation.goBack() }}>
+                            <Icon name={"chevron-left"} size={30} color={colors.white} />
+                        </TouchableOpacity>
+                    )}
+                />
+                <Divider />
+                <View style={{ paddingTop: 5, display: showSearchTab ? "flex" : "none" }}>
+                    <View style={styles.row}>
+                        <Combobox
+                            style={styles.rightRow}
+                            value={convertDMYHMS(fromDate)}
+                            onPress={() => { setFromDateOpen(true) }}
+                            editable={false}
+                            rightAction={
+                                <IconFontAwesome name='calendar' size={15} style={{ marginRight: 5 }} color={'green'} />
+                            }
+                        />
+                        <View style={{ justifyContent: 'center' }}><Text> --- </Text></View>
+                        <Combobox
+                            style={styles.rightRow}
+                            value={convertDMYHMS(toDate)}
+                            onPress={() => { setToDateOpen(true) }}
+                            editable={false}
+                            rightAction={
+                                <IconFontAwesome name='calendar' size={15} style={{ marginRight: 5 }} color={'green'} />
+                            }
                         />
                     </View>
-                    <SelectDropdown
-                        ref={dropdownRef}
-                        data={listFilter}
-                        onFocus={() => { }}
-                        // defaultValueByIndex={1}
-                        defaultValue={filter}
-                        onSelect={(item, index) => {
-                            setFilter(item.label);
-                            setFromDate(item.fromDate);
-                            setToDate(item.toDate);
-                        }}
-                        defaultButtonText={filter ? filter : languageData.DEFAULT}
-                        buttonTextAfterSelection={(selectedItem, index) => {
-                            return selectedItem.label;
-                        }}
-                        rowTextForSelection={(item, index) => {
-                            return item.label;
-                        }}
-                        buttonStyle={[styles.rightRow, {
-                            backgroundColor: colors.lightGray,
-                            borderRadius: 30,
-                            alignItems: 'center',
-                            height: 40
-                        }]}
-                        buttonTextStyle={{
-                            fontFamily: 'HelveticaNeue',
-                            color: colors.black,
-                            fontSize: 14,
-                            textAlign: 'left',
-                            marginLeft: 3,
-                            opacity: filter ? 1 : 0.4
-                        }}
-                        renderDropdownIcon={isOpened => {
-                            return <TouchableOpacity onPress={() => {
-                                dropdownRef.current.reset(), setFilter(), setChangedToDate(false),
-                                    setFromDate(new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate()));
-                                setToDate(new Date());
-                            }}>
-                                <IconIonicons name={'refresh'} color={'green'} size={23} />
-                            </TouchableOpacity>
-                        }}
-                        dropdownIconPosition={'right'}
-                        // dropdownStyle={styles.dropdown1DropdownStyle}
-                        rowStyle={{ backgroundColor: colors.white }}
-                        rowTextStyle={styles.dropdown1RowTxtStyle}
-                        // selectedRowStyle={{ backgroundColor: '#FFE4E1' }}
-                        search
-                        searchInputStyle={styles.dropdown1searchInputStyleStyle}
-                        searchPlaceHolder={languageData.TYPE}
-                        searchPlaceHolderColor={'darkgrey'}
-                    />
-                </View>
-                <View style={styles.row} >
-                    <View style={styles.leftRow}>
-                        <CText
-                            type='bold'
-                            size={15}
-                            label={languageData.REFRESH_TIME + ":"}
+                    <View style={styles.row} >
+                        <View style={styles.leftRow}>
+                            <CText
+                                type='bold'
+                                size={15}
+                                label={languageData.SEARCH_OPTION + ":"}
+                            />
+                        </View>
+                        <SelectDropdown
+                            ref={dropdownRef}
+                            data={listFilter}
+                            onFocus={() => { }}
+                            // defaultValueByIndex={1}
+                            defaultValue={filter}
+                            onSelect={(item, index) => {
+                                setFilter(item.label);
+                                setFromDate(item.fromDate);
+                                setToDate(item.toDate);
+                            }}
+                            defaultButtonText={filter ? filter : languageData.DEFAULT}
+                            buttonTextAfterSelection={(selectedItem, index) => {
+                                return selectedItem.label;
+                            }}
+                            rowTextForSelection={(item, index) => {
+                                return item.label;
+                            }}
+                            buttonStyle={[styles.rightRow, {
+                                backgroundColor: colors.lightGray,
+                                borderRadius: 30,
+                                alignItems: 'center',
+                                height: 40
+                            }]}
+                            buttonTextStyle={{
+                                fontFamily: 'HelveticaNeue',
+                                color: colors.black,
+                                fontSize: 14,
+                                textAlign: 'left',
+                                marginLeft: 3,
+                                opacity: filter ? 1 : 0.4
+                            }}
+                            renderDropdownIcon={isOpened => {
+                                return <TouchableOpacity onPress={() => {
+                                    dropdownRef.current.reset(), setFilter(), setChangedToDate(false),
+                                        setFromDate(new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate()));
+                                    setToDate(new Date());
+                                }}>
+                                    <IconIonicons name={'refresh'} color={'green'} size={23} />
+                                </TouchableOpacity>
+                            }}
+                            dropdownIconPosition={'right'}
+                            // dropdownStyle={styles.dropdown1DropdownStyle}
+                            rowStyle={{ backgroundColor: colors.white }}
+                            rowTextStyle={styles.dropdown1RowTxtStyle}
+                            // selectedRowStyle={{ backgroundColor: '#FFE4E1' }}
+                            search
+                            searchInputStyle={styles.dropdown1searchInputStyleStyle}
+                            searchPlaceHolder={languageData.TYPE}
+                            searchPlaceHolderColor={'darkgrey'}
                         />
                     </View>
-                    <SelectDropdown
-                        ref={timeRef}
-                        data={listTime}
-                        onFocus={() => { }}
-                        // defaultValueByIndex={1}
-                        defaultValue={filter}
-                        onSelect={(item, index) => {
-                            setLoopTime(item.value);
-                            setLoopTimeLabel(item.label);
-                        }}
-                        defaultButtonText={loopTimeLabel ? loopTimeLabel : languageData.DEFAULT}
-                        buttonTextAfterSelection={(selectedItem, index) => {
-                            return selectedItem.label;
-                        }}
-                        rowTextForSelection={(item, index) => {
-                            return item.label;
-                        }}
-                        buttonStyle={[styles.rightRow, {
-                            backgroundColor: colors.lightGray,
-                            borderRadius: 30,
-                            alignItems: 'center',
-                            height: 40
-                        }]}
-                        buttonTextStyle={{
-                            fontFamily: 'HelveticaNeue',
-                            color: colors.black,
-                            fontSize: 14,
-                            textAlign: 'left',
-                            marginLeft: 3,
-                            opacity: loopTimeLabel ? 1 : 0.4
-                        }}
-                        renderDropdownIcon={isOpened => {
-                            return <TouchableOpacity onPress={() => {
-                                timeRef.current.reset(), setLoopTime(10 * 1000), setLoopTimeLabel()
-                            }}>
-                                <IconIonicons name={'refresh'} color={'green'} size={23} />
-                            </TouchableOpacity>
-                        }}
-                        dropdownIconPosition={'right'}
-                        // dropdownStyle={styles.dropdown1DropdownStyle}
-                        rowStyle={{ backgroundColor: colors.white }}
-                        rowTextStyle={styles.dropdown1RowTxtStyle}
-                        // selectedRowStyle={{ backgroundColor: '#FFE4E1' }}
-                        search
-                        searchInputStyle={styles.dropdown1searchInputStyleStyle}
-                        searchPlaceHolder={languageData.TYPE}
-                        searchPlaceHolderColor={'darkgrey'}
-                    />
+                    <View style={styles.row} >
+                        <View style={styles.leftRow}>
+                            <CText
+                                type='bold'
+                                size={15}
+                                label={languageData.REFRESH_TIME + ":"}
+                            />
+                        </View>
+                        <SelectDropdown
+                            ref={timeRef}
+                            data={listTime}
+                            onFocus={() => { }}
+                            // defaultValueByIndex={1}
+                            defaultValue={filter}
+                            onSelect={(item, index) => {
+                                setLoopTime(item.value);
+                                setLoopTimeLabel(item.label);
+                            }}
+                            defaultButtonText={loopTimeLabel ? loopTimeLabel : languageData.DEFAULT}
+                            buttonTextAfterSelection={(selectedItem, index) => {
+                                return selectedItem.label;
+                            }}
+                            rowTextForSelection={(item, index) => {
+                                return item.label;
+                            }}
+                            buttonStyle={[styles.rightRow, {
+                                backgroundColor: colors.lightGray,
+                                borderRadius: 30,
+                                alignItems: 'center',
+                                height: 40
+                            }]}
+                            buttonTextStyle={{
+                                fontFamily: 'HelveticaNeue',
+                                color: colors.black,
+                                fontSize: 14,
+                                textAlign: 'left',
+                                marginLeft: 3,
+                                opacity: loopTimeLabel ? 1 : 0.4
+                            }}
+                            renderDropdownIcon={isOpened => {
+                                return <TouchableOpacity onPress={() => {
+                                    timeRef.current.reset(), setLoopTime(10 * 1000), setLoopTimeLabel()
+                                }}>
+                                    <IconIonicons name={'refresh'} color={'green'} size={23} />
+                                </TouchableOpacity>
+                            }}
+                            dropdownIconPosition={'right'}
+                            // dropdownStyle={styles.dropdown1DropdownStyle}
+                            rowStyle={{ backgroundColor: colors.white }}
+                            rowTextStyle={styles.dropdown1RowTxtStyle}
+                            // selectedRowStyle={{ backgroundColor: '#FFE4E1' }}
+                            search
+                            searchInputStyle={styles.dropdown1searchInputStyleStyle}
+                            searchPlaceHolder={languageData.TYPE}
+                            searchPlaceHolderColor={'darkgrey'}
+                        />
+                    </View>
+                    <View style={{ justifyContent: 'space-between', alignItems: 'center', marginVertical: 5, flexDirection: 'row' }}>
+                        <CText label={''} style={{ marginHorizontal: 20, flex: 1, textAlign: 'left' }} />
+                        <Button
+                            label={languageData.SEARCH}
+                            style={{ width: sizes.width / 2.5, height: sizes.height / 20 }}
+                            onPress={() => { onSearchPress() }}
+                            loading={kpiState.loading}
+                        />
+                        <CText label={formatMiniTime(timeLeft / 1000)} style={{ marginHorizontal: 20, flex: 1, textAlign: 'right' }} />
+                    </View>
                 </View>
-                <View style={{ justifyContent: 'space-between', alignItems: 'center', marginVertical: 5, flexDirection: 'row' }}>
-                    <CText label={''} style={{ marginHorizontal: 20, flex: 1, textAlign: 'left' }} />
-                    <Button
-                        label={languageData.SEARCH}
-                        style={{ width: sizes.width / 2.5, height: sizes.height / 20 }}
-                        onPress={() => { onSearchPress() }}
-                        loading={kpiState.loading}
-                    />
-                    <CText label={formatMiniTime(timeLeft / 1000)} style={{ marginHorizontal: 20, flex: 1, textAlign: 'right' }} />
-                </View>
-            </View>
-            <Divider />
-            <KpiMimoChart />
+                <Divider />
+                <KpiMimoChart />
             <DatePicker
                 maximumDate={toDate}
                 modal
@@ -364,8 +365,8 @@ function KpiMimoScreen({ navigation, route }) {
                 cancelText='Hủy'
                 title='Đến ngày'
                 theme='light'
-
             />
+            </ScrollView>
         </Container>
     );
 }

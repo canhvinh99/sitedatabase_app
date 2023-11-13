@@ -49,7 +49,7 @@ const ItemKpiOss = ({
         >
             <View style={{ flex: 1 }} >
                 <View style={[style.oneRow, { marginHorizontal: 8, justifyContent: 'space-between', alignItems: 'center' }]}>
-                    <CText label={item.cellName} size={20} type={'bold'} color={generateRandomColor()} />
+                    <CText label={item.cellName} size={20} type={'bold'} color={item.result > item.value ? "red" : "green"} />
                     <View style={style.checkBChooseImage}>
                         <CheckBox
                             value={item.selected}
@@ -67,15 +67,15 @@ const ItemKpiOss = ({
                 <TouchableOpacity onPress={() => { navigation.navigate('KpiMimoScreen', { lstCellName: [item.cellName] }) }}>
                     <View style={style.oneRow}>
                         {item.nodeId && <View style={style.oneCol}>
-                            <CText label={'nodeId'} size={10} />
+                            <CText label={languageData.NODE_ID} size={10} />
                             <CText label={item.nodeId} size={16} type={'bold'} />
                         </View>}
                         {item.cellId && <View style={style.oneCol}>
-                            <CText label={"cellId: "} size={10} />
+                            <CText label={languageData.CELL_ID} size={10} />
                             <CText label={item.cellId} size={16} type={'bold'} />
                         </View>}
                         {item.vendor && <View style={style.oneCol}>
-                            <CText label={"vendor: "} size={10} />
+                            <CText label={"Vendor: "} size={10} />
                             <CText label={item.vendor} size={16} type={'bold'} />
                         </View>}
                         {item.euTranCell && <View style={style.oneCol}>
@@ -85,10 +85,23 @@ const ItemKpiOss = ({
 
                     </View>
                     <View style={{ flex: 1, marginHorizontal: 8 }}>
-                        <CText label={'moName'} size={10} />
+                        <CText label={languageData.MO_NAME} size={10} />
                         <CText label={item.moName} size={16} type={'bold'} />
                     </View>
                 </TouchableOpacity>
+                <Divider />
+                <View style={[style.oneRow, { marginHorizontal: 8, justifyContent: 'space-between', alignItems: 'center' }]}>
+                    <CText
+                        label={item.value + "/" + item.result}
+                        size={15} color={item.result > item.value ? "red" : "green"} />
+                    <CText
+                        label={item.result > item.value ? languageData.NOT_PASS : languageData.PASS}
+                        size={15} type={'bold'} color={item.result > item.value ? "red" : "green"}
+                        style={{
+                            backgroundColor: item.result > item.value ? rgba(218, 37, 29, 0.1) : 'rgba(0, 130, 13, 0.1)',
+                            padding: 5, borderRadius: 5
+                        }} />
+                </View>
             </View>
         </Animated.View>
     );

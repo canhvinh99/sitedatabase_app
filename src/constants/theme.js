@@ -6,7 +6,7 @@ const colors = {
   primary: '#f49e2b',
   // primary: '#FF7465',
   secondary: '#42D6ED',
-  primaryLight: '#0062DB',
+  primaryLight: '#fcf6b3',
 
   blue: '#5272db',
   lightblue: 'rgba(46,92,255,0.2)',

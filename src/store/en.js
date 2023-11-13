@@ -218,6 +218,12 @@ export const EN = {
   TEN_MINS:"10 minutes",
   FIFTEEN_MINS:"15 minutes",
   TARGET: "Target",
-  REQ_SELECT_CELL: "Requires selecting at least 1 cell"
-
+  REQ_SELECT_CELL: "Requires selecting at least 1 cell",
+  NODE_ID: "Node id",
+  CELL_ID: "Cell id",
+  MO_NAME: "MO name",
+  PASS: 'Pass',
+  NOT_PASS: "Not pass",
+  SELECT_ALL: "Select all",
+  UN_SELECT_ALL: "Deselect all"
 };

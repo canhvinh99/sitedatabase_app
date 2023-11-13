@@ -223,6 +223,13 @@ export const VI = {
     TEN_MINS:"10 phút",
     FIFTEEN_MINS:"15 phút",
     TARGET: "Chỉ tiêu",
-    REQ_SELECT_CELL: "Yêu cầu chọn ít nhất 1 cell"
+    REQ_SELECT_CELL: "Yêu cầu chọn ít nhất 1 cell",
+    NODE_ID: "Node id",
+    CELL_ID: "Cell id",
+    MO_NAME: "Tên MO",
+    PASS: 'Đạt chỉ tiêu',
+    NOT_PASS: "Không đạt chỉ tiêu",
+    SELECT_ALL: "Chọn tất cả",
+    UN_SELECT_ALL: "Bỏ chọn tất cả"
   };
   

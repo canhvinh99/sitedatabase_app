@@ -3,7 +3,7 @@ import {
     View,
     Text,
     StyleSheet,
-    processColor,
+    processColor, Color
 } from 'react-native';
 import update from 'immutability-helper';
 import _ from 'lodash';
@@ -11,6 +11,7 @@ import { LineChart } from 'react-native-charts-wrapper';
 import { useSelector } from 'react-redux';
 import CText from './Text';
 import languageReducer from '../store/reducers/language.reducer';
+import { sizes } from '../constants/theme';
 
 const KpiMimoChart = () => {
     const kpiState = useSelector((state) => state.kpiState);
@@ -19,15 +20,15 @@ const KpiMimoChart = () => {
     const [chartData, setChartData] = useState({
         data: {},
         legend: {
-            enabled: true,
-            textSize: 12,
-            form: 'SQUARE',
-            formSize: 14,
-            xEntrySpace: 0,
-            yEntrySpace: 10,
-            formToTextSpace: 10,
-            wordWrapEnabled: true,
-            maxSizePercent: 0.5,
+            enabled: false,
+            // textSize: 10,
+            // form: 'SQUARE',
+            // formSize: 14,
+            // xEntrySpace: 10,
+            // yEntrySpace: 5,
+            // formToTextSpace: 20,
+            // wordWrapEnabled: true,
+            // maxSizePercent:1,
             // custom: {
             //     colors: [processColor('red'), processColor('red')],
             //     labels: ['REFER', 'USER'],
@@ -90,7 +91,6 @@ const KpiMimoChart = () => {
             })
         );
     }, [kpiState.loading]);
-
     return (
         <View style={styles.container}>
             <View style={styles.chartContainer}>
@@ -106,7 +106,7 @@ const KpiMimoChart = () => {
                             drawBorders={true}
                             yAxis={chartData.yAxis}
                             xAxis={chartData.xAxis}
-                            // scaleYEnabled={false}
+                        // scaleYEnabled={false}
                         />
                         :
                         <View style={{ marginVertical: 20, marginHorizontal: 10 }}>
@@ -114,7 +114,18 @@ const KpiMimoChart = () => {
                         </View>
 
                 }
-
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 5 }}>
+                    {
+                        kpiState.kpiMimoChartData.map((item, index) => {
+                            return (
+                                <View key={index} style={{ flexDirection: 'row', margin: 5, alignItems: 'center' }}>
+                                    <View style={{ padding: 10, backgroundColor: item.config.colorHex, borderRadius: 5 }} />
+                                    <CText label={item.label} type={'bold'} size={10}/>
+                                </View>
+                            )
+                        })
+                    }
+                </View>
             </View>
         </View>
     );
@@ -129,7 +140,7 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     chart: {
-        flex: 1,
+        height: sizes.height * 0.75,
     },
 });
 

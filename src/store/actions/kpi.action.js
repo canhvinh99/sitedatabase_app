@@ -33,9 +33,10 @@ export const fetchAllCell = (body, getNew) => {
         }
     };
 };
-const COLOR_SHOW = ["#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9'];
+const COLOR_SHOW = ["#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9'];
 
 export const fetchCelLData = (body) => {
+    var lstDataChart = store.getState().kpiState.kpiMimoChartData;
     return async (dispatch) => {
         try {
             dispatch({ type: TYPES.GET_ALL_CELL_KPI });
@@ -65,23 +66,24 @@ export const fetchCelLData = (body) => {
                         values.forEach((item, index) => {
                             item.x = index + 1;
                         });
-                        var color = generateRandomColor();
+                        var color  =  processColor(generateRandomColor());
                         dataSets.push({
                             values: values,
                             label: line,
                             config: {
+                                colorHex:COLOR_SHOW[dataSets.length],
                                 lineWidth: 2,
                                 drawValues: true,
                                 circleRadius: 5,
                                 highlightEnabled: true,
                                 drawHighlightIndicators: true,
-                                color: processColor(color),
+                                color: processColor(COLOR_SHOW[dataSets.length]),
                                 drawFilled: true,
                                 valueTextSize: 10,
                                 fillColor: processColor('white'),
-                                fillAlpha: 45,
+                                fillAlpha: 0,
                                 valueFormatter: "###.###",
-                                circleColor: processColor(color),
+                                circleColor: processColor(COLOR_SHOW[dataSets.length]),
                             }
                         });
                     }
@@ -104,6 +106,7 @@ export const fetchCelLData = (body) => {
                     values: [{ y: 20 }, { y: 20 }],
                     label: store.getState().languageState.languageData.TARGET,
                     config: {
+                        colorHex:'green',
                         drawValues: false,
                         drawCircles: false,
                         lineWidth: 2,

@@ -31,6 +31,7 @@ import { useRef } from 'react';
 import LoadingIndicator from '../components/LoadingIndicator.jsx';
 import { Toast } from 'react-native-toast-message/lib/src/Toast.js';
 import Input from '../components/Input.jsx';
+import { TYPES } from '../store/types.js';
 
 var isDay = new Date();
 const PAGE_SIZE = 10;
@@ -50,6 +51,7 @@ function KpiOssScreen({ navigation }) {
     const [cbxCellName, setCbxCellName] = useState(kpiState.listFilterCellName);
     const [lstCellName, setLstCellName] = useState([]);
     const [euTranCell, setEuTranCell] = useState();
+    const [checkAll, setCheckAll] = useState(true);
 
     useEffect(() => {
         dispatch(fetchFilterCellName({}));
@@ -93,7 +95,6 @@ function KpiOssScreen({ navigation }) {
 
     const onViewMulCell = () => {
         try {
-
             const selectedCellNames = kpiState.listKpiOss
                 .filter((item) => item.selected)
                 .map((item) => item.cellName);
@@ -114,6 +115,21 @@ function KpiOssScreen({ navigation }) {
             throw e;
         }
     }
+    const selectAllPress = () => {
+        try {
+            if (!checkAll) {
+                const lstSelectAll = kpiState.listKpiOss.map((item) => ({ ...item, selected: true }));
+                dispatch({ type: TYPES.GET_ALL_CELL_KPI_SUCCESS, payload: lstSelectAll });
+            } else {
+                const lstSelectAll = kpiState.listKpiOss.map((item) => ({ ...item, selected: false }));
+                dispatch({ type: TYPES.GET_ALL_CELL_KPI_SUCCESS, payload: lstSelectAll });
+            }
+            setCheckAll(!checkAll);
+        }
+        catch (e) {
+            throw e;
+        }
+    }
     return (
         <Container style={{
             flex: 1,
@@ -125,6 +141,11 @@ function KpiOssScreen({ navigation }) {
                 leftAction={(
                     <TouchableOpacity onPress={() => { navigation.goBack() }}>
                         <Icon name={"chevron-left"} size={30} color={colors.white} />
+                    </TouchableOpacity>
+                )}
+                rightAction={(
+                    <TouchableOpacity onPress={() => { onViewMulCell() }} style={{ backgroundColor: colors.primary, padding: 10, borderRadius: 10 }}>
+                        <IconAntDesign name="areachart" size={30} color={colors.white} style={{}} />
                     </TouchableOpacity>
                 )}
             />
@@ -250,11 +271,9 @@ function KpiOssScreen({ navigation }) {
                         : <Icon name={"chevron-up"} size={28} color={colors.black} />
                 }
                 <View style={{ marginHorizontal: 20, flex: 1, alignItems: 'flex-end' }}>
-                    {kpiState.listKpiOss.some((item) => item.selected)
-                        ? <TouchableOpacity onPress={() => { onViewMulCell() }} style={{ backgroundColor: colors.primary, padding: 10, borderRadius: 10 }}>
-                            <IconAntDesign name="areachart" size={15} color={colors.black} style={{}} />
-                        </TouchableOpacity>
-                        : <></>}
+                    <TouchableOpacity onPress={() => { selectAllPress() }} style={{ backgroundColor: colors.primaryLight, padding: 10, borderRadius: 10 }}>
+                        <CText label={ checkAll ? languageData.UN_SELECT_ALL : languageData.SELECT_ALL} type={'bold'} />
+                    </TouchableOpacity>
                 </View>
 
             </TouchableOpacity>
