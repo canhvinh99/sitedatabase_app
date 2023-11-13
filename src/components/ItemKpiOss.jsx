@@ -79,7 +79,7 @@ const ItemKpiOss = ({
                             <CText label={item.vendor} size={16} type={'bold'} />
                         </View>}
                         {item.euTranCell && <View style={style.oneCol}>
-                            <CText label={"euTranCell: "} size={10} />
+                            <CText label={"ECI: "} size={10} />
                             <CText label={item.euTranCell} size={16} type={'bold'} />
                         </View>}
 
