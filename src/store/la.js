@@ -217,5 +217,7 @@ export const LA = {
   ONE_MIN:"1 ນາທີ",
   FIVE_MINS: "5 ນາທີ",
   TEN_MINS:"10 ນາທີ",
-  FIFTEEN_MINS: "15 ນາທີ"
+  FIFTEEN_MINS: "15 ນາທີ",
+  TARGET: "ເປົ້າ​ຫມາຍ",
+  REQ_SELECT_CELL: "ຕ້ອງການເລືອກຢ່າງໜ້ອຍ 1 ຕາລາງ"
 };

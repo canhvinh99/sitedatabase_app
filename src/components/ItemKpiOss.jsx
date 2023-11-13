@@ -9,15 +9,20 @@ import CText from './Text.jsx';
 import { Divider } from 'react-native-paper';
 import { generateRandomColor } from '../utils/helper.js';
 import { useRef } from 'react';
-
+import CheckBox from '@react-native-community/checkbox';
+import { TYPES } from '../store/types.js';
+import { selecteCell } from '../store/actions/kpi.action.js';
 var isDay = new Date();
 const ItemKpiOss = ({
-    item, index
+    item, index, setLstCellName, lstCellName
 }) => {
+    const kpiState = useSelector((state) => state.kpiState);
+
     const navigation = useNavigation();
     const dispatch = useDispatch();
     const translateX = useRef(new Animated.Value(50)).current;
     const opacity = useRef(new Animated.Value(0)).current;
+    // const [checkbox, setCheckBox] = useState(false);
     useEffect(() => {
         Animated.parallel([
             Animated.timing(translateX, {
@@ -38,13 +43,14 @@ const ItemKpiOss = ({
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
     const authState = useSelector((state) => state.authState);
     const { admin } = useSelector((state) => state.authState);
-
+    console.log(lstCellName);
     return (
         <Animated.View
-        style={[style.edit,{ backgroundColor: index % 2 == 0 ? 'white' : 'white' },{ opacity, transform: [{ translateX }] }]}
+            style={[style.edit, { backgroundColor: lstCellName.find(cell => cell == item.cellName) == 0 ? colors.primary : 'white' }, { opacity, transform: [{ translateX }] }]}
         >
-            <TouchableOpacity style={{flex:1}}
-                onPress={() => { navigation.navigate('KpiMimoScreen', { cellName: item.cellName }) }}
+            <TouchableOpacity style={{ flex: 1 }}
+                onPress={() => { navigation.navigate('KpiMimoScreen', { lstCellName: [item.cellName] }) }}
+                onLongPress={() => { setLstCellName([item.cellName]); }}
             >
                 {/* <View style={{ flex: 1, flexDirection: 'row' }}>
                 <View style={{ flex: 1, marginHorizontal: 4 }}>
@@ -60,8 +66,16 @@ const ItemKpiOss = ({
                     <CText label={item.nodeId} size={16} type={'bold'} />
                 </View>
             </View> */}
-                <View style={[style.oneRow, { marginHorizontal: 8 }]}>
+                <View style={[style.oneRow, { marginHorizontal: 8, justifyContent: 'space-between', alignItems: 'center' }]}>
                     <CText label={item.cellName} size={20} type={'bold'} color={generateRandomColor()} />
+                    <CheckBox
+                        value={item.selected}
+                        onValueChange={(value) => {
+                            // setCheckBox(value);
+                            dispatch(selecteCell(index,value));
+                            // setCheckBox(value);
+                        }}
+                    />
                 </View>
                 <Divider />
                 <View style={style.oneRow}>

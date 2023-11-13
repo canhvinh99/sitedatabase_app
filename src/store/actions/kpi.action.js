@@ -1,13 +1,28 @@
 import { processColor } from 'react-native';
 import { filterCellName, getAllCell, getCellData } from '../../services/kpi.service.js';
 import { TYPES } from '../types.js';
-import { convertDMYHMS } from '../../utils/helper.js';
-export const fetchAllCell = (body) => {
+import { convertDMYHMS, generateRandomColor } from '../../utils/helper.js';
+import configureStore from '../index.js';
+const { store } = configureStore();
+
+export const fetchAllCell = (body, getNew) => {
     return async (dispatch) => {
         try {
             dispatch({ type: TYPES.GET_ALL_CELL_KPI });
             const { data } = await getAllCell(body);
-            console.log(data);
+            // console.log(data);
+            if (getNew) {
+                for (var x = 0; x < data.length; x++) {
+                    for (var y = 0; y < store.getState().kpiState.listKpiOss.length; y++) {
+                        if (data[x].cellName == store.getState().kpiState.listKpiOss[y].cellName
+                            && data[x].nodeId == store.getState().kpiState.listKpiOss[y].nodeId
+                            && data[x].euTranCell == store.getState().kpiState.listKpiOss[y].euTranCell) {
+                            data[x].selected = store.getState().kpiState.listKpiOss[y].selected;
+                        }
+                    }
+                }
+            }
+
             if (data && Array.isArray(data)) {
                 dispatch({ type: TYPES.GET_ALL_CELL_KPI_SUCCESS, payload: data });
             } else {
@@ -25,74 +40,83 @@ export const fetchCelLData = (body) => {
         try {
             dispatch({ type: TYPES.GET_ALL_CELL_KPI });
             const { data, errorCode } = await getCellData(body);
+            // console.log(data);
             var dataSets = [];
             const dateArray = [];
-            if (data) {
-                if (errorCode == 0) {
-                    if(!data.data){return;}
-                    dateArray.push(data.fromDateRoot);
-                    for (var line in data.data) {
-                        if (data.data.hasOwnProperty(line)) {
-                            var items = data.data[line];
-                            var values = [];
-                            for (var i = 0; i < items.length; i++) {
-                                // var collectTimeLabel = items[i].collectTimeLabel;
-                                values.push({
-                                    x: 1, y: items[i].value,
-                                    collectTime: items[i].collectTime,
-                                    marker: items[i].value + "\n" + items[i].collectTimeLabel
-                                });
-                                dateArray.push(items[i].collectTime);
-                            }
-                            values.sort((a, b) => new Date(a.collectTime) - new Date(b.collectTime));
-                            values.forEach((item, index) => {
-                                item.x = index + 1;
+            if (errorCode == 0) {
+                dateArray.push(data.fromDateRoot);
+                for (var line in data.data) {
+                    if (data.data.hasOwnProperty(line)) {
+                        var items = data.data[line];
+                        var values = [];
+                        for (var i = 0; i < items.length; i++) {
+                            // var collectTimeLabel = items[i].collectTimeLabel;
+                            values.push({
+                                x: 1, y: items[i].value,
+                                collectTime: items[i].collectTime,
+                                marker: items[i].value + "\n" + items[i].collectTimeLabel
                             });
-                            dataSets.push({
-                                values: values,
-                                label: line,
-                                config: {
-                                    lineWidth: 2,
-                                    drawValues: true,
-                                    circleRadius: 5,
-                                    highlightEnabled: true,
-                                    drawHighlightIndicators: true,
-                                    color: processColor(COLOR_SHOW[dataSets.length]),
-                                    drawFilled: true,
-                                    valueTextSize: 10,
-                                    fillColor: processColor('white'),
-                                    fillAlpha: 45,
-                                    valueFormatter: "###.###",
-                                    circleColor: processColor(COLOR_SHOW[dataSets.length]),
-                                }
-                            });
+                            dateArray.push(items[i].collectTime);
                         }
-                    }
-                    dateArray.push(data.toDateRoot);
-                    dateArray.sort((a, b) => new Date(a.collectTime) - new Date(b.collectTime));
-                    dataSets.forEach((dataSet) => {
-                        // Duyệt qua mỗi phần tử trong dataSet
-                        dataSet.values.forEach((dataPoint) => {
-                            // Tìm vị trí của mốc thời gian tương ứng trong dateArray
-
-                            const index = dateArray.findIndex((date) => date == dataPoint.collectTime);
-                            if (index !== -1) {
-                                dataPoint.x = index;
+                        values.sort((a, b) => new Date(a.collectTime) - new Date(b.collectTime));
+                        values.forEach((item, index) => {
+                            item.x = index + 1;
+                        });
+                        var color = generateRandomColor();
+                        dataSets.push({
+                            values: values,
+                            label: line,
+                            config: {
+                                lineWidth: 2,
+                                drawValues: true,
+                                circleRadius: 5,
+                                highlightEnabled: true,
+                                drawHighlightIndicators: true,
+                                color: processColor(color),
+                                drawFilled: true,
+                                valueTextSize: 0,
+                                fillColor: processColor('white'),
+                                fillAlpha: 45,
+                                valueFormatter: "###.###",
+                                circleColor: processColor(color),
                             }
                         });
-                    });
-                    if (Array.isArray(dataSets)) {
-                        dispatch({ type: TYPES.GET_KPI_MIMO_CHART_SUCCESS, payload: { dataSets, dateArray } });
                     }
-                } else {
-                    console.log('err');
-                    dispatch({ type: TYPES.GET_KPI_MIMO_CHART_FAIL, payload: { message: data } });
                 }
+                dateArray.push(data.toDateRoot);
+                dateArray.sort((a, b) => new Date(a.collectTime) - new Date(b.collectTime));
+                dataSets.forEach((dataSet) => {
+                    // Duyệt qua mỗi phần tử trong dataSet
+                    dataSet.values.forEach((dataPoint) => {
+                        // Tìm vị trí của mốc thời gian tương ứng trong dateArray
 
+                        const index = dateArray.findIndex((date) => date == dataPoint.collectTime);
+                        if (index !== -1) {
+                            dataPoint.x = index;
+                        }
+                    });
+                });
+                dataSets.push({
+                    values: [{ y: 20 }, { y: 20 }],
+                    label: store.getState().languageState.languageData.TARGET,
+                    config: {
+                        drawValues: false,
+                        drawCircles: false,
+                        lineWidth: 2,
+                        drawHorizontalHighlightIndicator: false,
+                        color: processColor('green'),
+                    },
+                },);
+                if (Array.isArray(dataSets)) {
+                    dispatch({ type: TYPES.GET_KPI_MIMO_CHART_SUCCESS, payload: { dataSets, dateArray } });
+                }
+            } else {
+                console.log('err');
+                dispatch({ type: TYPES.GET_KPI_MIMO_CHART_FAIL, payload: { message: data ? data : "Lỗi hệ thống" } });
             }
-
         } catch (e) {
-            dispatch({ type: TYPES.GET_KPI_MIMO_CHART_FAIL, payload: { message: data } });
+
+            dispatch({ type: TYPES.GET_KPI_MIMO_CHART_FAIL, payload: { message: "Lỗi hệ thống" } });
             throw e;
             // dispatch({ type: TYPES.GET_CELL_DATA_KPI_SUCCESS, payload: [] });
         }
@@ -111,6 +135,19 @@ export const fetchFilterCellName = (body) => {
             }
         } catch (e) {
             dispatch({ type: TYPES.GET_FILTER_CELL_NAME_SUCCESS, payload: [] });
+            throw e;
+        }
+    };
+};
+
+export const selecteCell = (index, value) => {
+    return async (dispatch) => {
+        try {
+            var lst = store.getState().kpiState.listKpiOss;
+            lst[index].selected = value;
+            dispatch({ type: TYPES.SELECT_ITEM_OSS, payload: lst });
+
+        } catch (e) {
             throw e;
         }
     };

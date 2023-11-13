@@ -216,5 +216,8 @@ export const EN = {
   ONE_MIN:"1 minute",
   FIVE_MINS:"5 minutes",
   TEN_MINS:"10 minutes",
-  FIFTEEN_MINS:"15 minutes"
+  FIFTEEN_MINS:"15 minutes",
+  TARGET: "Target",
+  REQ_SELECT_CELL: "Requires selecting at least 1 cell"
+
 };

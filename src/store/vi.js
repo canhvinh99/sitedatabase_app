@@ -221,6 +221,8 @@ export const VI = {
     ONE_MIN:"1 phút",
     FIVE_MINS:"5 phút",
     TEN_MINS:"10 phút",
-    FIFTEEN_MINS:"15 phút"
+    FIFTEEN_MINS:"15 phút",
+    TARGET: "Chỉ tiêu",
+    REQ_SELECT_CELL: "Yêu cầu chọn ít nhất 1 cell"
   };
   

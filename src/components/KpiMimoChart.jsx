@@ -40,7 +40,23 @@ const KpiMimoChart = () => {
             markerFontSize: 14,
         },
         selectedEntry: "",
-        yAxis: { left: { axisMaximum: 100 }, right: { enabled: false } },
+        yAxis: {
+            left: {
+                axisMaximum: 100, granularity: 20, drawAxisLine: true,
+                limitLines:
+                    [
+                        {
+                            limit: 20,
+                            label: languageData.TARGET + " 20%",
+                            lineColor: processColor('green'),
+                            lineWidth: 2,
+                            valueTextColor: processColor('green'),
+                            lineDashPhase: 0,
+                        },
+                    ]
+            },
+            right: { enabled: false }
+        },
         xAxis: {
             valueFormatter: ['ALo', 'Blo', 'Clo'],
             granularityEnabled: true,
@@ -51,7 +67,8 @@ const KpiMimoChart = () => {
             labelCount: 10,
             position: "BOTTOM",
             yOffset: 10,
-            labelRotationAngle: -45
+            labelRotationAngle: -45,
+            drawAxisLine: true
         },
     });
     useEffect(() => {
@@ -89,6 +106,7 @@ const KpiMimoChart = () => {
                             drawBorders={true}
                             yAxis={chartData.yAxis}
                             xAxis={chartData.xAxis}
+                            // scaleYEnabled={false}
                         />
                         :
                         <View style={{ marginVertical: 20, marginHorizontal: 10 }}>

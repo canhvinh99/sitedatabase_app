@@ -17,6 +17,7 @@ import Combobox from '../components/Combobox.jsx';
 import Icon from 'react-native-vector-icons/Feather';
 import IconIonicons from 'react-native-vector-icons/Ionicons';
 import IconFontAwesome from 'react-native-vector-icons/FontAwesome';
+import IconAntDesign from 'react-native-vector-icons/AntDesign';
 import DatePicker from 'react-native-date-picker';
 import { FlashList } from '@shopify/flash-list';
 import SizedBox from '../components/SizedBox.jsx';
@@ -28,6 +29,7 @@ import { useEffect } from 'react';
 import SelectDropdown from 'react-native-select-dropdown';
 import { useRef } from 'react';
 import LoadingIndicator from '../components/LoadingIndicator.jsx';
+import { Toast } from 'react-native-toast-message/lib/src/Toast.js';
 
 var isDay = new Date();
 const PAGE_SIZE = 10;
@@ -45,6 +47,7 @@ function KpiOssScreen({ navigation }) {
     const dropdownRef = useRef({});
     const [filter, setFilter] = useState();
     const [cbxCellName, setCbxCellName] = useState(kpiState.listFilterCellName);
+    const [lstCellName, setLstCellName] = useState([]);
 
     useEffect(() => {
         dispatch(fetchFilterCellName({}));
@@ -59,9 +62,7 @@ function KpiOssScreen({ navigation }) {
         setCellCode(value);
         setCbxCellName(current);
     };
-
     const onEndReached = () => {
-        console.log('reach');
         if (kpiState.listKpiOss.length > 0) {
             setPageIndex(pageIndex + 1)
         }
@@ -72,7 +73,7 @@ function KpiOssScreen({ navigation }) {
             fromRow: 0,
             cellName: cellCode
         }
-        dispatch(fetchAllCell(body));
+        dispatch(fetchAllCell(body, true));
     }
     const onSearchPress = () => {
         setPageIndex(1);
@@ -84,6 +85,30 @@ function KpiOssScreen({ navigation }) {
             cellName: cellCode
         }
         dispatch(fetchAllCell(body));
+    }
+
+    const onViewMulCell = () => {
+        try {
+
+            const selectedCellNames = kpiState.listKpiOss
+                .filter((item) => item.selected)
+                .map((item) => item.cellName);
+            if (selectedCellNames.length) {
+                navigation.navigate('KpiMimoScreen', { lstCellName: selectedCellNames })
+            } else {
+                Toast.show({
+                    type: 'error',
+                    text1: languageData.NOTIFICATION,
+                    text2: languageData.REQ_SELECT_CELL,
+                    autoHide: true,
+                    visibilityTime: 2000
+                });
+            }
+
+        }
+        catch (e) {
+            throw e;
+        }
     }
     return (
         <Container style={{
@@ -100,7 +125,7 @@ function KpiOssScreen({ navigation }) {
                 )}
             />
             <Divider />
-            <View style={{ paddingTop: 5, display: showSearchTab ? "flex" : "none", backgroundColor: colors.white}}>
+            <View style={{ paddingTop: 5, display: showSearchTab ? "flex" : "none", backgroundColor: colors.white }}>
                 <View style={styles.row}>
                     <Combobox
                         style={styles.rightRow}
@@ -203,7 +228,14 @@ function KpiOssScreen({ navigation }) {
                         ? <Icon name={"chevron-down"} size={28} color={colors.black} />
                         : <Icon name={"chevron-up"} size={28} color={colors.black} />
                 }
-                <CText numberOfLines={4} size={10} type={'bold'} style={{ marginHorizontal: 20, flex: 1, textAlign: 'right' }}></CText>
+                <View style={{ marginHorizontal: 20, flex: 1, alignItems: 'flex-end' }}>
+                    {kpiState.listKpiOss.some((item) => item.selected)
+                        ? <TouchableOpacity onPress={() => { onViewMulCell() }} style={{ backgroundColor: colors.primary, padding: 10, borderRadius: 10 }}>
+                            <IconAntDesign name="areachart" size={15} color={colors.black} style={{}} />
+                        </TouchableOpacity>
+                        : <></>}
+                </View>
+
             </TouchableOpacity>
             {/* <Divider /> */}
             <FlashList
@@ -211,19 +243,22 @@ function KpiOssScreen({ navigation }) {
                 data={kpiState.listKpiOss}
                 renderItem={({ item, index }) => {
                     return (
-                        <ItemKpiOss item={item} index={index} />
+                        <ItemKpiOss item={item} index={index} setLstCellName={setLstCellName} lstCellName={lstCellName} />
                     );
                 }}
                 keyExtractor={(item) => item.cellName}
                 onEndReachedThreshold={0.6}
                 onEndReached={onEndReached}
                 ListEmptyComponent={
-                    <Container center>
-                        <SizedBox height={10} />
-                        <CText size={17} >
-                            {languageData.NO_RESULT}
-                        </CText>
-                    </Container>
+                    kpiState.loading
+                        ? <LoadingIndicator />
+                        : <Container center>
+                            <SizedBox height={10} />
+                            <CText size={17} >
+                                {languageData.NO_RESULT}
+                            </CText>
+                        </Container>
+
                 }
                 showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}

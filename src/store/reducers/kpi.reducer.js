@@ -54,6 +54,11 @@ const kpiReducer = (state = initState, { type, payload }) => {
                 listFilterCellName: payload,
                 loadingCbx: false
             };
+        case TYPES.SELECT_ITEM_OSS:
+            return {
+                ...state,
+                listKpiOss: payload
+            };
         default:
             return state;
     }

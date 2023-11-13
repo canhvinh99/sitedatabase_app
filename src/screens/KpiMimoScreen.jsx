@@ -29,6 +29,7 @@ import { Dimensions } from 'react-native';
 import KpiMimoChart from '../components/KpiMimoChart.jsx';
 import { useRef } from 'react';
 import SelectDropdown from 'react-native-select-dropdown';
+import { TYPES } from '../store/types.js';
 
 var isDay = new Date();
 const PAGE_SIZE = 10;
@@ -62,17 +63,17 @@ function KpiMimoScreen({ navigation, route }) {
             toDate: new Date()
         },
         {
-            label:  languageData.ONE_DAY_AGO,
+            label: languageData.ONE_DAY_AGO,
             fromDate: new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate() - 1),
             toDate: new Date()
         },
         {
-            label:  languageData.THREE_DAYS_AGO,
+            label: languageData.THREE_DAYS_AGO,
             fromDate: new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate() - 3),
             toDate: new Date()
         },
         {
-            label:  languageData.SEVEN_DAYS_AGO,
+            label: languageData.SEVEN_DAYS_AGO,
             fromDate: new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate() - 7),
             toDate: new Date()
         }
@@ -146,14 +147,15 @@ function KpiMimoScreen({ navigation, route }) {
 
     useEffect(() => {
         onSearchPress();
-    }, []);
+    }, [cellCode]);
 
     const onSearchPress = () => {
         setPageIndex(1);
         var body = {
             fromDate: convertYMDHMS(fromDateRef.current),
             toDate: convertYMDHMS(toDateRef.current),
-            cellName: props.cellName ? props.cellName : '',
+            // cellName: props.cellName ? props.cellName : '',
+            lstCellName: props.lstCellName
         }
         dispatch(fetchCelLData(body));
     }
@@ -166,7 +168,7 @@ function KpiMimoScreen({ navigation, route }) {
                 style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
                 title={'KPI MIMO'}
                 leftAction={(
-                    <TouchableOpacity onPress={() => { navigation.goBack() }}>
+                    <TouchableOpacity onPress={() => { dispatch({ type: TYPES.GET_ALL_CELL_KPI_SUCCESS, payload: [] }); navigation.goBack() }}>
                         <Icon name={"chevron-left"} size={30} color={colors.white} />
                     </TouchableOpacity>
                 )}
@@ -311,7 +313,7 @@ function KpiMimoScreen({ navigation, route }) {
                         searchPlaceHolderColor={'darkgrey'}
                     />
                 </View>
-                <View style={{ justifyContent: 'space-between', alignItems:'center', marginVertical: 5, flexDirection: 'row' }}>
+                <View style={{ justifyContent: 'space-between', alignItems: 'center', marginVertical: 5, flexDirection: 'row' }}>
                     <CText label={''} style={{ marginHorizontal: 20, flex: 1, textAlign: 'left' }} />
                     <Button
                         label={languageData.SEARCH}
