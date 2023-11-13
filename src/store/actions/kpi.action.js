@@ -66,24 +66,37 @@ export const fetchCelLData = (body) => {
                         values.forEach((item, index) => {
                             item.x = index + 1;
                         });
-                        var color  =  processColor(generateRandomColor());
+                        var color;
+                        console.log(lstDataChart.filter(item => item.label == line));
+                        try{
+                            if(lstDataChart.filter(item => item.label == line)){
+                                color = lstDataChart.filter(item => item.label == line)[0].config.colorHex;
+                            }else{
+                                color = generateRandomColor();
+                            }
+                        }catch(e){
+                            color = generateRandomColor();
+                            // throw e;
+                        }
+
+                        
                         dataSets.push({
                             values: values,
                             label: line,
                             config: {
-                                colorHex:COLOR_SHOW[dataSets.length],
+                                colorHex:color,
                                 lineWidth: 2,
                                 drawValues: true,
                                 circleRadius: 5,
                                 highlightEnabled: true,
                                 drawHighlightIndicators: true,
-                                color: processColor(COLOR_SHOW[dataSets.length]),
+                                color: processColor(color),
                                 drawFilled: true,
                                 valueTextSize: 10,
                                 fillColor: processColor('white'),
                                 fillAlpha: 0,
                                 valueFormatter: "###.###",
-                                circleColor: processColor(COLOR_SHOW[dataSets.length]),
+                                circleColor: processColor(color),
                             }
                         });
                     }
