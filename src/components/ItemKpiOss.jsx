@@ -66,18 +66,23 @@ const ItemKpiOss = ({
                 <Divider />
                 <TouchableOpacity onPress={() => { navigation.navigate('KpiMimoScreen', { lstCellName: [item.cellName] }) }}>
                     <View style={style.oneRow}>
-                        <View style={style.oneCol}>
+                        {item.nodeId && <View style={style.oneCol}>
                             <CText label={'nodeId'} size={10} />
                             <CText label={item.nodeId} size={16} type={'bold'} />
-                        </View>
-                        <View style={style.oneCol}>
+                        </View>}
+                        {item.cellId && <View style={style.oneCol}>
                             <CText label={"cellId: "} size={10} />
                             <CText label={item.cellId} size={16} type={'bold'} />
-                        </View>
-                        <View style={style.oneCol}>
+                        </View>}
+                        {item.vendor && <View style={style.oneCol}>
+                            <CText label={"vendor: "} size={10} />
+                            <CText label={item.vendor} size={16} type={'bold'} />
+                        </View>}
+                        {item.euTranCell && <View style={style.oneCol}>
                             <CText label={"euTranCell: "} size={10} />
                             <CText label={item.euTranCell} size={16} type={'bold'} />
-                        </View>
+                        </View>}
+
                     </View>
                     <View style={{ flex: 1, marginHorizontal: 8 }}>
                         <CText label={'moName'} size={10} />
