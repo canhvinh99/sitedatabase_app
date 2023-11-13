@@ -54,9 +54,12 @@ export const fetchCelLData = (body) => {
                             values.push({
                                 x: 1, y: items[i].value,
                                 collectTime: items[i].collectTime,
-                                marker: items[i].value + "\n" + items[i].collectTimeLabel
+                                marker: items[i].cellName + "\n" + items[i].value + "\n" + items[i].labelTime
                             });
-                            dateArray.push(items[i].collectTime);
+                            if (!(dateArray.some((item) => item == items[i].collectTime))) {
+                                dateArray.push(items[i].collectTime);
+                            }
+
                         }
                         values.sort((a, b) => new Date(a.collectTime) - new Date(b.collectTime));
                         values.forEach((item, index) => {
@@ -74,7 +77,7 @@ export const fetchCelLData = (body) => {
                                 drawHighlightIndicators: true,
                                 color: processColor(color),
                                 drawFilled: true,
-                                valueTextSize: 0,
+                                valueTextSize: 10,
                                 fillColor: processColor('white'),
                                 fillAlpha: 45,
                                 valueFormatter: "###.###",
@@ -85,6 +88,7 @@ export const fetchCelLData = (body) => {
                 }
                 dateArray.push(data.toDateRoot);
                 dateArray.sort((a, b) => new Date(a.collectTime) - new Date(b.collectTime));
+                const lstDate = dateArray.map(item => convertDMYHMS(item));
                 dataSets.forEach((dataSet) => {
                     // Duyệt qua mỗi phần tử trong dataSet
                     dataSet.values.forEach((dataPoint) => {
@@ -108,7 +112,7 @@ export const fetchCelLData = (body) => {
                     },
                 },);
                 if (Array.isArray(dataSets)) {
-                    dispatch({ type: TYPES.GET_KPI_MIMO_CHART_SUCCESS, payload: { dataSets, dateArray } });
+                    dispatch({ type: TYPES.GET_KPI_MIMO_CHART_SUCCESS, payload: { dataSets, dateArray: lstDate } });
                 }
             } else {
                 console.log('err');

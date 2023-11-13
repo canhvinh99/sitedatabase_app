@@ -30,6 +30,7 @@ import SelectDropdown from 'react-native-select-dropdown';
 import { useRef } from 'react';
 import LoadingIndicator from '../components/LoadingIndicator.jsx';
 import { Toast } from 'react-native-toast-message/lib/src/Toast.js';
+import Input from '../components/Input.jsx';
 
 var isDay = new Date();
 const PAGE_SIZE = 10;
@@ -48,6 +49,7 @@ function KpiOssScreen({ navigation }) {
     const [filter, setFilter] = useState();
     const [cbxCellName, setCbxCellName] = useState(kpiState.listFilterCellName);
     const [lstCellName, setLstCellName] = useState([]);
+    const [euTranCell, setEuTranCell] = useState();
 
     useEffect(() => {
         dispatch(fetchFilterCellName({}));
@@ -71,7 +73,8 @@ function KpiOssScreen({ navigation }) {
             toDate: convertYMD(toDate),
             limitValue: (pageIndex + 1) * PAGE_SIZE,
             fromRow: 0,
-            cellName: cellCode
+            cellName: cellCode,
+            euTranCell: euTranCell ? euTranCell : null
         }
         dispatch(fetchAllCell(body, true));
     }
@@ -82,7 +85,8 @@ function KpiOssScreen({ navigation }) {
             toDate: convertYMD(toDate),
             limitValue: PAGE_SIZE,
             fromRow: 0,
-            cellName: cellCode
+            cellName: cellCode,
+            euTranCell: euTranCell ? euTranCell : null
         }
         dispatch(fetchAllCell(body));
     }
@@ -209,6 +213,23 @@ function KpiOssScreen({ navigation }) {
                         onChangeSearchInputText={(value) => {
                             onSearchCellName(value);
                         }}
+                    />
+                </View>
+                <View style={styles.row} >
+                    <View style={styles.leftRow}>
+                        <CText
+                            type='bold'
+                            size={15}
+                            label={"ECI :"}
+                        />
+                    </View>
+                    <Input
+                        style={styles.rightRow}
+                        value={euTranCell}
+                        onChangeText={setEuTranCell}
+                        placeholder={"ECI"}
+                        placeholderTextColor={colors.gray}
+                        keyboardType="numeric"
                     />
                 </View>
                 <View style={{ alignItems: 'center', marginVertical: 5 }}>

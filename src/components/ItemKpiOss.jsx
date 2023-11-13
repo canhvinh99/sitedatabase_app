@@ -43,61 +43,45 @@ const ItemKpiOss = ({
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
     const authState = useSelector((state) => state.authState);
     const { admin } = useSelector((state) => state.authState);
-    console.log(lstCellName);
     return (
         <Animated.View
             style={[style.edit, { backgroundColor: lstCellName.find(cell => cell == item.cellName) == 0 ? colors.primary : 'white' }, { opacity, transform: [{ translateX }] }]}
         >
-            <TouchableOpacity style={{ flex: 1 }}
-                onPress={() => { navigation.navigate('KpiMimoScreen', { lstCellName: [item.cellName] }) }}
-                onLongPress={() => { setLstCellName([item.cellName]); }}
-            >
-                {/* <View style={{ flex: 1, flexDirection: 'row' }}>
-                <View style={{ flex: 1, marginHorizontal: 4 }}>
-                    <CText label={'cell'} size={10} />
-                    <CText label={item.cellName} size={16} type={'bold'} />
-                </View>
-                <View style={{ flex: 1, marginHorizontal: 4 }}>
-                    <CText label={'cellId'} size={10} />
-                    <CText label={item.cellId} size={16} type={'bold'} />
-                </View>
-                <View style={{ flex: 1, marginHorizontal: 4 }}>
-                    <CText label={'nodeId'} size={10} />
-                    <CText label={item.nodeId} size={16} type={'bold'} />
-                </View>
-            </View> */}
+            <View style={{ flex: 1 }} >
                 <View style={[style.oneRow, { marginHorizontal: 8, justifyContent: 'space-between', alignItems: 'center' }]}>
                     <CText label={item.cellName} size={20} type={'bold'} color={generateRandomColor()} />
                     <CheckBox
                         value={item.selected}
                         onValueChange={(value) => {
                             // setCheckBox(value);
-                            dispatch(selecteCell(index,value));
+                            dispatch(selecteCell(index, value));
                             // setCheckBox(value);
                         }}
+                        boxType='square'
                     />
                 </View>
                 <Divider />
-                <View style={style.oneRow}>
-                    <View style={style.oneCol}>
-                        <CText label={'nodeId'} size={10} />
-                        <CText label={item.nodeId} size={16} type={'bold'} />
+                <TouchableOpacity onPress={() => { navigation.navigate('KpiMimoScreen', { lstCellName: [item.cellName] }) }}>
+                    <View style={style.oneRow}>
+                        <View style={style.oneCol}>
+                            <CText label={'nodeId'} size={10} />
+                            <CText label={item.nodeId} size={16} type={'bold'} />
+                        </View>
+                        <View style={style.oneCol}>
+                            <CText label={"cellId: "} size={10} />
+                            <CText label={item.cellId} size={16} type={'bold'} />
+                        </View>
+                        <View style={style.oneCol}>
+                            <CText label={"euTranCell: "} size={10} />
+                            <CText label={item.euTranCell} size={16} type={'bold'} />
+                        </View>
                     </View>
-                    <View style={style.oneCol}>
-                        <CText label={"cellId: "} size={10} />
-                        <CText label={item.cellId} size={16} type={'bold'} />
+                    <View style={{ flex: 1, marginHorizontal: 8 }}>
+                        <CText label={'moName'} size={10} />
+                        <CText label={item.moName} size={16} type={'bold'} />
                     </View>
-                    <View style={style.oneCol}>
-                        <CText label={"euTranCell: "} size={10} />
-                        <CText label={item.euTranCell} size={16} type={'bold'} />
-                    </View>
-                </View>
-                <View style={{ flex: 1, marginHorizontal: 8 }}>
-                    <CText label={'moName'} size={10} />
-                    <CText label={item.moName} size={16} type={'bold'} />
-                </View>
-
-            </TouchableOpacity>
+                </TouchableOpacity>
+            </View>
         </Animated.View>
     );
 };

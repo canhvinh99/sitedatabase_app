@@ -40,7 +40,7 @@ function KpiMimoScreen({ navigation, route }) {
     const kpiState = useSelector((state) => state.kpiState);
     const [cellCode, setCellCode] = useState();
     const [showSearchTab, setShowSearchTab] = useState(true);
-    const [fromDate, setFromDate] = useState(new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate()));
+    const [fromDate, setFromDate] = useState(new Date(isDay.getTime() - 4 * 60 * 60 * 1000));
     const [toDate, setToDate] = useState(new Date());
     const fromDateRef = useRef(fromDate);
     const toDateRef = useRef(toDate);
@@ -52,7 +52,7 @@ function KpiMimoScreen({ navigation, route }) {
     const dropdownRef = useRef({});
     const timeRef = useRef({});
     const [filter, setFilter] = useState();
-    const [loopTime, setLoopTime] = useState(15 * 60 * 1000);
+    const [loopTime, setLoopTime] = useState(10 * 1000);
     const [loopTimeLabel, setLoopTimeLabel] = useState();
     const intervalRef = useRef(null);
     const loopTimeRef = useRef(5);
@@ -297,7 +297,7 @@ function KpiMimoScreen({ navigation, route }) {
                         }}
                         renderDropdownIcon={isOpened => {
                             return <TouchableOpacity onPress={() => {
-                                timeRef.current.reset(), setLoopTime(15 * 60 * 1000), setLoopTimeLabel()
+                                timeRef.current.reset(), setLoopTime(10 * 1000), setLoopTimeLabel()
                             }}>
                                 <IconIonicons name={'refresh'} color={'green'} size={23} />
                             </TouchableOpacity>
