@@ -1,5 +1,5 @@
 import {
-    StyleSheet, TouchableOpacity, View, Animated
+    StyleSheet, TouchableOpacity, View, Animated, Platform
 } from 'react-native';
 import { colors } from '../constants/theme.js';
 import React, { useEffect, useState, memo } from 'react';
@@ -50,15 +50,18 @@ const ItemKpiOss = ({
             <View style={{ flex: 1 }} >
                 <View style={[style.oneRow, { marginHorizontal: 8, justifyContent: 'space-between', alignItems: 'center' }]}>
                     <CText label={item.cellName} size={20} type={'bold'} color={generateRandomColor()} />
-                    <CheckBox
-                        value={item.selected}
-                        onValueChange={(value) => {
-                            // setCheckBox(value);
-                            dispatch(selecteCell(index, value));
-                            // setCheckBox(value);
-                        }}
-                        boxType='square'
-                    />
+                    <View style={style.checkBChooseImage}>
+                        <CheckBox
+                            value={item.selected}
+                            onValueChange={(value) => {
+                                // setCheckBox(value);
+                                dispatch(selecteCell(index, value));
+                                // setCheckBox(value);
+                            }}
+                            boxType='square'
+                        />
+                    </View>
+
                 </View>
                 <Divider />
                 <TouchableOpacity onPress={() => { navigation.navigate('KpiMimoScreen', { lstCellName: [item.cellName] }) }}>
@@ -95,7 +98,7 @@ const style = StyleSheet.create({
         borderRadius: 10,
         margin: 7,
         padding: 5,
-        elevation: 7,
+        elevation: Platform.OS === 'android' ? 7 : 3,
         shadowColor: 'black',
         shadowOffset: { width: 5, height: 5 },
         shadowOpacity: 1,
@@ -108,6 +111,10 @@ const style = StyleSheet.create({
         flex: 1.3, justifyContent: 'flex-start', alignItems: 'flex-start', marginLeft: 5
     },
     oneRow: { flex: 1, marginTop: 5, marginHorizontal: 4, flexDirection: 'row', alignItems: 'flex-end' },
-    oneCol: { flex: 1, marginTop: 5, marginHorizontal: 4 }
+    oneCol: { flex: 1, marginTop: 5, marginHorizontal: 4 },
+    checkBChooseImage: {
+        backgroundColor: '#FFFF',
+        transform: Platform.OS === 'ios' ? [{ scaleX: 0.7 }, { scaleY: 0.7 }] : [{ scaleX: 1 }, { scaleY: 1 }]
+    },
 });
 export default memo(ItemKpiOss);
