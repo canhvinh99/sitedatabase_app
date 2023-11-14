@@ -230,6 +230,7 @@ export const VI = {
     PASS: 'Đạt chỉ tiêu',
     NOT_PASS: "Không đạt chỉ tiêu",
     SELECT_ALL: "Chọn tất cả",
-    UN_SELECT_ALL: "Bỏ chọn tất cả"
+    UN_SELECT_ALL: "Bỏ chọn tất cả",
+    VIEW_DETAIL: "Xem chi tiết"
   };
   

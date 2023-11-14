@@ -225,5 +225,6 @@ export const EN = {
   PASS: 'Pass',
   NOT_PASS: "Not pass",
   SELECT_ALL: "Select all",
-  UN_SELECT_ALL: "Deselect all"
+  UN_SELECT_ALL: "Deselect all",
+  VIEW_DETAIL: "View details"
 };

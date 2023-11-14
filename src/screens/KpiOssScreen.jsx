@@ -143,11 +143,6 @@ function KpiOssScreen({ navigation }) {
                         <Icon name={"chevron-left"} size={30} color={colors.white} />
                     </TouchableOpacity>
                 )}
-                rightAction={(
-                    <TouchableOpacity onPress={() => { onViewMulCell() }} style={{ backgroundColor: colors.primary, padding: 10, borderRadius: 10 }}>
-                        <IconAntDesign name="areachart" size={30} color={colors.white} style={{}} />
-                    </TouchableOpacity>
-                )}
             />
             <Divider />
             <View style={{ paddingTop: 5, display: showSearchTab ? "flex" : "none", backgroundColor: colors.white }}>
@@ -253,12 +248,18 @@ function KpiOssScreen({ navigation }) {
                         keyboardType="numeric"
                     />
                 </View>
-                <View style={{ alignItems: 'center', marginVertical: 5 }}>
+                <View style={{ alignItems: 'center', marginVertical: 5, flexDirection:'row', justifyContent:'space-evenly' }}>
                     <Button
                         label={languageData.SEARCH}
-                        style={{ width: sizes.width / 2.5, height: sizes.height / 20 }}
+                        style={{ width: sizes.width / 3, height: sizes.height / 20 }}
                         onPress={() => { onSearchPress() }}
                         loading={kpiState.loading}
+                    />
+                    <Button
+                        label={languageData.VIEW_DETAIL}
+                        style={{ width: sizes.width / 3, height: sizes.height / 20 }}
+                        onPress={() => { onViewMulCell() }}
+                        // loading={kpiState.loading}
                     />
                 </View>
             </View>

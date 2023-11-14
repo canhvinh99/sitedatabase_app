@@ -226,5 +226,6 @@ export const LA = {
   PASS: 'ຜ່ານ',
   NOT_PASS: "ບໍ່ຜ່ານ",
   SELECT_ALL: "ເລືອກ​ທັງ​ຫມົດ",
-  UN_SELECT_ALL: "ຍົກເລີກການເລືອກທັງໝົດ"
+  UN_SELECT_ALL: "ຍົກເລີກການເລືອກທັງໝົດ",
+  VIEW_DETAIL: "ເບິ່ງ​ລາຍ​ລະ​ອຽດ"
 };

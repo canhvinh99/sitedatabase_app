@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     chart: {
-        height: sizes.height * 0.75,
+        height: sizes.height * 0.6,
     },
 });
 
