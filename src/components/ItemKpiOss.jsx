@@ -98,7 +98,7 @@ const ItemKpiOss = ({
                         label={item.result > item.value ? languageData.NOT_PASS : languageData.PASS}
                         size={15} type={'bold'} color={item.result > item.value ? "red" : "green"}
                         style={{
-                            backgroundColor: item.result > item.value ? rgba(218, 37, 29, 0.1) : 'rgba(0, 130, 13, 0.1)',
+                            backgroundColor: item.result > item.value ? 'rgba(218, 37, 29, 0.1)' : 'rgba(0, 130, 13, 0.1)',
                             padding: 5, borderRadius: 5
                         }} />
                 </View>
