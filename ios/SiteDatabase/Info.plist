@@ -58,7 +58,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>This app requires to access your location to add location for information customer</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>This app requires to access camera to capture image for information customer</string>
+	<string>This app requires camera access to take cell/sector/stationhouse images to complete your recording</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>This app requires to your calendar to choose calendar for information customer</string>
 	<key>NSContactsUsageDescription</key>
