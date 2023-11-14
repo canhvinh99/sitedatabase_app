@@ -259,7 +259,7 @@ function KpiOssScreen({ navigation }) {
                         label={languageData.VIEW_DETAIL}
                         style={{ width: sizes.width / 3, height: sizes.height / 20 }}
                         onPress={() => { onViewMulCell() }}
-                        // loading={kpiState.loading}
+                        loading={kpiState.loading}
                     />
                 </View>
             </View>

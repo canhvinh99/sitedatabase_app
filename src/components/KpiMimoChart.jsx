@@ -64,12 +64,13 @@ const KpiMimoChart = () => {
             granularity: 1,
             axisMaximum: 3,
             axisMinimum: 0,
+            textSize: 8,
             // centerAxisLabels: true,
             labelCount: 10,
             position: "BOTTOM",
-            yOffset: 10,
+            yOffset: 0,
             labelRotationAngle: -45,
-            drawAxisLine: true
+            drawAxisLine: true,
         },
     });
     useEffect(() => {
@@ -140,7 +141,7 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     chart: {
-        height: sizes.height * 0.6,
+        height: sizes.height * 0.55,
     },
 });
 
