@@ -275,7 +275,7 @@ function KpiMimoScreen({ navigation, route }) {
                                 setLoopTime(item.value);
                                 setLoopTimeLabel(item.label);
                             }}
-                            defaultButtonText={loopTimeLabel ? loopTimeLabel : languageData.DEFAULT}
+                            defaultButtonText={loopTimeLabel ? loopTimeLabel : languageData.TEN_SECONDS}
                             buttonTextAfterSelection={(selectedItem, index) => {
                                 return selectedItem.label;
                             }}
@@ -294,7 +294,7 @@ function KpiMimoScreen({ navigation, route }) {
                                 fontSize: 14,
                                 textAlign: 'left',
                                 marginLeft: 3,
-                                opacity: loopTimeLabel ? 1 : 0.4
+                                opacity: loopTimeLabel ? 1 : 1
                             }}
                             renderDropdownIcon={isOpened => {
                                 return <TouchableOpacity onPress={() => {
@@ -322,7 +322,7 @@ function KpiMimoScreen({ navigation, route }) {
                             onPress={() => { onSearchPress() }}
                             loading={kpiState.loading}
                         />
-                        <CText label={formatMiniTime(timeLeft / 1000)} style={{ marginHorizontal: 20, flex: 1, textAlign: 'right' }} />
+                        <CText label={""} style={{ marginHorizontal: 20, flex: 1, textAlign: 'right' }} />
                     </View>
                 </View>
                 <Divider />
