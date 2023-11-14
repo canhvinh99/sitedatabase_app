@@ -272,7 +272,7 @@ function KpiOssScreen({ navigation }) {
                         : <Icon name={"chevron-up"} size={28} color={colors.black} />
                 }
                 <View style={{ marginHorizontal: 20, flex: 1, alignItems: 'flex-end' }}>
-                    <TouchableOpacity onPress={() => { selectAllPress() }} style={{ backgroundColor: colors.primaryLight, padding: 10, borderRadius: 10 }}>
+                    <TouchableOpacity onPress={() => { selectAllPress() }} disabled={kpiState.loading} style={{ backgroundColor: colors.primaryLight, padding: 10, borderRadius: 10 }}>
                         <CText label={ checkAll ? languageData.UN_SELECT_ALL : languageData.SELECT_ALL} type={'bold'} />
                     </TouchableOpacity>
                 </View>
