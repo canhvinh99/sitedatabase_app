@@ -30,17 +30,19 @@ import KpiMimoChart from '../components/KpiMimoChart.jsx';
 import { useRef } from 'react';
 import SelectDropdown from 'react-native-select-dropdown';
 import { TYPES } from '../store/types.js';
+import moment from 'moment';
 
 var isDay = new Date();
 const PAGE_SIZE = 10;
 function KpiMimoScreen({ navigation, route }) {
+    console.log(moment().format('YYYY-MM-DDTHH:mm:ss'));
     const props = route.params;
     const dispatch = useDispatch();
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
     const kpiState = useSelector((state) => state.kpiState);
     const [cellCode, setCellCode] = useState();
     const [showSearchTab, setShowSearchTab] = useState(true);
-    const [fromDate, setFromDate] = useState(new Date(isDay.getTime() - 4 * 60 * 60 * 1000));
+    const [fromDate, setFromDate] = useState(moment(isDay).subtract(4, 'hours').toDate());
     const [toDate, setToDate] = useState(new Date());
     const fromDateRef = useRef(fromDate);
     const toDateRef = useRef(toDate);
@@ -169,7 +171,7 @@ function KpiMimoScreen({ navigation, route }) {
                     style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
                     title={'KPI MIMO'}
                     leftAction={(
-                        <TouchableOpacity onPress={() => { dispatch({ type: TYPES.GET_ALL_CELL_KPI_SUCCESS, payload: [] }); navigation.goBack() }}>
+                        <TouchableOpacity onPress={() => { navigation.goBack() }}>
                             <Icon name={"chevron-left"} size={30} color={colors.white} />
                         </TouchableOpacity>
                     )}

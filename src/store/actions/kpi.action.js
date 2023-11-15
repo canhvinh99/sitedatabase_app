@@ -53,9 +53,9 @@ export const fetchCelLData = (body) => {
                         for (var i = 0; i < items.length; i++) {
                             // var collectTimeLabel = items[i].collectTimeLabel;
                             values.push({
-                                x: 1, y: items[i].value,
+                                x: 1, y: items[i].value / 100,
                                 collectTime: items[i].collectTime,
-                                marker: items[i].cellName + "\n" + items[i].value + "\n" + items[i].labelTime
+                                marker: items[i].cellName + "\n\t" + items[i].value + "%" + "\t\n" + items[i].labelTime
                             });
                             if (!(dateArray.some((item) => item == items[i].collectTime))) {
                                 dateArray.push(items[i].collectTime);
@@ -68,23 +68,23 @@ export const fetchCelLData = (body) => {
                         });
                         var color;
                         console.log(lstDataChart.filter(item => item.label == line));
-                        try{
-                            if(lstDataChart.filter(item => item.label == line)){
+                        try {
+                            if (lstDataChart.filter(item => item.label == line)) {
                                 color = lstDataChart.filter(item => item.label == line)[0].config.colorHex;
-                            }else{
+                            } else {
                                 color = generateRandomColor();
                             }
-                        }catch(e){
+                        } catch (e) {
                             color = generateRandomColor();
                             // throw e;
                         }
 
-                        
+
                         dataSets.push({
                             values: values,
                             label: line,
                             config: {
-                                colorHex:color,
+                                colorHex: color,
                                 lineWidth: 2,
                                 drawValues: true,
                                 circleRadius: 5,
@@ -95,7 +95,7 @@ export const fetchCelLData = (body) => {
                                 valueTextSize: 10,
                                 fillColor: processColor('white'),
                                 fillAlpha: 0,
-                                valueFormatter: "###.###",
+                                valueFormatter: "###.##%",
                                 circleColor: processColor(color),
                             }
                         });
@@ -116,10 +116,10 @@ export const fetchCelLData = (body) => {
                     });
                 });
                 dataSets.push({
-                    values: [{ y: 20 }, { y: 20 }],
+                    values: [{ y: 0.2 }, { y: 0.2 }],
                     label: store.getState().languageState.languageData.TARGET,
                     config: {
-                        colorHex:'green',
+                        colorHex: 'green',
                         drawValues: false,
                         drawCircles: false,
                         lineWidth: 2,

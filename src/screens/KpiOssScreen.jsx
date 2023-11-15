@@ -54,19 +54,22 @@ function KpiOssScreen({ navigation }) {
     const [checkAll, setCheckAll] = useState(false);
 
     useEffect(() => {
+        onSearchPress();
         dispatch(fetchFilterCellName({}));
     }, [filter]);
     useEffect(() => {
         setCbxCellName(kpiState.listFilterCellName);
     }, [kpiState.loadingCbx]);
     const onSearchCellName = (value) => {
-        const current = kpiState.listFilterCellName.filter((item) => {
-            return changealias(item).toLowerCase().includes(changealias(value).toLowerCase())
-        });
         setCellCode(value);
-        setCbxCellName(current);
+        dispatch(fetchFilterCellName({cellName: value}))
+        // console.log(current);
+        // setCbxCellName(current);
     };
     const onEndReached = () => {
+        if (kpiState.listKpiOss.length < PAGE_SIZE) {
+            return;
+        }
         if (kpiState.listKpiOss.length > 0) {
             setPageIndex(pageIndex + 1)
         }
@@ -222,7 +225,7 @@ function KpiOssScreen({ navigation }) {
                         searchPlaceHolder={languageData.TYPE}
                         searchPlaceHolderColor={'darkgrey'}
                         renderSearchInputLeftIcon={() => {
-                            return <TouchableOpacity onPress={() => { dispatch(fetchFilterCellName({})) }}>
+                            return <TouchableOpacity onPress={() => { dispatch(fetchFilterCellName({cellName: cellCode})) }}>
                                 {kpiState.loadingCbx ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
                             </TouchableOpacity>
                         }}

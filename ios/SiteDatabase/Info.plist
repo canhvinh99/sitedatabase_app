@@ -48,11 +48,11 @@
 		</dict>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>This app requires to access your photo library to add image for information customer</string>
+	<string>This app requires permission to access your camera so you can use the photo capture feature when adding cellsector/stationhouse records</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>This app requires to access your location to add location for information customer</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>This app requires camera access to take cell/sector/stationhouse images to complete your recording</string>
+	<string>This app requires permission to access your photo library so you can use the image picker feature when adding cellsector/stationhouse records</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>This app requires to your calendar to choose calendar for information customer</string>
 	<key>NSContactsUsageDescription</key>

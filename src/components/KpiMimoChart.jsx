@@ -43,11 +43,12 @@ const KpiMimoChart = () => {
         selectedEntry: "",
         yAxis: {
             left: {
-                axisMaximum: 100, granularity: 20, drawAxisLine: true,
+                axisMaximum: 1.1, granularity: 0.20, drawAxisLine: true,
+                valueFormatter: "###.##%",
                 limitLines:
                     [
                         {
-                            limit: 20,
+                            limit: 0.2,
                             label: languageData.TARGET + " 20%",
                             lineColor: processColor('green'),
                             lineWidth: 2,
@@ -120,7 +121,7 @@ const KpiMimoChart = () => {
                         kpiState.kpiMimoChartData.map((item, index) => {
                             return (
                                 <View key={index} style={{ flexDirection: 'row', margin: 5, alignItems: 'center' }}>
-                                    <View style={{ padding: 10, backgroundColor: item.config.colorHex, borderRadius: 5 }} />
+                                    <View style={{ padding: 10, backgroundColor: item.config.colorHex, borderRadius: 5, marginHorizontal: 5 }} />
                                     <CText label={item.label} type={'bold'} size={10}/>
                                 </View>
                             )
