@@ -117,7 +117,7 @@ const style = StyleSheet.create({
         margin: 7,
         padding: 5,
         elevation: Platform.OS === 'android' ? 7 : 3,
-        shadowColor: 'black',
+        shadowColor: 'gray',
         shadowOffset: { width: 5, height: 5 },
         shadowOpacity: 1,
         shadowRadius: 8,
