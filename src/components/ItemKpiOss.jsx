@@ -64,7 +64,7 @@ const ItemKpiOss = ({
 
                 </View>
                 <Divider />
-                <TouchableOpacity onPress={() => { navigation.navigate('KpiMimoScreen', { lstCellName: [item.cellName] }) }}>
+                <TouchableOpacity onPress={() => { }}>
                     <View style={style.oneRow}>
                         {item.nodeId && <View style={style.oneCol}>
                             <CText label={languageData.NODE_ID} size={10} />

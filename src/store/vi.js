@@ -231,6 +231,8 @@ export const VI = {
     NOT_PASS: "Không đạt chỉ tiêu",
     SELECT_ALL: "Chọn tất cả",
     UN_SELECT_ALL: "Bỏ chọn tất cả",
-    VIEW_DETAIL: "Xem chi tiết"
+    VIEW_DETAIL: "Xem chi tiết",
+    KPI_TU_PRB_DL_CHART: "Biểu đồ KPI TU PRB DL",
+    KPI_TU_PRB_DL: "KPI TU PRB DL",
   };
   

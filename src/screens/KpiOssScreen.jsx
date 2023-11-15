@@ -96,13 +96,13 @@ function KpiOssScreen({ navigation }) {
         dispatch(fetchAllCell(body));
     }
 
-    const onViewMulCell = () => {
+    const onViewMulCell = (value) => {
         try {
             const selectedCellNames = kpiState.listKpiOss
                 .filter((item) => item.selected)
                 .map((item) => item.cellName);
             if (selectedCellNames.length) {
-                navigation.navigate('KpiMimoScreen', { lstCellName: selectedCellNames })
+                navigation.navigate('KpiMimoScreen', { lstCellName: selectedCellNames, type: value  })
             } else {
                 Toast.show({
                     type: 'error',
@@ -254,14 +254,20 @@ function KpiOssScreen({ navigation }) {
                 <View style={{ alignItems: 'center', marginVertical: 5, flexDirection:'row', justifyContent:'space-evenly' }}>
                     <Button
                         label={languageData.SEARCH}
-                        style={{ width: sizes.width / 3, height: sizes.height / 20 }}
+                        style={{ width: sizes.width / 4, height: sizes.height / 20 }}
                         onPress={() => { onSearchPress() }}
                         loading={kpiState.loading}
                     />
                     <Button
-                        label={languageData.VIEW_DETAIL}
-                        style={{ width: sizes.width / 3, height: sizes.height / 20 }}
-                        onPress={() => { onViewMulCell() }}
+                        label={"Trend KPI MIMO"}
+                        style={{ width: sizes.width / 4, height: sizes.height / 20 }}
+                        onPress={() => { onViewMulCell(1) }}
+                        loading={kpiState.loading}
+                    />
+                    <Button
+                        label={"Trend KPI TU PRB DL"}
+                        style={{ width: sizes.width / 4, height: sizes.height / 20 }}
+                        onPress={() => { onViewMulCell(2) }}
                         loading={kpiState.loading}
                     />
                 </View>

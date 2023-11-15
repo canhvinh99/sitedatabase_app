@@ -13,7 +13,7 @@ import CText from './Text';
 import languageReducer from '../store/reducers/language.reducer';
 import { sizes } from '../constants/theme';
 
-const KpiMimoChart = () => {
+const KpiMimoChart = (props) => {
     const kpiState = useSelector((state) => state.kpiState);
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
 
@@ -45,7 +45,7 @@ const KpiMimoChart = () => {
             left: {
                 axisMaximum: 110, granularity: 20, drawAxisLine: true,
                 limitLines:
-                    [
+                    props.limitLine ? [
                         {
                             limit: 20,
                             label: languageData.TARGET + " 20%",
@@ -54,7 +54,7 @@ const KpiMimoChart = () => {
                             valueTextColor: processColor('green'),
                             lineDashPhase: 0,
                         },
-                    ]
+                    ] : []
             },
             right: { enabled: false }
         },
@@ -100,7 +100,7 @@ const KpiMimoChart = () => {
                         ? <LineChart
                             style={styles.chart}
                             data={chartData.data}
-                            chartDescription={{ text: languageData.KPI_MIMO_CHART, textSize: 14 }}
+                            chartDescription={{ text: props.chartName + "%", textSize: 14 }}
                             legend={chartData.legend}
                             marker={chartData.marker}
                             borderWidth={1}
@@ -121,7 +121,7 @@ const KpiMimoChart = () => {
                             return (
                                 <View key={index} style={{ flexDirection: 'row', margin: 5, alignItems: 'center' }}>
                                     <View style={{ padding: 10, backgroundColor: item.config.colorHex, borderRadius: 5, marginHorizontal: 5 }} />
-                                    <CText label={item.label} type={'bold'} size={10}/>
+                                    <CText label={item.label} type={'bold'} size={10} />
                                 </View>
                             )
                         })

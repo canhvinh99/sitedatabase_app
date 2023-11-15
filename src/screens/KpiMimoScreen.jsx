@@ -159,7 +159,7 @@ function KpiMimoScreen({ navigation, route }) {
             // cellName: props.cellName ? props.cellName : '',
             lstCellName: props.lstCellName
         }
-        dispatch(fetchCelLData(body));
+        dispatch(fetchCelLData(body, props.type));
     }
     return (
         <Container style={{
@@ -169,7 +169,7 @@ function KpiMimoScreen({ navigation, route }) {
             <ScrollView>
                 <TopNavigation
                     style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
-                    title={'KPI MIMO'}
+                    title={props.type == 1 ? 'KPI MIMO' : 'KPI TU PRB DL'}
                     leftAction={(
                         <TouchableOpacity onPress={() => { navigation.goBack() }}>
                             <Icon name={"chevron-left"} size={30} color={colors.white} />
@@ -328,46 +328,46 @@ function KpiMimoScreen({ navigation, route }) {
                     </View>
                 </View>
                 <Divider />
-                <KpiMimoChart />
-            <DatePicker
-                maximumDate={toDate}
-                modal
-                open={fromDateOpen}
-                date={fromDate}
-                mode='datetime'
-                onConfirm={(date) => {
-                    setFromDateOpen(false)
-                    setFromDate(date)
-                }}
-                onCancel={() => {
-                    setFromDateOpen(false)
-                }}
-                confirmText='Xác nhận'
-                cancelText='Hủy'
-                title='Từ ngày'
-                theme='light'
+                <KpiMimoChart limitLine={props.type == 1 ? true : false} chartName={props.type == 1 ? languageData.KPI_MIMO_CHART : languageData.KPI_TU_PRB_DL_CHART} />
+                <DatePicker
+                    maximumDate={toDate}
+                    modal
+                    open={fromDateOpen}
+                    date={fromDate}
+                    mode='datetime'
+                    onConfirm={(date) => {
+                        setFromDateOpen(false)
+                        setFromDate(date)
+                    }}
+                    onCancel={() => {
+                        setFromDateOpen(false)
+                    }}
+                    confirmText='Xác nhận'
+                    cancelText='Hủy'
+                    title='Từ ngày'
+                    theme='light'
 
-            />
-            <DatePicker
-                maximumDate={isDay}
-                minimumDate={fromDate}
-                modal
-                open={toDateOpen}
-                date={toDate}
-                mode='datetime'
-                onConfirm={(date) => {
-                    setToDateOpen(false)
-                    setToDate(date)
-                    setChangedToDate(true)
-                }}
-                onCancel={() => {
-                    setToDateOpen(false)
-                }}
-                confirmText='Xác nhận'
-                cancelText='Hủy'
-                title='Đến ngày'
-                theme='light'
-            />
+                />
+                <DatePicker
+                    maximumDate={isDay}
+                    minimumDate={fromDate}
+                    modal
+                    open={toDateOpen}
+                    date={toDate}
+                    mode='datetime'
+                    onConfirm={(date) => {
+                        setToDateOpen(false)
+                        setToDate(date)
+                        setChangedToDate(true)
+                    }}
+                    onCancel={() => {
+                        setToDateOpen(false)
+                    }}
+                    confirmText='Xác nhận'
+                    cancelText='Hủy'
+                    title='Đến ngày'
+                    theme='light'
+                />
             </ScrollView>
         </Container>
     );

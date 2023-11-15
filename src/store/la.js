@@ -227,5 +227,7 @@ export const LA = {
   NOT_PASS: "ບໍ່ຜ່ານ",
   SELECT_ALL: "ເລືອກ​ທັງ​ຫມົດ",
   UN_SELECT_ALL: "ຍົກເລີກການເລືອກທັງໝົດ",
-  VIEW_DETAIL: "ເບິ່ງ​ລາຍ​ລະ​ອຽດ"
+  VIEW_DETAIL: "ເບິ່ງ​ລາຍ​ລະ​ອຽດ",
+  KPI_TU_PRB_DL_CHART: "ຕາຕະລາງ KPI TU PRB DL",
+  KPI_TU_PRB_DL: "KPI TU PRB DL",
 };

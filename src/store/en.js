@@ -226,5 +226,7 @@ export const EN = {
   NOT_PASS: "Not pass",
   SELECT_ALL: "Select all",
   UN_SELECT_ALL: "Deselect all",
-  VIEW_DETAIL: "View details"
+  VIEW_DETAIL: "View details",
+  KPI_TU_PRB_DL_CHART: "KPI TU PRB DL chart",
+  KPI_TU_PRB_DL: "KPI TU PRB DL"
 };
