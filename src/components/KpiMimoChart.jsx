@@ -43,7 +43,7 @@ const KpiMimoChart = () => {
         selectedEntry: "",
         yAxis: {
             left: {
-                axisMaximum: 100, granularity: 20, drawAxisLine: true,
+                axisMaximum: 110, granularity: 20, drawAxisLine: true,
                 limitLines:
                     [
                         {
@@ -141,6 +141,7 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     chart: {
+        paddingTop: 5,
         height: sizes.height * 0.55,
     },
 });

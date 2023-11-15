@@ -55,7 +55,7 @@ export const fetchCelLData = (body) => {
                             values.push({
                                 x: 1, y: items[i].value,
                                 collectTime: items[i].collectTime,
-                                marker: items[i].cellName + "\n\t\t" + items[i].value + "%" + "\t\t\n" + items[i].labelTime
+                                marker: items[i].cellName+ "\n" + items[i].value + "%" + "\n" + items[i].labelTime
                             });
                             if (!(dateArray.some((item) => item == items[i].collectTime))) {
                                 dateArray.push(items[i].collectTime);
