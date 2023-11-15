@@ -43,12 +43,11 @@ const KpiMimoChart = () => {
         selectedEntry: "",
         yAxis: {
             left: {
-                axisMaximum: 1.1, granularity: 0.20, drawAxisLine: true,
-                valueFormatter: "###.##%",
+                axisMaximum: 100, granularity: 20, drawAxisLine: true,
                 limitLines:
                     [
                         {
-                            limit: 0.2,
+                            limit: 20,
                             label: languageData.TARGET + " 20%",
                             lineColor: processColor('green'),
                             lineWidth: 2,
