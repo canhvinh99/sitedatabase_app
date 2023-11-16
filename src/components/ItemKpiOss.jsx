@@ -64,52 +64,51 @@ const ItemKpiOss = ({
                 <Divider />
                 <TouchableOpacity onPress={() => { setShowMore(!showMore) }}>
                     <View style={style.oneRow}>
-
-                        {item.tu ? <View style={style.oneCol}>
-                            <CText label={"TU PRB DL: "} size={10} />
-                            <CText label={item.tu} size={16} type={'bold'} />
-                        </View> : null}
-                        {item.value ? <View style={style.oneCol}>
-                            <CText label={"%RI2 Report: "} size={10} />
-                            <CText label={item.value} size={16} type={'bold'} />
-                        </View> : null}
-                        {item.target ? <View style={style.oneCol}>
-                            <CText label={"Target MIMO: "} size={10} />
-                            <CText label={item.target} size={16} type={'bold'} />
-                        </View> : null}
-                        {item.vendor ? <View style={style.oneCol}>
+                        <View style={style.oneCol}>
                             <CText label={"Vendor: "} size={10} />
-                            <CText label={item.vendor} size={16} type={'bold'} />
-                        </View> : null}
+                            <CText label={item.vendor != undefined ? item.vendor : null} size={16} type={'bold'} />
+                        </View>
+                        <View style={style.oneCol}>
+                            <CText label={"Target MIMO: "} size={10} />
+                            <CText label={item.target != undefined ? item.target : null} size={16} type={'bold'} />
+                        </View>
+                        <View style={style.oneCol}>
+                            <CText label={"TU PRB DL: "} size={10} />
+                            <CText label={typeof item.tu != "undefined" ? item.tu.toString() : null} size={16} type={'bold'} />
+                        </View>
+                        <View style={style.oneCol}>
+                            <CText label={"%RI2 Report: "} size={10} />
+                            <CText label={typeof item.value != "undefined" ? item.value.toString() : null} size={16} type={'bold'} />
+                        </View>
                     </View>
                     <View style={{ display: showMore ? "flex" : 'none' }}>
                         <View style={style.oneRow}>
-                            {item.psTraffic ? <View style={style.oneRow}>
+                            <View style={style.oneCol}>
                                 <CText label={"PS Traffic: "} size={10} style={style.padd2} />
-                                <CText label={item.psTraffic} size={16} type={'bold'} />
-                            </View> : null}
-                            {item.maxUser ? <View style={style.oneRow}>
-                                <CText label={"MaxUser: "} size={10} style={style.padd2} />
-                                <CText label={item.maxUser} size={16} type={'bold'} />
-                            </View> : null}
-                            {item.thrputDl ? <View style={style.oneRow}>
+                                <CText label={item.psTraffic != undefined ? item.psTraffic.toString() : null} size={16} type={'bold'} />
+                            </View>
+                            <View style={style.oneCol}>
                                 <CText label={"Thrput DL: "} size={10} style={style.padd2} />
-                                <CText label={item.thrputDl} size={16} type={'bold'} />
-                            </View> : null}
+                                <CText label={item.thrputDl != undefined ? item.thrputDl.toString() : null} size={16} type={'bold'} />
+                            </View>
+                            <View style={style.oneCol}>
+                                <CText label={"MaxUser: "} size={10} style={style.padd2} />
+                                <CText label={item.maxUser != undefined ? item.maxUser.toString() : null} size={16} type={'bold'} />
+                            </View>
                         </View>
                         <View style={style.oneRow}>
-                            {item.nodeId ? <View style={style.oneRow}>
+                            <View style={style.oneCol}>
                                 <CText label={languageData.NODE_ID + " :"} size={10} style={style.padd2} />
-                                <CText label={item.nodeId} size={16} type={'bold'} />
-                            </View> : null}
-                            {item.cellId ? <View style={style.oneRow}>
-                                <CText label={languageData.CELL_ID + " :"} size={10} style={style.padd2} />
-                                <CText label={item.cellId} size={16} type={'bold'} />
-                            </View> : null}
-                            {item.euTranCell ? <View style={style.oneRow}>
+                                <CText label={item.nodeId != undefined ? item.nodeId.toString() : null} size={16} type={'bold'} />
+                            </View>
+                            <View style={style.oneCol}>
                                 <CText label={"ECI: "} size={10} style={style.padd2} />
-                                <CText label={item.euTranCell} size={16} type={'bold'} />
-                            </View> : null}
+                                <CText label={item.euTranCell != undefined ? item.euTranCell.toString() : null} size={16} type={'bold'} />
+                            </View>
+                            <View style={style.oneCol}>
+                                <CText label={languageData.CELL_ID + " :"} size={10} style={style.padd2} />
+                                <CText label={item.cellId != undefined ? item.cellId.toString() : null} size={16} type={'bold'} />
+                            </View>
                         </View>
                     </View>
                 </TouchableOpacity>

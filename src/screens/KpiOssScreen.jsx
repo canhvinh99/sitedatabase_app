@@ -62,12 +62,15 @@ function KpiOssScreen({ navigation }) {
     }, [kpiState.loadingCbx]);
     const onSearchCellName = (value) => {
         setCellCode(value);
-        dispatch(fetchFilterCellName({cellName: value}))
+        dispatch(fetchFilterCellName({ cellName: value }))
         // console.log(current);
         // setCbxCellName(current);
     };
     const onEndReached = () => {
         if (kpiState.listKpiOss.length < PAGE_SIZE) {
+            return;
+        }
+        if (kpiState.listKpiOss.length % PAGE_SIZE != 0) {
             return;
         }
         if (kpiState.listKpiOss.length > 0) {
@@ -102,7 +105,7 @@ function KpiOssScreen({ navigation }) {
                 .filter((item) => item.selected)
                 .map((item) => item.cellName);
             if (selectedCellNames.length) {
-                navigation.navigate('KpiMimoScreen', { lstCellName: selectedCellNames, type: value  })
+                navigation.navigate('KpiMimoScreen', { lstCellName: selectedCellNames, type: value })
             } else {
                 Toast.show({
                     type: 'error',
@@ -225,7 +228,7 @@ function KpiOssScreen({ navigation }) {
                         searchPlaceHolder={languageData.TYPE}
                         searchPlaceHolderColor={'darkgrey'}
                         renderSearchInputLeftIcon={() => {
-                            return <TouchableOpacity onPress={() => { dispatch(fetchFilterCellName({cellName: cellCode})) }}>
+                            return <TouchableOpacity onPress={() => { dispatch(fetchFilterCellName({ cellName: cellCode })) }}>
                                 {kpiState.loadingCbx ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
                             </TouchableOpacity>
                         }}
@@ -251,25 +254,11 @@ function KpiOssScreen({ navigation }) {
                         keyboardType="numeric"
                     />
                 </View>
-                <View style={{ alignItems: 'center', marginVertical: 5, flexDirection:'row', justifyContent:'space-evenly' }}>
+                <View style={{ alignItems: 'center', marginVertical: 5, flexDirection: 'row', justifyContent: 'space-evenly' }}>
                     <Button
                         label={languageData.SEARCH}
-                        style={{ width: sizes.width / 4, height: sizes.height / 20 }}
+                        style={{ width: sizes.width / 2, height: sizes.height / 20 }}
                         onPress={() => { onSearchPress() }}
-                        loading={kpiState.loading}
-                        sizeText={12}
-                    />
-                    <Button
-                        label={"Trend KPI MIMO"}
-                        style={{ width: sizes.width / 4, height: sizes.height / 20 }}
-                        onPress={() => { onViewMulCell(1) }}
-                        loading={kpiState.loading}
-                        sizeText={12}
-                    />
-                    <Button
-                        label={"Trend KPI TU PRB DL"}
-                        style={{ width: sizes.width / 4, height: sizes.height / 20 }}
-                        onPress={() => { onViewMulCell(2) }}
                         loading={kpiState.loading}
                         sizeText={12}
                     />
@@ -285,7 +274,7 @@ function KpiOssScreen({ navigation }) {
                 }
                 <View style={{ marginHorizontal: 20, flex: 1, alignItems: 'flex-end' }}>
                     <TouchableOpacity onPress={() => { selectAllPress() }} disabled={kpiState.loading} style={{ backgroundColor: colors.primaryLight, padding: 10, borderRadius: 10 }}>
-                        <CText label={ checkAll ? languageData.UN_SELECT_ALL : languageData.SELECT_ALL} type={'bold'} />
+                        <CText label={checkAll ? languageData.UN_SELECT_ALL : languageData.SELECT_ALL} type={'bold'} />
                     </TouchableOpacity>
                 </View>
 
@@ -315,7 +304,31 @@ function KpiOssScreen({ navigation }) {
                 }
                 showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}
+                contentContainerStyle={{paddingBottom: sizes.height / 17}}
+                ListFooterComponent={
+                    kpiState.loading
+                    ? <LoadingIndicator />
+                    : <View></View>
+                }
             />
+            <View style={styles.tabButtonKPI}>
+                <View style={{ marginVertical: 5, flexDirection: 'row', backgroundColor: null }}>
+                    <Button
+                        label={"Trend KPI MIMO"}
+                        style={{ width: sizes.width / 3, height: sizes.height / 20, marginHorizontal: 10 }}
+                        onPress={() => { onViewMulCell(1) }}
+                        // loading={kpiState.loading}
+                        sizeText={12}
+                    />
+                    <Button
+                        label={"Trend KPI TU PRB DL"}
+                        style={{ width: sizes.width / 3, height: sizes.height / 20, marginHorizontal: 10 }}
+                        onPress={() => { onViewMulCell(2) }}
+                        // loading={kpiState.loading}
+                        sizeText={12}
+                    />
+                </View>
+            </View>
             <DatePicker
                 maximumDate={toDate}
                 modal
@@ -390,6 +403,7 @@ const styles = StyleSheet.create({
         fontSize: 13,
         textAlign: 'left'
     },
+    tabButtonKPI:{ position: 'absolute', bottom:0, right:0, left:0, justifyContent:'center', alignItems:'center'}
 });
 
 export default KpiOssScreen;
