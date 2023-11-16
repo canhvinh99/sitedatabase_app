@@ -257,18 +257,21 @@ function KpiOssScreen({ navigation }) {
                         style={{ width: sizes.width / 4, height: sizes.height / 20 }}
                         onPress={() => { onSearchPress() }}
                         loading={kpiState.loading}
+                        sizeText={12}
                     />
                     <Button
                         label={"Trend KPI MIMO"}
                         style={{ width: sizes.width / 4, height: sizes.height / 20 }}
                         onPress={() => { onViewMulCell(1) }}
                         loading={kpiState.loading}
+                        sizeText={12}
                     />
                     <Button
                         label={"Trend KPI TU PRB DL"}
                         style={{ width: sizes.width / 4, height: sizes.height / 20 }}
                         onPress={() => { onViewMulCell(2) }}
                         loading={kpiState.loading}
+                        sizeText={12}
                     />
                 </View>
             </View>
