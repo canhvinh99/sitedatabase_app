@@ -219,7 +219,7 @@ export const EN = {
   FIFTEEN_MINS:"15 minutes",
   TARGET: "Target",
   REQ_SELECT_CELL: "Requires selecting at least 1 cell",
-  NODE_ID: "Node id",
+  NODE_ID: "eNodeBid",
   CELL_ID: "Cell id",
   MO_NAME: "MO name",
   PASS: 'Pass',

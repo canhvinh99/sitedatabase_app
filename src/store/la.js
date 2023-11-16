@@ -220,7 +220,7 @@ export const LA = {
   FIFTEEN_MINS: "15 ນາທີ",
   TARGET: "ເປົ້າ​ຫມາຍ",
   REQ_SELECT_CELL: "ຕ້ອງການເລືອກຢ່າງໜ້ອຍ 1 ຕາລາງ",
-  NODE_ID: "Node id",
+  NODE_ID: "eNodeBid",
   CELL_ID: "Cell id",
   MO_NAME: "ຊື່ MO",
   PASS: 'ຜ່ານ',

@@ -43,7 +43,7 @@ const KpiMimoChart = (props) => {
         selectedEntry: "",
         yAxis: {
             left: {
-                axisMaximum: 110, granularity: 20, drawAxisLine: true,
+                axisMaximum: 110, axisMinimum: -10, granularity: 20, drawAxisLine: true,
                 limitLines:
                     props.limitLine ? [
                         {

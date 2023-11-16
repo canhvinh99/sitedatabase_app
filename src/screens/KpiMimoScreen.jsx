@@ -169,7 +169,7 @@ function KpiMimoScreen({ navigation, route }) {
             <ScrollView>
                 <TopNavigation
                     style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
-                    title={props.type == 1 ? 'KPI MIMO' : 'KPI TU PRB DL'}
+                    title={props.type == 1 ? 'KPI MIMO 4G (%)' : 'KPI TU PRB DL (%)'}
                     leftAction={(
                         <TouchableOpacity onPress={() => { navigation.goBack() }}>
                             <Icon name={"chevron-left"} size={30} color={colors.white} />

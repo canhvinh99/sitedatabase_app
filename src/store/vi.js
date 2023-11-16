@@ -224,7 +224,7 @@ export const VI = {
     FIFTEEN_MINS:"15 phút",
     TARGET: "Chỉ tiêu",
     REQ_SELECT_CELL: "Yêu cầu chọn ít nhất 1 cell",
-    NODE_ID: "Node id",
+    NODE_ID: "eNodeBid",
     CELL_ID: "Cell id",
     MO_NAME: "Tên MO",
     PASS: 'Đạt chỉ tiêu',
