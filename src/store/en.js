@@ -202,7 +202,7 @@ export const EN = {
   HYBIRD: "Hybird",
   TERRANIN: "Terranin",
   VIEW_MODE: "View mode",
-  CELL_PEAK_HOUR_KPI_MIMO: "KPI MIMO",
+  CELL_PEAK_HOUR_KPI_MIMO: "KPI 4G Realtime",
   KPI_MIMO_CHART: "KPI MIMO chart",
   SEARCH_OPTION: "Search option",
   DEFAULT: "Default",

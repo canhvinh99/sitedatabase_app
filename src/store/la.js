@@ -203,7 +203,7 @@ export const LA = {
   HYBIRD: "ປະສົມ",
   TERRANIN: "ພູມສັນຖານ",
   VIEW_MODE: "ໂໝດເບິ່ງ",
-  CELL_PEAK_HOUR_KPI_MIMO: "KPI MIMO",
+  CELL_PEAK_HOUR_KPI_MIMO: "KPI 4G Realtime",
   KPI_MIMO_CHART: "ຕາຕະລາງ KPI MIMO",
   SEARCH_OPTION: "ທາງເລືອກຄົ້ນຫາ",
   DEFAULT: "ຄ່າເລີ່ມຕົ້ນ",

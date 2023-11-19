@@ -315,17 +315,17 @@ function KpiOssScreen({ navigation }) {
                 <View style={{ marginVertical: 5, flexDirection: 'row', backgroundColor: null }}>
                     <Button
                         label={"Trend KPI MIMO"}
-                        style={{ width: sizes.width / 3, height: sizes.height / 20, marginHorizontal: 10 }}
+                        style={{ width: sizes.width / 2.3, height: sizes.height / 18, marginHorizontal: 10 }}
                         onPress={() => { onViewMulCell(1) }}
                         // loading={kpiState.loading}
-                        sizeText={12}
+                        sizeText={11}
                     />
                     <Button
                         label={"Trend KPI TU PRB DL"}
-                        style={{ width: sizes.width / 3, height: sizes.height / 20, marginHorizontal: 10 }}
+                        style={{ width: sizes.width / 2.3, height: sizes.height / 18, marginHorizontal: 10 }}
                         onPress={() => { onViewMulCell(2) }}
                         // loading={kpiState.loading}
-                        sizeText={12}
+                        sizeText={11}
                     />
                 </View>
             </View>
