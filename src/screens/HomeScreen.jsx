@@ -167,7 +167,7 @@ function HomeScreen({ navigation }) {
         <SizedBox height={50} />
         <FlatList
           contentContainerStyle={{  }}
-          columnWrapperStyle={{ justifyContent: 'space-around', alignItems: 'center' }}
+          columnWrapperStyle={{ justifyContent: 'space-evenly', alignItems: 'center' }}
           // stickyHeaderIndices={[1]}
           data={listFunction}
           numColumns={2}
