@@ -30,6 +30,7 @@ import ProgressBar from 'react-native-progress/Bar.js';
 import FastImage from 'react-native-fast-image';
 import { getLstProvince } from '../store/actions/location.action.js';
 import { FlashList } from '@shopify/flash-list';
+import CheckBox from '@react-native-community/checkbox';
 
 var isDay = new Date();
 
@@ -48,7 +49,7 @@ function CellSectorScreen({ navigation, route }) {
     const [visibleModalImage, setVisibleModalImage] = useState(false);
     const [spin, setSpin] = useState(false);
     const [indexImg, setIndexImg] = useState(0);
-
+    const [isProblem, setIsProblem] = useState();
     const [fromDateOpen, setFromDateOpen] = useState(false);
     const [toDateOpen, setToDateOpen] = useState(false);
     const lstStatus = [1, 2, 3];
@@ -155,7 +156,8 @@ function CellSectorScreen({ navigation, route }) {
             cellCode,
             status,
             isAdmin: admin,
-            provinceId
+            provinceId,
+            isProblem: isProblem ? 1 : 0
         }
         dispatch(getLstCellSector(body));
     }
@@ -163,48 +165,9 @@ function CellSectorScreen({ navigation, route }) {
         dispatch({ type: TYPES.RE_SET_LANGUAGE });
         onSearchPress();
     }, []);
-    return (
-        <Container style={{
-            flex: 1,
-            backgroundColor: colors.white
-        }}>
-            {/* <TopNavigation
-                style={{ paddingHorizontal: sizes.padding }}
-                title={languageData.CELL_SECTOR_DATA}
-                colorTitle={colors.black}
-                rightAction={
-                    (
-                        <TouchableOpacity onPress={() => { navigation.navigate("AddCellSectorScreen"); }}>
-                            <Icon name={"plus-square"} size={30} color={colors.primary} />
-                        </TouchableOpacity>
-                    )
-                }
-                leftAction={
-                    <TopNavigationIcon
-                        icon='chevron-left'
-                        onPress={() => navigation.goBack()}
-                    />
-                }
-            /> */}
-            <TopNavigation
-                style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
-                title={languageData.CELL_SECTOR_DATA}
-                leftAction={(
-                    <TouchableOpacity onPress={() => { navigation.goBack() }}>
-                        <Icon name={"chevron-left"} size={30} color={colors.white} />
-                    </TouchableOpacity>
-                )}
-                rightAction={
-                    <TopNavigationIcon
-                        icon='plus-square'
-                        style={{ backgroundColor: colors.primary }}
-                        color={colors.white}
-                        size={30}
-                        // backgroundColor={colors.white}
-                        onPress={() => { navigation.navigate('AddCellSectorScreen') }}
-                    />}
-            />
-            <Divider />
+
+    const contentHeader = (
+        <>
             <View style={{ paddingTop: 5, display: showSearchTab ? "flex" : "none" }}>
                 <View style={styles.row}>
                     <Combobox
@@ -718,6 +681,18 @@ function CellSectorScreen({ navigation, route }) {
                     // }}
                     />
                 </View>
+                <View style={styles.row} >
+                    <View style={styles.leftRow}>
+                        <CText
+                            type='bold'
+                            size={15}
+                            label={languageData.IS_PROBLEM + ":"}
+                        />
+                    </View>
+                    <View style={styles.rightRow}>
+                        <CheckBox value={isProblem} onValueChange={(value) => { setIsProblem(value) }} boxType='square' />
+                    </View>
+                </View>
                 <View style={{ alignItems: 'center', marginVertical: 5 }}>
                     <Button
                         label={languageData.SEARCH}
@@ -738,44 +713,72 @@ function CellSectorScreen({ navigation, route }) {
                 <CText numberOfLines={4} size={10} type={'bold'} style={{ marginHorizontal: 20, flex: 1, textAlign: 'right' }}>{languageData.PROVINCE + ": " + (admin ? (provinceId ? provinceName : languageData.ALL) : userProvinceName)}</CText>
             </TouchableOpacity>
             <Divider />
-            {cellSectorState.loading
+        </>
+    );
+    return (
+        <Container style={{
+            flex: 1,
+            backgroundColor: colors.white
+        }}>
+            <TopNavigation
+                style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
+                title={languageData.CELL_SECTOR_DATA}
+                leftAction={(
+                    <TouchableOpacity onPress={() => { navigation.goBack() }}>
+                        <Icon name={"chevron-left"} size={30} color={colors.white} />
+                    </TouchableOpacity>
+                )}
+                rightAction={
+                    <TopNavigationIcon
+                        icon='plus-square'
+                        style={{ backgroundColor: colors.primary }}
+                        color={colors.white}
+                        size={30}
+                        // backgroundColor={colors.white}
+                        onPress={() => { navigation.navigate('AddCellSectorScreen') }}
+                    />}
+            />
+            <Divider />
+
+            {/* {cellSectorState.loading
                 ? <LoadingIndicator />
 
-                :
-                <FlashList
-                    estimatedItemSize={100}
-                    data={cellSectorState.listCellSector}
-                    renderItem={({ item }) => {
-                        return (
-                            <ItemCellSector item={item} setSpin={setSpin} setImage={setImage} setVisibleModalImage={setVisibleModalImage} fromDate={fromDate} toDate={toDate} setIndexImg={setIndexImg}
-                                searchBody={{
-                                    fromDate: convert(fromDate),
-                                    toDate: convert(toDate),
-                                    stationHouseCode,
-                                    technology,
-                                    sector,
-                                    frequencyBandId,
-                                    antenTypeId,
-                                    cellCode,
-                                    status,
-                                    isAdmin: admin,
-                                    provinceId
-                                }}
-                            />
-                        );
-                    }}
-                    keyExtractor={(item) => item.id}
-                    onEndReachedThreshold={0.4}
-                    ListEmptyComponent={
-                        <Container center>
-                            <SizedBox height={10} />
-                            <CText size={17} >
-                                {languageData.NO_RESULT}
-                            </CText>
-                        </Container>
-                    }
-                />
-            }
+                : */}
+            <FlashList
+                estimatedItemSize={100}
+                data={cellSectorState.listCellSector}
+                renderItem={({ item }) => {
+                    return (
+                        <ItemCellSector item={item} setSpin={setSpin} setImage={setImage} setVisibleModalImage={setVisibleModalImage} fromDate={fromDate} toDate={toDate} setIndexImg={setIndexImg}
+                            searchBody={{
+                                fromDate: convert(fromDate),
+                                toDate: convert(toDate),
+                                stationHouseCode,
+                                technology,
+                                sector,
+                                frequencyBandId,
+                                antenTypeId,
+                                cellCode,
+                                status,
+                                isAdmin: admin,
+                                provinceId
+                            }}
+                        />
+                    );
+                }}
+                ListHeaderComponent={contentHeader}
+                keyExtractor={(item) => item.id}
+                onEndReachedThreshold={0.4}
+                ListEmptyComponent={
+                    <Container center>
+                        <SizedBox height={10} />
+                        <CText size={17} >
+                            {languageData.NO_RESULT}
+                        </CText>
+                    </Container>
+                }
+            />
+            {/* } */}
 
             <DatePicker
                 maximumDate={toDate}
@@ -872,7 +875,7 @@ function CellSectorScreen({ navigation, route }) {
                     right: 0,
                     top: 0,
                     bottom: 0,
-                    display: spin ? 'flex' : 'none'
+                    display: spin || cellSectorState.loading ? 'flex' : 'none'
                 }}>
                 <ActivityIndicator size={sizes.width / 4} color={colors.red} style={{ opacity: 1 }} />
             </View>

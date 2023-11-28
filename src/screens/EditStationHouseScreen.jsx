@@ -15,6 +15,7 @@ import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import IconEntypo from 'react-native-vector-icons/Entypo.js';
 import Icon from 'react-native-vector-icons/Feather.js';
 import IconFontAwesome from 'react-native-vector-icons/FontAwesome.js';
+import IconIonicons from 'react-native-vector-icons/Ionicons';
 import { useDispatch, useSelector } from 'react-redux';
 import Button from '../components/Button.jsx';
 import Container from '../components/Container.jsx';
@@ -25,11 +26,11 @@ import CText from '../components/Text.jsx';
 import TopNavigation from '../components/TopNavigation.jsx';
 import { colors, sizes } from '../constants/theme';
 import { editStationData, uploadStationData } from '../services/stationhouse.service';
-import { fetchCbxColumnType, fetchCbxMasterColumn, fetchCbxOptionSetValue, fetchCbxProblem, fetchRootCbx } from '../store/actions/cbx.action';
+import { fetchCbxColumnType, fetchCbxMasterColumn, fetchCbxOptionSetValue, fetchCbxProblem, fetchGroupProblem, fetchRootCbx } from '../store/actions/cbx.action';
 import { getLstProvince } from '../store/actions/location.action';
 import { getCbxLstStationHouse, getLstStationHouse } from '../store/actions/stationhouse.action';
 import { TYPES } from '../store/types.js';
-import { changealias, convert } from '../utils/helper.js';
+import { changealias, convert, mappingValueLanguage } from '../utils/helper.js';
 import Geolocation from 'react-native-geolocation-service';
 import Marker from 'react-native-image-marker';
 import moment from 'moment/moment.js';
@@ -44,6 +45,7 @@ import { Chip } from 'react-native-paper';
 var isDay = new Date();
 function EditStationHouseScreen({ navigation, route }) {
     const { stationHouseDTO } = route.params;
+    const props = route.params;
     const dispatch = useDispatch();
     React.useEffect(() => {
         dispatch(getLstProvince());
@@ -85,9 +87,8 @@ function EditStationHouseScreen({ navigation, route }) {
     const [render1, setRender1] = useState(false);
     const [render2, setRender2] = useState(false);
     const [render3, setRender3] = useState(false);
-    const [renderIOS1, setRenderIOS1] = useState(false);
-    const [renderIOS2, setRenderIOS2] = useState(false);
-    const [renderIOS3, setRenderIOS3] = useState(false);
+    const [cbxGroupProblem, setCbxGroupProblem] = useState([]);
+    const [cbxGroupProblemName, setCbxGroupProblemName] = useState();
     const [image1, setImage1] = useState();
     const [image2, setImage2] = useState();
     const [image3, setImage3] = useState();
@@ -100,6 +101,7 @@ function EditStationHouseScreen({ navigation, route }) {
     const columnTypeRef = useRef({});
     const masterColumnRef = useRef({});
     const problemRef = useRef({});
+    const groupProblemRef = useRef({});
     const deleteImage = (index, type) => {
         switch (type) {
             case 1:
@@ -612,7 +614,8 @@ function EditStationHouseScreen({ navigation, route }) {
                 height,
                 columnType,
                 masterColumn,
-                problem ? problem : ""
+                problem ? problem : "",
+                cbxGroupProblem.length > 0 ? cbxGroupProblem[0].id : 0
             );
             console.log(listFileImage);
             if (data.errorCode != 0) {
@@ -625,7 +628,7 @@ function EditStationHouseScreen({ navigation, route }) {
                 });
                 setLoading(false);
             } else {
-                dispatch(getLstStationHouse({fromDate: convert(fromDate), toDate: convert(toDate), isAdmin: admin }));
+                dispatch(getLstStationHouse({ fromDate: convert(fromDate), toDate: convert(toDate), isAdmin: admin }));
                 Toast.show({
                     type: 'success',
                     text1: languageData.NOTIFICATION,
@@ -1204,6 +1207,87 @@ function EditStationHouseScreen({ navigation, route }) {
                             <CText
                                 type='bold'
                                 size={15}
+                                label={languageData.GROUP_PROBLEM + ":"}
+                            />
+                        </View>
+                    </View>
+                    <SelectDropdown
+                        ref={problemRef}
+                        data={cbxState.cbxGroupProblem}
+                        onFocus={() => { dispatch(fetchGroupProblem({ groupCode: "STATION_HOUSE_PROBLEM" })); Keyboard.dismiss(); }}
+                        // defaultValueByIndex={1}
+                        // onBlur={() => {
+                        //     setProblem(problem ? problem + (valueInput ? ";" + valueInput : "") : (valueInput ? valueInput : problem)); setValueInput()
+                        // }}
+                        defaultValue={cbxGroupProblemName}
+                        onSelect={(item, index) => {
+                            if (cbxGroupProblem) {
+                                // if (!cbxGroupProblem.some(obj => { return obj.id == item.id })) {
+                                //     setProblem(problem ? problem + ";" + item.problem : item.problem);
+                                //     setCbxGroupProblem([...cbxGroupProblem, item]);
+                                // }
+                                setCbxGroupProblem([item]);
+                            } else {
+                                setCbxGroupProblem([item]);
+                            }
+                            setCbxGroupProblemName(mappingValueLanguage(item, code));
+                        }}
+                        defaultButtonText={languageData.GROUP_PROBLEM}
+                        buttonTextAfterSelection={(selectedItem, index) => {
+                            return cbxGroupProblemName ? cbxGroupProblemName : languageData.GROUP_PROBLEM;
+                        }}
+                        rowTextForSelection={(item, index) => {
+                            return item.valueVn
+                        }}
+                        buttonStyle={[styles.rightRow, {
+                            backgroundColor: colors.lightGray,
+                            borderRadius: 30,
+                            alignItems: 'center',
+                            height: 40
+                        }]}
+                        buttonTextStyle={{
+                            fontFamily: 'HelveticaNeue',
+                            color: colors.black,
+                            fontSize: 12,
+                            textAlign: 'left',
+                            marginLeft: 3,
+                            opacity: cbxGroupProblemName ? 1 : 0.6
+                        }}
+                        renderDropdownIcon={isOpened => {
+                            return <TouchableOpacity onPress={() => { setCbxGroupProblem([]), setCbxGroupProblemName() }}>
+                                <IconIonicons name={'refresh'} color={'green'} size={23} />
+                            </TouchableOpacity>
+                        }}
+                        dropdownIconPosition={'right'}
+                        // dropdownStyle={styles.dropdown1DropdownStyle}
+                        rowStyle={{ backgroundColor: colors.white }}
+                        rowTextStyle={styles.dropdown1RowTxtStyle}
+                        // selectedRowStyle={{ backgroundColor: '#FFE4E1' }}
+                        search
+                        searchInputStyle={styles.dropdown1searchInputStyleStyle}
+                        searchPlaceHolder={languageData.TYPE}
+                        searchPlaceHolderColor={'darkgrey'}
+                        renderSearchInputLeftIcon={() => {
+                            return <TouchableOpacity onPress={() => { dispatch(fetchGroupProblem({ groupCode: "STATION_HOUSE_PROBLEM" })); Keyboard.dismiss(); }}>
+                                {cbxState.loadingGroupProblem ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
+                            </TouchableOpacity>
+                        }}
+                        renderSearchInputRightIcon={(value) => {
+                            return <TouchableOpacity>
+                                <IconFontAwesome name={'check-circle'} color={colors.green} size={25} />
+                            </TouchableOpacity>
+                        }}
+                    // onChangeSearchInputText={(value) => {
+                    //     onSearchProblem(value);
+                    // }}
+                    />
+                </View>
+                <View style={[styles.row, { display: cbxGroupProblem.length > 0 ? 'flex' : 'none' }]} >
+                    <View style={styles.leftRow}>
+                        <View style={{ flexDirection: 'row', marginRight: 5 }}>
+                            <CText
+                                type='bold'
+                                size={15}
                                 label={languageData.PROBLEM + ":"}
                             />
                         </View>
@@ -1211,7 +1295,7 @@ function EditStationHouseScreen({ navigation, route }) {
                     <SelectDropdown
                         ref={problemRef}
                         data={cbxProblem}
-                        onFocus={() => { dispatch(fetchRootCbx('STATION_HOUSE_PROBLEM')); Keyboard.dismiss(); }}
+                        onFocus={() => { dispatch(fetchRootCbx('STATION_HOUSE_PROBLEM', cbxGroupProblem[0].id)); Keyboard.dismiss(); }}
                         // defaultValueByIndex={1}
                         onBlur={() => {
                             setProblem(problem ? problem + (valueInput ? ";" + valueInput : "") : (valueInput ? valueInput : problem)); setValueInput()
@@ -1261,7 +1345,7 @@ function EditStationHouseScreen({ navigation, route }) {
                         searchPlaceHolder={languageData.TYPE}
                         searchPlaceHolderColor={'darkgrey'}
                         renderSearchInputLeftIcon={() => {
-                            return <TouchableOpacity onPress={() => { dispatch(fetchRootCbx('STATION_HOUSE_PROBLEM')) }}>
+                            return <TouchableOpacity onPress={() => { dispatch(fetchRootCbx('STATION_HOUSE_PROBLEM', cbxGroupProblem[0].id)) }}>
                                 {cbxState.loadingProblem ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
                             </TouchableOpacity>
                         }}
@@ -1301,7 +1385,7 @@ function EditStationHouseScreen({ navigation, route }) {
                             : null
                     }
                 </View>
-                <View style={{ alignItems: 'center', marginTop: 20 }}>
+                <View style={{ alignItems: 'center', marginTop: 20, marginBottom: 10 }}>
                     <Button
                         label={languageData.SAVE_CHANGE}
                         style={{ width: sizes.width / 2.5, height: sizes.height / 20 }}

@@ -26,6 +26,7 @@ import ProgressBar from 'react-native-progress/Bar.js';
 import FastImage from 'react-native-fast-image';
 import { getLstProvince } from '../store/actions/location.action.js';
 import { FlashList } from '@shopify/flash-list';
+import CheckBox from '@react-native-community/checkbox';
 var isDay = new Date();
 
 function StationHouseScreen({ navigation, route }) {
@@ -59,6 +60,7 @@ function StationHouseScreen({ navigation, route }) {
     const [masterColumnId, setMasterColumnId] = useState();
     const [provinceId, setProvinceId] = useState();
     const [provinceName, setProvinceName] = useState();
+    const [isProblem, setIsProblem] = useState();
     const dropdownRef = useRef({});
     const columnTypeRef = useRef({});
     const masterColumnRef = useRef({});
@@ -86,7 +88,8 @@ function StationHouseScreen({ navigation, route }) {
             masterColumnId,
             status,
             isAdmin: admin,
-            provinceId
+            provinceId,
+            isProblem: isProblem ? 1 : 0
         }
         console.log(body);
         dispatch(getLstStationHouse(body));
@@ -125,48 +128,8 @@ function StationHouseScreen({ navigation, route }) {
         onSearchPress();
     }, []);
 
-    return (
-        <Container style={{
-            flex: 1,
-            backgroundColor: colors.white
-        }}>
-            {/* <TopNavigation
-                style={{ paddingHorizontal: sizes.padding }}
-                title={languageData.STATION_HOUSE_DATA}
-                colorTitle={colors.black}
-                rightAction={
-                    (
-                        <TouchableOpacity onPress={() => { navigation.navigate("AddStationHouseScreen"); }}>
-                            <Icon name={"plus-square"} size={30} color={colors.primary} />
-                        </TouchableOpacity>
-                    )
-                }
-                leftAction={
-                    <TopNavigationIcon
-                        icon='chevron-left'
-                        onPress={() => navigation.goBack()}
-                    />
-                }
-            /> */}
-            <TopNavigation
-                style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
-                title={languageData.STATION_HOUSE_DATA}
-                leftAction={(
-                    <TouchableOpacity onPress={() => { navigation.goBack() }}>
-                        <Icon name={"chevron-left"} size={30} color={colors.white} />
-                    </TouchableOpacity>
-                )}
-                rightAction={
-                    <TopNavigationIcon
-                        icon='plus-square'
-                        style={{ backgroundColor: colors.primary }}
-                        color={colors.white}
-                        size={30}
-                        // backgroundColor={colors.white}
-                        onPress={() => { navigation.navigate('AddStationHouseScreen') }}
-                    />}
-            />
-            <Divider />
+    const contentHeader = (
+        <>
             <View style={{ paddingTop: 5, display: showSearchTab ? "flex" : "none" }}>
                 <View style={styles.row}>
                     <Combobox
@@ -529,6 +492,18 @@ function StationHouseScreen({ navigation, route }) {
                     // }}
                     />
                 </View>
+                <View style={styles.row} >
+                    <View style={styles.leftRow}>
+                        <CText
+                            type='bold'
+                            size={15}
+                            label={languageData.IS_PROBLEM + ":"}
+                        />
+                    </View>
+                    <View style={styles.rightRow}>
+                        <CheckBox value={isProblem} onValueChange={(value) => { setIsProblem(value) }} boxType='square' />
+                    </View>
+                </View>
                 <View style={{ alignItems: 'center', marginVertical: 5 }}>
                     <Button
                         label={languageData.SEARCH}
@@ -548,46 +523,70 @@ function StationHouseScreen({ navigation, route }) {
                 }
                 <CText numberOfLines={4} size={10} type={'bold'} style={{ marginHorizontal: 20, flex: 1, textAlign: 'right' }}>{languageData.PROVINCE + ": " + (admin ? (provinceId ? provinceName : languageData.ALL) : userProvinceName)}</CText>
             </TouchableOpacity>
-            {/* <View style={{ backgroundColor: colors.lightGray }}>
-                <Divider />
-                <CText numberOfLines={4} size={10} type={'bold'} style={{ marginHorizontal: 20 }}>{languageData.SEARCH_RESULT + " (" + stationHouseState.listStationHouse.length + ')'}</CText>
-                <Divider />
-            </View> */}
             <Divider />
-            {stationHouseState.loading
+        </>
+    );
+
+    return (
+        <Container style={{
+            flex: 1,
+            backgroundColor: colors.white
+        }}>
+            <TopNavigation
+                style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
+                title={languageData.STATION_HOUSE_DATA}
+                leftAction={(
+                    <TouchableOpacity onPress={() => { navigation.goBack() }}>
+                        <Icon name={"chevron-left"} size={30} color={colors.white} />
+                    </TouchableOpacity>
+                )}
+                rightAction={
+                    <TopNavigationIcon
+                        icon='plus-square'
+                        style={{ backgroundColor: colors.primary }}
+                        color={colors.white}
+                        size={30}
+                        // backgroundColor={colors.white}
+                        onPress={() => { navigation.navigate('AddStationHouseScreen') }}
+                    />}
+            />
+            <Divider />
+
+            {/* {stationHouseState.loading
                 ? <LoadingIndicator />
 
-                :
-                <FlashList
-                    estimatedItemSize={100}
-                    data={stationHouseState.listStationHouse}
-                    renderItem={({ item }) => {
-                        return (
-                            <ItemStationHouse item={item} setSpin={setSpin} setImage={setImage} setVisibleModalImage={setVisibleModalImage} fromDate={fromDate} toDate={toDate} setIndexImg={setIndexImg}
-                                searchBody={{
-                                    fromDate: convert(fromDate),
-                                    toDate: convert(toDate),
-                                    stationHouseCode,
-                                    columnTypeId,
-                                    masterColumnId,
-                                    status,
-                                    isAdmin: admin,
-                                    provinceId
-                                }} />
-                        );
-                    }}
-                    keyExtractor={(item) => item.id}
-                    onEndReachedThreshold={0.4}
-                    ListEmptyComponent={
-                        <Container center>
-                            <SizedBox height={10} />
-                            <CText size={17} >
-                                {languageData.NO_RESULT}
-                            </CText>
-                        </Container>
-                    }
-                />
-            }
+                : */}
+            <FlashList
+                estimatedItemSize={100}
+                data={stationHouseState.listStationHouse}
+                renderItem={({ item }) => {
+                    return (
+                        <ItemStationHouse item={item} setSpin={setSpin} setImage={setImage} setVisibleModalImage={setVisibleModalImage} fromDate={fromDate} toDate={toDate} setIndexImg={setIndexImg}
+                            searchBody={{
+                                fromDate: convert(fromDate),
+                                toDate: convert(toDate),
+                                stationHouseCode,
+                                columnTypeId,
+                                masterColumnId,
+                                status,
+                                isAdmin: admin,
+                                provinceId
+                            }} />
+                    );
+                }}
+                ListHeaderComponent={contentHeader}
+                keyExtractor={(item) => item.id}
+                onEndReachedThreshold={0.4}
+                ListEmptyComponent={
+                    <Container center>
+                        <SizedBox height={10} />
+                        <CText size={17} >
+                            {languageData.NO_RESULT}
+                        </CText>
+                    </Container>
+                }
+            />
+            {/* } */}
 
             <DatePicker
                 maximumDate={toDate}
@@ -685,7 +684,7 @@ function StationHouseScreen({ navigation, route }) {
                     right: 0,
                     top: 0,
                     bottom: 0,
-                    display: spin ? 'flex' : 'none'
+                    display: spin || stationHouseState.loading ? 'flex' : 'none'
                 }}>
                 <ActivityIndicator size={sizes.width / 4} color={colors.red} style={{ opacity: 1 }} />
             </View>

@@ -17,6 +17,7 @@ import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import IconEntypo from 'react-native-vector-icons/Entypo.js';
 import Icon from 'react-native-vector-icons/Feather.js';
 import IconFontAwesome from 'react-native-vector-icons/FontAwesome.js';
+import IconIonicons from 'react-native-vector-icons/Ionicons';
 import { useDispatch, useSelector } from 'react-redux';
 import Button from '../components/Button.jsx';
 import Container from '../components/Container.jsx';
@@ -27,11 +28,11 @@ import CText from '../components/Text.jsx';
 import TopNavigation from '../components/TopNavigation.jsx';
 import { colors, sizes } from '../constants/theme';
 import { uploadStationData } from '../services/stationhouse.service';
-import { fetchCbxAntenType, fetchCbxCell, fetchCbxColumnType, fetchCbxFrequencyBand, fetchCbxMasterColumn, fetchCbxProblem, fetchRootCbx } from '../store/actions/cbx.action';
+import { fetchCbxAntenType, fetchCbxCell, fetchCbxColumnType, fetchCbxFrequencyBand, fetchCbxMasterColumn, fetchCbxProblem, fetchGroupProblem, fetchRootCbx } from '../store/actions/cbx.action';
 import { getLstProvince } from '../store/actions/location.action';
 import { getCbxLstStationHouse, getLstStationHouse } from '../store/actions/stationhouse.action';
 import { TYPES } from '../store/types.js';
-import { changealias, convert } from '../utils/helper.js';
+import { changealias, convert, mappingValueLanguage } from '../utils/helper.js';
 import Geolocation from 'react-native-geolocation-service';
 import Marker from 'react-native-image-marker';
 import moment from 'moment/moment.js';
@@ -80,7 +81,8 @@ function AddCellSectorScreen({ navigation }) {
     const [valueInput, setValueInput] = useState();
     const [provinceId, setProvinceId] = useState();
     const [provinceName, setProvinceName] = useState();
-
+    const [cbxGroupProblem, setCbxGroupProblem] = useState();
+    const [cbxGroupProblemName, setCbxGroupProblemName] = useState();
     const [lstImageAnten, setLstImageAnten] = useState([]);
     const [lstImageMechanicalTilt, setLstImageMechanicalTilt] = useState([]);
     const [lstImageElectricTilt, setLstImageElectricTilt] = useState([]);
@@ -114,7 +116,7 @@ function AddCellSectorScreen({ navigation }) {
     const cellRef = useRef({});
     const problemRef = useRef({});
     const provinceRef = useRef({});
-
+    const groupProblemRef = useRef({});
     const getDeviceCurrentLocation = async () => {
         if (Platform.OS === 'android') {
             const granted = await PermissionsAndroid.request(
@@ -790,7 +792,8 @@ function AddCellSectorScreen({ navigation }) {
                 admin ? provinceId : userProvinceId,
                 problem ? problem : "",
                 checkbox ? longitude : null,
-                checkbox ? latitude : null
+                checkbox ? latitude : null,
+                cbxGroupProblem > 0 ? cbxGroupProblem : 0
             );
             console.log(data);
             if (data.errorCode != 0) {
@@ -1802,6 +1805,87 @@ function AddCellSectorScreen({ navigation }) {
                             <CText
                                 type='bold'
                                 size={15}
+                                label={languageData.GROUP_PROBLEM + ":"}
+                            />
+                        </View>
+                    </View>
+                    <SelectDropdown
+                        ref={problemRef}
+                        data={cbxState.cbxGroupProblem}
+                        onFocus={() => { dispatch(fetchGroupProblem({ groupCode: "CELL_SECTOR_PROBLEM" })); Keyboard.dismiss(); }}
+                        // defaultValueByIndex={1}
+                        // onBlur={() => {
+                        //     setProblem(problem ? problem + (valueInput ? ";" + valueInput : "") : (valueInput ? valueInput : problem)); setValueInput()
+                        // }}
+                        defaultValue={cbxGroupProblemName}
+                        onSelect={(item, index) => {
+                            if (cbxGroupProblem) {
+                                // if (!cbxGroupProblem.some(obj => { return obj.id == item.id })) {
+                                //     setProblem(problem ? problem + ";" + item.problem : item.problem);
+                                //     setCbxGroupProblem([...cbxGroupProblem, item]);
+                                // }
+                                setCbxGroupProblem(item.id);
+                            } else {
+                                setCbxGroupProblem(item.id);
+                            }
+                            setCbxGroupProblemName(mappingValueLanguage(item, code));
+                        }}
+                        defaultButtonText={cbxGroupProblemName ? cbxGroupProblemName : languageData.GROUP_PROBLEM}
+                        buttonTextAfterSelection={(selectedItem, index) => {
+                            return cbxGroupProblemName ? cbxGroupProblemName : languageData.GROUP_PROBLEM;
+                        }}
+                        rowTextForSelection={(item, index) => {
+                            return item.valueVn
+                        }}
+                        buttonStyle={[styles.rightRow, {
+                            backgroundColor: colors.lightGray,
+                            borderRadius: 30,
+                            alignItems: 'center',
+                            height: 40
+                        }]}
+                        buttonTextStyle={{
+                            fontFamily: 'HelveticaNeue',
+                            color: colors.black,
+                            fontSize: 12,
+                            textAlign: 'left',
+                            marginLeft: 3,
+                            opacity: cbxGroupProblemName ? 1 : 0.6
+                        }}
+                        renderDropdownIcon={isOpened => {
+                            return <TouchableOpacity onPress={() => { setCbxGroupProblem(), setCbxGroupProblemName() }}>
+                                <IconIonicons name={'refresh'} color={'green'} size={23} />
+                            </TouchableOpacity>
+                        }}
+                        dropdownIconPosition={'right'}
+                        // dropdownStyle={styles.dropdown1DropdownStyle}
+                        rowStyle={{ backgroundColor: colors.white }}
+                        rowTextStyle={styles.dropdown1RowTxtStyle}
+                        // selectedRowStyle={{ backgroundColor: '#FFE4E1' }}
+                        search
+                        searchInputStyle={styles.dropdown1searchInputStyleStyle}
+                        searchPlaceHolder={languageData.TYPE}
+                        searchPlaceHolderColor={'darkgrey'}
+                        renderSearchInputLeftIcon={() => {
+                            return <TouchableOpacity onPress={() => { dispatch(fetchGroupProblem({ groupCode: "CELL_SECTOR_PROBLEM" })); Keyboard.dismiss(); }}>
+                                {cbxState.loadingGroupProblem ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
+                            </TouchableOpacity>
+                        }}
+                        renderSearchInputRightIcon={(value) => {
+                            return <TouchableOpacity>
+                                <IconFontAwesome name={'check-circle'} color={colors.green} size={25} />
+                            </TouchableOpacity>
+                        }}
+                    // onChangeSearchInputText={(value) => {
+                    //     onSearchProblem(value);
+                    // }}
+                    />
+                </View>
+                <View style={[styles.row, { display: cbxGroupProblem ? 'flex' : 'none' }]} >
+                    <View style={styles.leftRow}>
+                        <View style={{ flexDirection: 'row', marginRight: 5 }}>
+                            <CText
+                                type='bold'
+                                size={15}
                                 label={languageData.PROBLEM + ":"}
                             />
                         </View>
@@ -1809,7 +1893,7 @@ function AddCellSectorScreen({ navigation }) {
                     <SelectDropdown
                         ref={problemRef}
                         data={cbxProblem}
-                        onFocus={() => { dispatch(fetchRootCbx('CELL_SECTOR_PROBLEM')); Keyboard.dismiss(); }}
+                        onFocus={() => { dispatch(fetchRootCbx('CELL_SECTOR_PROBLEM', cbxGroupProblem)); Keyboard.dismiss(); }}
                         // defaultValueByIndex={1}
                         onBlur={() => {
                             setProblem(problem ? problem + (valueInput ? ";" + valueInput : "") : (valueInput ? valueInput : problem)); setValueInput()
@@ -1859,7 +1943,7 @@ function AddCellSectorScreen({ navigation }) {
                         searchPlaceHolder={languageData.TYPE}
                         searchPlaceHolderColor={'darkgrey'}
                         renderSearchInputLeftIcon={() => {
-                            return <TouchableOpacity onPress={() => { dispatch(fetchRootCbx('CELL_SECTOR_PROBLEM')) }}>
+                            return <TouchableOpacity onPress={() => { dispatch(fetchRootCbx('CELL_SECTOR_PROBLEM', cbxGroupProblem)) }}>
                                 {cbxState.loadingProblem ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
                             </TouchableOpacity>
                         }}

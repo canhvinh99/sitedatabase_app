@@ -21,6 +21,9 @@ const initState = {
 
     loadingProblem: false,
     cbxProblem: [],
+
+    loadingGroupProblem: false,
+    cbxGroupProblem: [],
 };
 
 const cbxReducer = (state = initState, { type, payload }) => {
@@ -101,6 +104,17 @@ const cbxReducer = (state = initState, { type, payload }) => {
                 ...state,
                 cbxProblem: payload,
                 loadingProblem: false
+            };
+        case TYPES.GET_GROUP_PROBLEM:
+            return {
+                ...state,
+                loadingGroupProblem: true
+            };
+        case TYPES.GET_GROUP_PROBLEM_SUCCESS:
+            return {
+                ...state,
+                cbxGroupProblem: payload,
+                loadingGroupProblem: false
             };
         default:
             return state;

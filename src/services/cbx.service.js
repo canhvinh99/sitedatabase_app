@@ -42,9 +42,19 @@ export function getCbxProblem(problemType) {
         });
 }
 
-export function getRootCbx(typeCbx) {
+export function getRootCbx(typeCbx, groupProblemId) {
     var functionName = "getListCbxByType";
-    return apiClient.post(API_CONFIG.REDIRECT_FUN, { functionName, typeCbx },
+    return apiClient.post(API_CONFIG.REDIRECT_FUN, { functionName, typeCbx, groupProblemId },
+        {
+            headers: {
+                'Accept-Language': store.getState().languageState.code
+            }
+        });
+}
+
+export function searchGroupProblem(body) {
+    var functionName = "search-group-problem";
+    return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName },
         {
             headers: {
                 'Accept-Language': store.getState().languageState.code

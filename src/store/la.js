@@ -230,4 +230,8 @@ export const LA = {
   VIEW_DETAIL: "ເບິ່ງ​ລາຍ​ລະ​ອຽດ",
   KPI_TU_PRB_DL_CHART: "ຕາຕະລາງ KPI TU PRB DL",
   KPI_TU_PRB_DL: "KPI TU PRB DL",
+  GROUP_PROBLEM: "ກຸ່ມບັນຫາ",
+  IS_PROBLEM: "ມີບັນຫາ",
+  UPDATE_DETAIL_PROGESS_STATION_HOUSE: "ອັບເດດຄວາມຄືບໜ້າຂອງສະຖານີຢ່າງລະອຽດ",
+  UPDATE_DETAIL_PROGESS_CELL_SECTOR: "ອັບເດດຄວາມຄືບໜ້າລະອຽດຂອງຕາລາງ/ຂະແໜງ"
 };

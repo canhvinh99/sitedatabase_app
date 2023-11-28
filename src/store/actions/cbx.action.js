@@ -1,5 +1,5 @@
 
-import { getCbxAntenType, getCbxCell, getCbxColumnType, getCbxFrequencyBand, getCbxMasterColumn, getCbxOptinSetValue, getCbxProblem, getRootCbx } from '../../services/cbx.service.js';
+import { getCbxAntenType, getCbxCell, getCbxColumnType, getCbxFrequencyBand, getCbxMasterColumn, getCbxOptinSetValue, getCbxProblem, getRootCbx, searchGroupProblem } from '../../services/cbx.service.js';
 import { TYPES } from '../types.js';
 export const fetchCbxColumnType = () => {
     return async (dispatch) => {
@@ -113,7 +113,7 @@ export const fetchCbxProblem = (problemType) => {
     };
 };
 
-export const fetchRootCbx = (typeCbx) => {
+export const fetchRootCbx = (typeCbx,groupProblemId) => {
     return async (dispatch) => {
         try {
             switch (typeCbx) {
@@ -155,7 +155,7 @@ export const fetchRootCbx = (typeCbx) => {
                     break;
                 case 'STATION_HOUSE_PROBLEM':
                     dispatch({ type: TYPES.GET_CBX_PROBLEM });
-                    const dataSHP = await getRootCbx(typeCbx);
+                    const dataSHP = await getRootCbx(typeCbx,groupProblemId);
                     if (dataSHP.data) {
                         dispatch({ type: TYPES.GET_CBX_PROBLEM_SUCCESS, payload: dataSHP.data });
                     } else {
@@ -180,6 +180,23 @@ export const fetchRootCbx = (typeCbx) => {
             dispatch({ type: TYPES.GET_CBX_FREQUENCY_BAND_SUCCESS, payload: [] });
             dispatch({ type: TYPES.GET_CBX_ANTEN_TYPE_SUCCESS, payload: [] });
             dispatch({ type: TYPES.GET_CBX_PROBLEM_SUCCESS, payload: [] });
+        }
+    };
+};
+
+
+export const fetchGroupProblem = (body) => {
+    return async (dispatch) => {
+        try {
+            dispatch({ type: TYPES.GET_GROUP_PROBLEM });
+            const { data } = await searchGroupProblem(body);
+            if (data) {
+                dispatch({ type: TYPES.GET_GROUP_PROBLEM_SUCCESS, payload: data });
+            } else {
+                dispatch({ type: TYPES.GET_GROUP_PROBLEM_SUCCESS, payload: [] });
+            }
+        } catch (e) {
+            dispatch({ type: TYPES.GET_GROUP_PROBLEM_SUCCESS, payload: [] });
         }
     };
 };

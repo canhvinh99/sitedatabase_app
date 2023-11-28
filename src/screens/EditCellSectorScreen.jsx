@@ -18,6 +18,7 @@ import SelectDropdown from 'react-native-select-dropdown';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import Icon from 'react-native-vector-icons/Feather.js';
 import IconFontAwesome from 'react-native-vector-icons/FontAwesome.js';
+import IconIonicons from 'react-native-vector-icons/Ionicons';
 import { useDispatch, useSelector } from 'react-redux';
 import Button from '../components/Button.jsx';
 import Container from '../components/Container.jsx';
@@ -27,13 +28,13 @@ import LoadingIndicator from '../components/LoadingIndicator';
 import CText from '../components/Text.jsx';
 import TopNavigation from '../components/TopNavigation.jsx';
 import { colors, sizes } from '../constants/theme';
-import { editCellSectorData, uploadCellSectorData } from '../services/cellsector.service.js';
-import { fetchCbxAntenType, fetchCbxCell, fetchCbxFrequencyBand, fetchCbxOptionSetValue, fetchCbxProblem, fetchRootCbx } from '../store/actions/cbx.action';
+import { editCellSectorData, updateDetailProgressCellSector, uploadCellSectorData } from '../services/cellsector.service.js';
+import { fetchCbxAntenType, fetchCbxCell, fetchCbxFrequencyBand, fetchCbxOptionSetValue, fetchCbxProblem, fetchGroupProblem, fetchRootCbx } from '../store/actions/cbx.action';
 import { getLstCellSector } from '../store/actions/cellsector.action.js';
 import { getLstProvince } from '../store/actions/location.action';
 import { getCbxLstStationHouse } from '../store/actions/stationhouse.action';
 import { TYPES } from '../store/types.js';
-import { changealias, convert } from '../utils/helper.js';
+import { changealias, convert, mappingValueLanguage } from '../utils/helper.js';
 import { request, PERMISSIONS } from 'react-native-permissions';
 import RNFetchBlob from 'rn-fetch-blob';
 import ImageResizer from 'react-native-image-resizer';
@@ -45,6 +46,7 @@ import Geolocation from 'react-native-geolocation-service';
 var isDay = new Date();
 function EditCellSectorScreen({ navigation, route }) {
     const { cellSectorDTO } = route.params;
+    const props = route.params;
     const dispatch = useDispatch();
     React.useEffect(() => {
         dispatch(getLstProvince());
@@ -81,6 +83,7 @@ function EditCellSectorScreen({ navigation, route }) {
     const [lstImageMechanicalTilt, setLstImageMechanicalTilt] = useState([]);
     const [lstImageElectricTilt, setLstImageElectricTilt] = useState([]);
     const [lstImageAzimuth, setLstImageAzimuth] = useState([]);
+    const [lstImageResolved, setLstImageResolved] = useState([]);
     const [cbxStationHouse, setCbxStationHouse] = useState(stationHouseState.cbxStationHouse);
     const [cbxAntenType, setCbxAntenType] = useState(cbxState.cbxAntenType);
     const [cbxFrequencyBand, setCbxFrequencyBand] = useState(cbxState.cbxFrequencyBand);
@@ -91,16 +94,14 @@ function EditCellSectorScreen({ navigation, route }) {
     const [render2, setRender2] = useState(false);
     const [render3, setRender3] = useState(false);
     const [render4, setRender4] = useState(false);
-    const [renderIOS1, setRenderIOS1] = useState(false);
-    const [renderIOS2, setRenderIOS2] = useState(false);
-    const [renderIOS3, setRenderIOS3] = useState(false);
+    const [render5, setRender5] = useState(false);
+    const [resolveProgress, setResolveProgress] = useState();
+    const [cbxGroupProblem, setCbxGroupProblem] = useState(cellSectorDTO.groupProblemId);
+    const [cbxGroupProblemName, setCbxGroupProblemName] = useState(cellSectorDTO.groupProblemName);
 
     const [checkbox, setCheckBox] = useState((cellSectorDTO.longitude && cellSectorDTO.latitude) ? true : false);
     const [longitude, setLongitude] = useState(cellSectorDTO.longitude);
     const [latitude, setLatitude] = useState(cellSectorDTO.latitude);
-    const [image1, setImage1] = useState();
-    const [image2, setImage2] = useState();
-    const [image3, setImage3] = useState();
     const [image, setImage] = useState([]);
     const [visibleModalImage, setVisibleModalImage] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -140,7 +141,22 @@ function EditCellSectorScreen({ navigation, route }) {
             )
         );
     };
-
+    console.log(
+        cellSectorDTO.id,
+        cellCode,
+        technology,
+        sector,
+        antenHightColumn,
+        antenHightLand,
+        frequencyBand,
+        azimuth,
+        mechanicalTilt,
+        electricTilt,
+        antenType,
+        stationHouseCode,
+        userProvinceId,
+        cbxGroupProblem,
+        resolveProgress);
     const deleteImage = (index, type) => {
         switch (type) {
             case 1:
@@ -160,6 +176,12 @@ function EditCellSectorScreen({ navigation, route }) {
                 var list = lstImageElectricTilt;
                 list.splice(index, 1);
                 setLstImageElectricTilt([...list]);
+                break;
+            case 5:
+                // ảnh nhà trạm
+                var list = lstImageResolved;
+                list.splice(index, 1);
+                setLstImageResolved([...list]);
                 break;
             default:
             // code block
@@ -380,9 +402,10 @@ function EditCellSectorScreen({ navigation, route }) {
                 storageOptions: {
                     path: 'images',
                     mediaType: 'photo'
-                }
+                },
+                selectionLimit: (type == 5) ? (5 - lstImageResolved.length) : 1,
             };
-
+            console.log(type);
             launchImageLibrary(options, response => {
                 console.log('response: ', response);
                 if (response.didCancel) {
@@ -400,68 +423,91 @@ function EditCellSectorScreen({ navigation, route }) {
                     //     uri: response.assets[0].uri,
                     // })
                     // setLstImageMechanicalTilt([...lst]);
-
-                    ImageResizer.createResizedImage(response.assets[0].uri, response.assets[0].width, response.assets[0].height, 'JPEG', 60, 0)
-                        .then((result) => {
-                            console.log(result);
-                            switch (type) {
-                                case 1:
-                                    // ảnh tọa độ
-                                    setRender1(false)
-                                    setLstImageAnten([{
-                                        name: response.assets[0].fileName,
+                    if (type == 5) {
+                        response.assets.forEach((img) => {
+                            ImageResizer.createResizedImage(img.uri, img.width, img.height, 'JPEG', 60, 0)
+                                .then((result) => {
+                                    console.log("jztr", img);
+                                    setRender5(false);
+                                    setLstImageResolved(prevImages => [...prevImages, {
+                                        name: img.fileName,
                                         fileCopyUri: null,
                                         size: result.fileSize,
-                                        type: response.assets[0].type,
+                                        type: img.type,
                                         uri: "file://" + result.uri,
-                                        url: "file://" + result.uri,
+                                        url: "file://" + result.uri
                                     }]);
-
-                                    break;
-                                case 2:
-                                    // ảnh cột
-                                    setRender2(false)
-                                    setLstImageMechanicalTilt([{
-                                        name: response.assets[0].fileName,
-                                        fileCopyUri: null,
-                                        size: result.fileSize,
-                                        type: response.assets[0].type,
-                                        uri: "file://" + result.uri,
-                                        url: "file://" + result.uri,
-                                    }]);
-                                    break;
-                                case 3:
-                                    setRender3(false)
-                                    setLstImageElectricTilt([{
-                                        name: response.assets[0].fileName,
-                                        fileCopyUri: null,
-                                        size: result.fileSize,
-                                        type: response.assets[0].type,
-                                        uri: "file://" + result.uri,
-                                        url: "file://" + result.uri,
-                                    }]);
-                                    // ảnh nhà trạm
-                                    break;
-                                case 4:
-                                    setRender4(false)
-                                    setLstImageAzimuth([{
-                                        name: response.assets[0].fileName,
-                                        fileCopyUri: null,
-                                        size: result.fileSize,
-                                        type: response.assets[0].type,
-                                        uri: "file://" + result.uri,
-                                        url: "file://" + result.uri,
-                                    }]);
-                                    // ảnh nhà trạm
-                                    break;
-                                default:
-                                // code block
-                            }
+                                })
+                                .catch(err => {
+                                    console.log("sai deo j do");
+                                    // Oops, something went wrong. Check that the filename is correct and
+                                    // inspect err to get more details.
+                                });
                         })
-                        .catch(err => {
-                            // Oops, something went wrong. Check that the filename is correct and
-                            // inspect err to get more details.
-                        });
+                    } else {
+
+                        ImageResizer.createResizedImage(response.assets[0].uri, response.assets[0].width, response.assets[0].height, 'JPEG', 60, 0)
+                            .then((result) => {
+                                console.log(result);
+                                switch (type) {
+                                    case 1:
+                                        // ảnh tọa độ
+                                        setRender1(false)
+                                        setLstImageAnten([{
+                                            name: response.assets[0].fileName,
+                                            fileCopyUri: null,
+                                            size: result.fileSize,
+                                            type: response.assets[0].type,
+                                            uri: "file://" + result.uri,
+                                            url: "file://" + result.uri,
+                                        }]);
+
+                                        break;
+                                    case 2:
+                                        // ảnh cột
+                                        setRender2(false)
+                                        setLstImageMechanicalTilt([{
+                                            name: response.assets[0].fileName,
+                                            fileCopyUri: null,
+                                            size: result.fileSize,
+                                            type: response.assets[0].type,
+                                            uri: "file://" + result.uri,
+                                            url: "file://" + result.uri,
+                                        }]);
+                                        break;
+                                    case 3:
+                                        setRender3(false)
+                                        setLstImageElectricTilt([{
+                                            name: response.assets[0].fileName,
+                                            fileCopyUri: null,
+                                            size: result.fileSize,
+                                            type: response.assets[0].type,
+                                            uri: "file://" + result.uri,
+                                            url: "file://" + result.uri,
+                                        }]);
+                                        // ảnh nhà trạm
+                                        break;
+                                    case 4:
+                                        setRender4(false)
+                                        setLstImageAzimuth([{
+                                            name: response.assets[0].fileName,
+                                            fileCopyUri: null,
+                                            size: result.fileSize,
+                                            type: response.assets[0].type,
+                                            uri: "file://" + result.uri,
+                                            url: "file://" + result.uri,
+                                        }]);
+                                        // ảnh nhà trạm
+                                        break;
+                                    default:
+                                    // code block
+                                }
+                            })
+                            .catch(err => {
+                                // Oops, something went wrong. Check that the filename is correct and
+                                // inspect err to get more details.
+                            });
+                    }
 
 
                 }
@@ -707,39 +753,81 @@ function EditCellSectorScreen({ navigation, route }) {
                     return false;
                 }
             }
-            console.log(listFileImage,
-                cellSectorDTO.id,
-                cellCode,
-                technology,
-                sector,
-                antenHightColumn,
-                antenHightLand,
-                frequencyBand,
-                azimuth,
-                mechanicalTilt,
-                electricTilt,
-                antenType,
-                stationHouseCode,
-                userProvinceId);
-            var data = await editCellSectorData(listFileImage,
-                cellSectorDTO.id,
-                cellCode,
-                technology,
-                sector,
-                antenHightColumn,
-                antenHightLand,
-                frequencyBand,
-                azimuth,
-                mechanicalTilt ? mechanicalTilt : '',
-                electricTilt,
-                antenType,
-                stationHouseCode,
-                userProvinceId,
-                problem ? problem : "",
-                checkbox ? longitude : null,
-                checkbox ? latitude : null
-            );
-            console.log(data);
+            if (props.updateDetailProgress) {
+                if (!resolveProgress) {
+                    Toast.show({
+                        type: 'error',
+                        text1: languageData.NOTIFICATION,
+                        text2: languageData.PROCESSING_DETAIL_WARNING,
+                        autoHide: true,
+                        visibilityTime: 2000
+                    });
+                    setLoading(false);
+                    return false;
+                }
+                if (lstImageResolved.length != 0) {
+                    for (var x = 0; x < lstImageResolved.length; x++) {
+                        listFileImage.append('lstImageResolved', {
+                            name: lstImageResolved[x].name,
+                            type: lstImageResolved[x].type,
+                            uri: lstImageResolved[x].uri,
+                        });
+                    }
+                } else {
+                    Toast.show({
+                        type: 'error',
+                        text1: languageData.NOTIFICATION,
+                        text2: languageData.PROCESSING_IMAGE_WARNING,
+                        autoHide: true,
+                        visibilityTime: 2000
+                    });
+                    setLoading(false);
+                    return false;
+                }
+            }
+            var data;
+            if (props.updateDetailProgress) {
+                data = await updateDetailProgressCellSector(listFileImage,
+                    cellSectorDTO.id,
+                    cellCode,
+                    technology,
+                    sector,
+                    antenHightColumn,
+                    antenHightLand,
+                    frequencyBand,
+                    azimuth,
+                    mechanicalTilt ? mechanicalTilt : '',
+                    electricTilt,
+                    antenType,
+                    stationHouseCode,
+                    userProvinceId,
+                    problem ? problem : "",
+                    checkbox ? longitude : null,
+                    checkbox ? latitude : null,
+                    cbxGroupProblem ? cbxGroupProblem : 0,
+                    resolveProgress
+                );
+            } else {
+                data = await editCellSectorData(listFileImage,
+                    cellSectorDTO.id,
+                    cellCode,
+                    technology,
+                    sector,
+                    antenHightColumn,
+                    antenHightLand,
+                    frequencyBand,
+                    azimuth,
+                    mechanicalTilt ? mechanicalTilt : '',
+                    electricTilt,
+                    antenType,
+                    stationHouseCode,
+                    userProvinceId,
+                    problem ? problem : "",
+                    checkbox ? longitude : null,
+                    checkbox ? latitude : null,
+                    cbxGroupProblem > 0 ? cbxGroupProblem : 0
+                );
+            }
             if (data.errorCode != 0) {
                 Toast.show({
                     type: 'error',
@@ -762,6 +850,7 @@ function EditCellSectorScreen({ navigation, route }) {
                 setLoading(false);
             }
         } catch (e) {
+
             Toast.show({
                 type: 'error',
                 text1: languageData.NOTIFICATION,
@@ -778,15 +867,8 @@ function EditCellSectorScreen({ navigation, route }) {
         <Container style={styles.container}>
             <TopNavigation
                 style={{ paddingHorizontal: sizes.padding, backgroundColor: '#f49e2b' }}
-                title={languageData.EDIT_CELL_SECTOR_DATA}
+                title={props.updateDetailProgress ? languageData.UPDATE_DETAIL_PROGESS_CELL_SECTOR : languageData.EDIT_CELL_SECTOR_DATA}
                 colorTitle={colors.white}
-                // rightAction={
-                //     (
-                //         <TouchableOpacity onPress={() => { navigation.navigate("AddStationHouseScreen"); }}>
-                //             <Icon name={"plus-square"} size={30} color={colors.primary} />
-                //         </TouchableOpacity>
-                //     )
-                // }
                 leftAction={
                     (
                         <TouchableOpacity onPress={() => { navigation.goBack() }}>
@@ -860,7 +942,7 @@ function EditCellSectorScreen({ navigation, route }) {
                         buttonTextStyle={{
                             fontFamily: 'HelveticaNeue',
                             color: colors.black,
-                            fontSize: 14,
+                            fontSize: 12,
                             textAlign: 'left',
                             marginLeft: 3,
                             opacity: stationHouseCode ? 1 : 0.6
@@ -933,7 +1015,7 @@ function EditCellSectorScreen({ navigation, route }) {
                         buttonTextStyle={{
                             fontFamily: 'HelveticaNeue',
                             color: colors.black,
-                            fontSize: 14,
+                            fontSize: 12,
                             textAlign: 'left',
                             marginLeft: 3,
                             opacity: technology ? 1 : 0.6
@@ -1019,7 +1101,7 @@ function EditCellSectorScreen({ navigation, route }) {
                         buttonTextStyle={{
                             fontFamily: 'HelveticaNeue',
                             color: colors.black,
-                            fontSize: 14,
+                            fontSize: 12,
                             textAlign: 'left',
                             marginLeft: 3,
                             opacity: cellCode ? 1 : 0.6
@@ -1092,7 +1174,7 @@ function EditCellSectorScreen({ navigation, route }) {
                         buttonTextStyle={{
                             fontFamily: 'HelveticaNeue',
                             color: colors.black,
-                            fontSize: 14,
+                            fontSize: 12,
                             textAlign: 'left',
                             marginLeft: 3,
                             opacity: sector ? 1 : 0.6
@@ -1166,7 +1248,7 @@ function EditCellSectorScreen({ navigation, route }) {
                         buttonTextStyle={{
                             fontFamily: 'HelveticaNeue',
                             color: colors.black,
-                            fontSize: 14,
+                            fontSize: 12,
                             textAlign: 'left',
                             marginLeft: 3,
                             opacity: frequencyBand ? 1 : 0.6
@@ -1285,7 +1367,7 @@ function EditCellSectorScreen({ navigation, route }) {
                                 </View>)
                                 : (
                                     <View style={{ justifyContent: 'center', paddingRight: 7, flex: 1 }}>
-                                        <Image source={{ uri: image1 ? image1 : cellSectorDTO.imageAnten }}
+                                        <Image source={{ uri: cellSectorDTO.imageAnten }}
                                             style={{ marginLeft: 7, marginVertical: 10, padding: 10, width: sizes.width / 6, height: sizes.height / 11 }}
                                             indicator={ProgressBar}
                                             indicatorProps={{
@@ -1376,7 +1458,7 @@ function EditCellSectorScreen({ navigation, route }) {
                                 </View>)
                                 : (
                                     <View style={{ justifyContent: 'center', paddingRight: 7, flex: 1 }}>
-                                        <Image source={{ uri: image2 ? image2 : cellSectorDTO.imageAzimuth }}
+                                        <Image source={{ uri: cellSectorDTO.imageAzimuth }}
                                             style={{ marginLeft: 7, marginVertical: 10, padding: 10, width: sizes.width / 6, height: sizes.height / 11 }}
                                             indicator={ProgressBar}
                                             indicatorProps={{
@@ -1455,7 +1537,7 @@ function EditCellSectorScreen({ navigation, route }) {
                                 </View>)
                                 : (
                                     <View style={{ justifyContent: 'center', paddingRight: 7, flex: 1 }}>
-                                        <Image source={{ uri: image2 ? image2 : cellSectorDTO.imageMechanicalTilt }}
+                                        <Image source={{ uri: cellSectorDTO.imageMechanicalTilt }}
                                             style={{ marginLeft: 7, marginVertical: 10, padding: 10, width: sizes.width / 6, height: sizes.height / 11 }}
                                             indicator={ProgressBar}
                                             indicatorProps={{
@@ -1546,7 +1628,7 @@ function EditCellSectorScreen({ navigation, route }) {
                                 </View>)
                                 : (
                                     <View style={{ justifyContent: 'center', paddingRight: 7, flex: 1 }}>
-                                        <Image source={{ uri: image3 ? image3 : cellSectorDTO.imageElectricTilt }}
+                                        <Image source={{ uri: cellSectorDTO.imageElectricTilt }}
                                             style={{ marginLeft: 7, marginVertical: 10, padding: 10, width: sizes.width / 6, height: sizes.height / 11 }}
                                             indicator={ProgressBar}
                                             indicatorProps={{
@@ -1615,7 +1697,7 @@ function EditCellSectorScreen({ navigation, route }) {
                         buttonTextStyle={{
                             fontFamily: 'HelveticaNeue',
                             color: colors.black,
-                            fontSize: 14,
+                            fontSize: 12,
                             textAlign: 'left',
                             marginLeft: 3,
                             opacity: antenType ? 1 : 0.6
@@ -1647,35 +1729,43 @@ function EditCellSectorScreen({ navigation, route }) {
                         }}
                     />
                 </View>
-                {/* <View style={styles.row} >
+                <View style={styles.row} >
                     <View style={styles.leftRow}>
-                        <CText
-                            type='bold'
-                            size={15}
-                            label={languageData.MASTER_COLUMN + ":"}
-                        />
-                        <CText
-                            color={colors.red}
-                            size={20}
-                            label=' *'
-                            style={{ opacity: 1 }}
-                        />
+                        <View style={{ flexDirection: 'row', marginRight: 5 }}>
+                            <CText
+                                type='bold'
+                                size={15}
+                                label={languageData.GROUP_PROBLEM + ":"}
+                            />
+                        </View>
                     </View>
                     <SelectDropdown
-                        ref={masterColumnRef}
-                        data={cbxMasterColumn}
-                        onFocus={() => { dispatch(fetchCbxMasterColumn()) }}
+                        ref={problemRef}
+                        data={cbxState.cbxGroupProblem}
+                        onFocus={() => { dispatch(fetchGroupProblem({ groupCode: "CELL_SECTOR_PROBLEM" })); Keyboard.dismiss(); }}
                         // defaultValueByIndex={1}
-                        defaultValue={masterColumn}
+                        // onBlur={() => {
+                        //     setProblem(problem ? problem + (valueInput ? ";" + valueInput : "") : (valueInput ? valueInput : problem)); setValueInput()
+                        // }}
+                        defaultValue={cbxGroupProblemName}
                         onSelect={(item, index) => {
-                            setMasterColumn(item.code)
+                            if (cbxGroupProblem) {
+                                // if (!cbxGroupProblem.some(obj => { return obj.id == item.id })) {
+                                //     setProblem(problem ? problem + ";" + item.problem : item.problem);
+                                //     setCbxGroupProblem([...cbxGroupProblem, item]);
+                                // }
+                                setCbxGroupProblem(item.id);
+                            } else {
+                                setCbxGroupProblem(item.id);
+                            }
+                            setCbxGroupProblemName(mappingValueLanguage(item, code));
                         }}
-                        defaultButtonText={masterColumn ? masterColumn : languageData.MASTER_COLUMN}
+                        defaultButtonText={cbxGroupProblemName ? cbxGroupProblemName : languageData.GROUP_PROBLEM}
                         buttonTextAfterSelection={(selectedItem, index) => {
-                            return selectedItem.code;
+                            return cbxGroupProblemName ? cbxGroupProblemName : languageData.GROUP_PROBLEM;
                         }}
                         rowTextForSelection={(item, index) => {
-                            return item.code;
+                            return item.valueVn
                         }}
                         buttonStyle={[styles.rightRow, {
                             backgroundColor: colors.lightGray,
@@ -1686,13 +1776,18 @@ function EditCellSectorScreen({ navigation, route }) {
                         buttonTextStyle={{
                             fontFamily: 'HelveticaNeue',
                             color: colors.black,
-                            fontSize: 14,
+                            fontSize: 12,
                             textAlign: 'left',
                             marginLeft: 3,
-                            opacity: masterColumn ? 1 : 0.6
+                            opacity: cbxGroupProblemName ? 1 : 0.6
                         }}
+                        // renderDropdownIcon={isOpened => {
+                        //     return (cbxState.loadingGroupProblem ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={isOpened ? 'chevron-up' : 'chevron-down'} color={'#444'} size={18} />);
+                        // }}
                         renderDropdownIcon={isOpened => {
-                            return (cbxState.loadingMC ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={isOpened ? 'chevron-up' : 'chevron-down'} color={'#444'} size={18} />);
+                            return <TouchableOpacity onPress={() => { setCbxGroupProblem(), setCbxGroupProblemName() }}>
+                                <IconIonicons name={'refresh'} color={'green'} size={23} />
+                            </TouchableOpacity>
                         }}
                         dropdownIconPosition={'right'}
                         // dropdownStyle={styles.dropdown1DropdownStyle}
@@ -1704,24 +1799,21 @@ function EditCellSectorScreen({ navigation, route }) {
                         searchPlaceHolder={languageData.TYPE}
                         searchPlaceHolderColor={'darkgrey'}
                         renderSearchInputLeftIcon={() => {
-                            return <TouchableOpacity onPress={() => { dispatch(fetchCbxMasterColumn()) }}>
-                                {cbxState.loadingMC ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
+                            return <TouchableOpacity onPress={() => { dispatch(fetchGroupProblem({ groupCode: "CELL_SECTOR_PROBLEM" })); Keyboard.dismiss(); }}>
+                                {cbxState.loadingGroupProblem ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
                             </TouchableOpacity>
                         }}
-                        renderSearchInputRightIcon={() => {
-                            return <TouchableOpacity onPress={() => { masterColumnRef.current.reset(), masterColumnRef.current.closeDropdown() }}>
+                        renderSearchInputRightIcon={(value) => {
+                            return <TouchableOpacity>
                                 <IconFontAwesome name={'check-circle'} color={colors.green} size={25} />
                             </TouchableOpacity>
                         }}
-                        onChangeSearchInputText={(value) => {
-                            onSearchMasterColumn(value);
-                        }}
+                    // onChangeSearchInputText={(value) => {
+                    //     onSearchProblem(value);
+                    // }}
                     />
-                </View> */}
-
-
-
-                <View style={styles.row} >
+                </View>
+                <View style={[styles.row, { display: cbxGroupProblem ? 'flex' : 'none' }]} >
                     <View style={styles.leftRow}>
                         <View style={{ flexDirection: 'row', marginRight: 5 }}>
                             <CText
@@ -1734,7 +1826,7 @@ function EditCellSectorScreen({ navigation, route }) {
                     <SelectDropdown
                         ref={problemRef}
                         data={cbxProblem}
-                        onFocus={() => { dispatch(fetchRootCbx('CELL_SECTOR_PROBLEM')); Keyboard.dismiss(); }}
+                        onFocus={() => { dispatch(fetchRootCbx('CELL_SECTOR_PROBLEM', cbxGroupProblem)); Keyboard.dismiss(); }}
                         // defaultValueByIndex={1}
                         onBlur={() => {
                             setProblem(problem ? problem + (valueInput ? ";" + valueInput : "") : (valueInput ? valueInput : problem)); setValueInput()
@@ -1784,7 +1876,7 @@ function EditCellSectorScreen({ navigation, route }) {
                         searchPlaceHolder={languageData.TYPE}
                         searchPlaceHolderColor={'darkgrey'}
                         renderSearchInputLeftIcon={() => {
-                            return <TouchableOpacity onPress={() => { dispatch(fetchRootCbx('CELL_SECTOR_PROBLEM')) }}>
+                            return <TouchableOpacity onPress={() => { dispatch(fetchRootCbx('CELL_SECTOR_PROBLEM', cbxGroupProblem)) }}>
                                 {cbxState.loadingProblem ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
                             </TouchableOpacity>
                         }}
@@ -1894,6 +1986,99 @@ function EditCellSectorScreen({ navigation, route }) {
                         />
                     </View>
                 </View>
+                {props.updateDetailProgress ?
+                    <>
+                        <View style={styles.row} >
+                            <View style={styles.leftRow}>
+                                <View style={{ flexDirection: 'row', marginRight: 5 }}>
+                                    <CText
+                                        type='bold'
+                                        size={15}
+                                        label={languageData.PROCESSING_DETAIL + ":"}
+                                    />
+                                    <CText
+                                        color={colors.red}
+                                        size={20}
+                                        label=' *'
+                                        style={{ opacity: 1 }}
+                                    />
+                                </View>
+                            </View>
+                            <Input
+                                style={styles.rightRow}
+                                value={resolveProgress}
+                                onChangeText={setResolveProgress}
+                                placeholder={languageData.PROCESSING_DETAIL}
+                            />
+                        </View>
+                        <View style={styles.imgBox}>
+                            <View style={styles.leftRow}>
+                                <View style={{ flexDirection: 'row', marginRight: 5 }}>
+                                    <CText
+                                        type='bold'
+                                        size={15}
+                                        label={languageData.PROCESSING_IMAGE + ":"}
+                                    />
+                                    <CText
+                                        color={colors.red}
+                                        size={20}
+                                        label=' *'
+                                        style={{ opacity: 1 }}
+                                    />
+                                </View>
+                            </View>
+                            <View style={{ flexDirection: 'row', flex: 1.6, borderRadius: 10, borderWidth: 0.5 }}>
+                                <View style={{ flexDirection: 'row', textAlign: 'center', justifyContent: 'space-between', flex: 1 }}>
+                                    {lstImageResolved.length != 0 ?
+                                        (<View style={{ flex: 1, paddingRight: 10 }}>
+                                            <ScrollView horizontal >
+                                                {
+                                                    lstImageResolved.map((item, index) => (
+                                                        <TouchableOpacity style={{ flexDirection: 'row', marginRight: 7 }} key={index}
+                                                            onPress={() => { setImage([...lstImageResolved]), setVisibleModalImage(true) }}>
+                                                            <Image source={{ uri: item.uri }}
+                                                                style={{ marginLeft: 7, marginVertical: 10, padding: 10, width: sizes.width / 6, height: sizes.height / 11 }}
+                                                            />
+                                                            <TouchableOpacity onPress={() => { deleteImage(index, 5) }} style={{ position: 'absolute', right: -6, top: 2, backgroundColor: colors.red, borderRadius: 10 }}>
+                                                                <Icon name='x' size={15} color={'white'} />
+                                                            </TouchableOpacity>
+                                                            {render5 ? <LoadingIndicator styleLoad={{ position: 'absolute', justifyContent: 'center', left: 20, top: 15 }} /> : null}
+                                                        </TouchableOpacity>
+                                                    ))
+                                                }
+                                            </ScrollView>
+                                        </View>)
+                                        : (
+                                            <View style={{ justifyContent: 'center', paddingRight: 7, flex: 1 }}>
+                                                <Image source={{ uri: cellSectorDTO.imagesResolved }}
+                                                    style={{ marginLeft: 7, marginVertical: 10, padding: 10, width: sizes.width / 6, height: sizes.height / 11 }}
+                                                    indicator={ProgressBar}
+                                                    indicatorProps={{
+                                                        size: 10,
+                                                        borderWidth: 0,
+                                                        color: '#42b3f5',
+                                                        unfilledColor: 'rgba(200, 200, 200, 0.2)',
+                                                        width: 40
+                                                    }}
+                                                />
+                                            </View>
+                                        )
+                                    }
+                                    <View style={{ flex: 0.15, flexDirection: 'column', justifyContent: 'space-between', paddingRight: 10 }}>
+                                        <TouchableOpacity
+                                            onPress={() => { openCamera(lstImageResolved, 5) }}
+                                            style={{ flex: 1, paddingVertical: 10 }}
+                                        >
+                                            <Icon name='camera' size={25} color={colors.black} />
+                                        </TouchableOpacity>
+                                        <TouchableOpacity style={{ paddingVertical: 10, flex: 1 }} onPress={() => { openGallery(lstImageResolved, 5) }} disabled={lstImageResolved.length == 5}>
+                                            <IconFontAwesome name='folder-open-o' size={25} color={colors.black} />
+                                        </TouchableOpacity>
+                                    </View>
+                                </View>
+                            </View>
+                        </View></> : null}
+
                 <View style={{ alignItems: 'center', marginTop: 20, marginBottom: 20 }}>
                     <Button
                         label={languageData.SAVE_CHANGE}

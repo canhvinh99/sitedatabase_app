@@ -29,7 +29,8 @@ export function uploadStationData(fileCreateRequest,
     columnType,
     masterColumn,
     problem,
-    provinceId) {
+    provinceId,
+    groupProblemId) {
     return apiClient.post(API_CONFIG.UP_STATION_DATA, fileCreateRequest, {
         params: {
             stationHouseCode,
@@ -39,7 +40,8 @@ export function uploadStationData(fileCreateRequest,
             columnType,
             masterColumn,
             provinceId,
-            problem
+            problem,
+            groupProblemId
         }, headers: {
             'Accept-Language': store.getState().languageState.code, "Content-Type": "multipart/form-data"
         }
@@ -54,7 +56,8 @@ export function editStationData(fileCreateRequest,
     height,
     columnType,
     masterColumn,
-    problem) {
+    problem,
+    groupProblemId) {
     return apiClient.post(API_CONFIG.EDIT_STATION_DATA, fileCreateRequest, {
         params: {
             id,
@@ -64,7 +67,8 @@ export function editStationData(fileCreateRequest,
             height,
             columnType,
             masterColumn,
-            problem
+            problem,
+            groupProblemId
         }, headers: {
             'Accept-Language': store.getState().languageState.code, "Content-Type": "multipart/form-data"
         }

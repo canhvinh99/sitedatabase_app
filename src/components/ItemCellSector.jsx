@@ -303,180 +303,6 @@ const ItemCellSector = ({
                         <CText style={{ flex: 1 }} size={14} >{item.createdDatetime}</CText>
                     </View>
                 </View>
-                {/* {authState.admin ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.LAST_UPDATED_BY}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.lastUpdatedBy}</CText>
-                    </View>
-                </View> : null}
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='calendar' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.LAST_UPDATE_DATE}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.lastUpdatedDatetime}</CText>
-                    </View>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <Icon name='image' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.IMAGE_ANTEN}</CText>
-                    </View>
-                    <TouchableOpacity style={style.right}
-                        onPress={async () => {
-                            try {
-                                // setSpin(true);
-                                // const data = await getImage(item.imageCoordinatesColumn);
-                                // console.log("ok?? ", data.errorCode)
-                                // if (data.errorCobackgroundColor: colors.red, borderRadius:20) {
-                                //     setImage([{ url: "https://183.182.118.7:9093/assets/media/logos/The-Unitel-Logo-Light.png" }]);
-                                //     setVisibleModalImage(true);
-                                //     setSpin(false);
-                                // } else {
-                                //     Alert.alert(languageData.NOTIFICATION, languageData.NOT_FIND_IMAGE, [{ text: languageData.OK }]);
-                                // }
-                                // setSpin(false);
-                                var imageList = [];
-                                imageList.push({ url: item.imageAnten });
-                                if (item.imageMechanicalTilt) {
-                                    imageList.push({ url: item.imageMechanicalTilt });
-                                }
-                                if (item.imageElectricTilt) {
-                                    imageList.push({ url: item.imageElectricTilt });
-                                }
-                                imageList.push({ url: item.imageAzimuth });
-                                setIndexImg(0);
-                                setImage([...imageList]);
-                                setVisibleModalImage(true);
-                            } catch (error) {
-                                setSpin(false);
-                            }
-                        }}
-                    >
-                        <CText size={14} style={{ fontSize: 14, textDecorationLine: 'underline' }} color={'blue'}>{languageData.LOOK}</CText>
-                    </TouchableOpacity>
-                </View>
-                {item.imageMechanicalTilt ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <Icon name='image' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText size={14} type='bold'>{languageData.IMAGE_MECHANICAL_TILT}</CText>
-                    </View>
-                    <TouchableOpacity style={style.right}
-                        onPress={async () => {
-                            try {
-                                // setSpin(true);
-                                // const data = await getImage(item.imageCoordinatesColumn);
-                                // console.log("ok?? ", data.errorCode)
-                                // if (data.errorCobackgroundColor: colors.red, borderRadius:20) {
-                                //     setImage([{ url: "https://183.182.118.7:9093/assets/media/logos/The-Unitel-Logo-Light.png" }]);
-                                //     setVisibleModalImage(true);
-                                //     setSpin(false);
-                                // } else {
-                                //     Alert.alert(languageData.NOTIFICATION, languageData.NOT_FIND_IMAGE, [{ text: languageData.OK }]);
-                                // }
-                                // setSpin(false);
-                                var imageList = [];
-                                imageList.push({ url: item.imageAnten });
-                                if (item.imageMechanicalTilt) {
-                                    imageList.push({ url: item.imageMechanicalTilt });
-                                }
-                                if (item.imageElectricTilt) {
-                                    imageList.push({ url: item.imageElectricTilt });
-                                }
-                                imageList.push({ url: item.imageAzimuth });
-                                setIndexImg(1);
-                                setImage([...imageList]);
-                                setVisibleModalImage(true);
-                            } catch (error) {
-                                setSpin(false);
-                            }
-                        }}
-                    >
-                        <CText size={14} style={{ fontSize: 14, textDecorationLine: 'underline' }} color={'blue'}>{languageData.LOOK}</CText>
-                    </TouchableOpacity>
-                </View> : null}
-                {item.imageElectricTilt ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <Icon name='image' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText size={14} type='bold'>{languageData.IMAGE_ELECTRIC_TILT}</CText>
-                    </View>
-                    <TouchableOpacity style={style.right}
-                        onPress={async () => {
-                            try {
-                                // setSpin(true);
-                                // const data = await getImage(item.imageCoordinatesColumn);
-                                // console.log("ok?? ", data.errorCode)
-                                // if (data.errorCobackgroundColor: colors.red, borderRadius:20) {
-                                //     setImage([{ url: "https://183.182.118.7:9093/assets/media/logos/The-Unitel-Logo-Light.png" }]);
-                                //     setVisibleModalImage(true);
-                                //     setSpin(false);
-                                // } else {
-                                //     Alert.alert(languageData.NOTIFICATION, languageData.NOT_FIND_IMAGE, [{ text: languageData.OK }]);
-                                // }
-                                // setSpin(false);
-                                var imageList = [];
-                                imageList.push({ url: item.imageAnten });
-                                if (item.imageMechanicalTilt) {
-                                    imageList.push({ url: item.imageMechanicalTilt });
-                                    setIndexImg(2);
-                                } else {
-                                    setIndexImg(1);
-                                }
-                                imageList.push({ url: item.imageElectricTilt });
-                                imageList.push({ url: item.imageAzimuth });
-                                setImage([...imageList]);
-                                setVisibleModalImage(true);
-                            } catch (error) {
-                                setSpin(false);
-                            }
-                        }}
-                    >
-                        <CText size={14} style={{ fontSize: 14, textDecorationLine: 'underline' }} color={'blue'}>{languageData.LOOK}</CText>
-                    </TouchableOpacity>
-                </View> : null}
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <Icon name='image' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.IMAGE_AZIMUTH}</CText>
-                    </View>
-                    <TouchableOpacity style={style.right}
-                        onPress={async () => {
-                            try {
-                                // setSpin(true);
-                                // const data = await getImage(item.imageCoordinatesColumn);
-                                // console.log("ok?? ", data.errorCode)
-                                // if (data.errorCobackgroundColor: colors.red, borderRadius:20) {
-                                //     setImage([{ url: "https://183.182.118.7:9093/assets/media/logos/The-Unitel-Logo-Light.png" }]);
-                                //     setVisibleModalImage(true);
-                                //     setSpin(false);
-                                // } else {
-                                //     Alert.alert(languageData.NOTIFICATION, languageData.NOT_FIND_IMAGE, [{ text: languageData.OK }]);
-                                // }
-                                // setSpin(false);
-                                var imageList = [];
-                                imageList.push({ url: item.imageAnten });
-                                if (item.imageMechanicalTilt) {
-                                    imageList.push({ url: item.imageMechanicalTilt });
-                                }
-                                if (item.imageElectricTilt) {
-                                    imageList.push({ url: item.imageElectricTilt });
-                                }
-                                imageList.push({ url: item.imageAzimuth });
-                                setIndexImg(imageList.length - 1);
-                                setImage([...imageList]);
-                                setVisibleModalImage(true);
-                            } catch (error) {
-                                setSpin(false);
-                            }
-                        }}
-                    >
-                        <CText size={14} style={{ fontSize: 14, textDecorationLine: 'underline' }} color={'blue'}>{languageData.LOOK}</CText>
-                    </TouchableOpacity>
-                </View> */}
                 <View style={{ flexDirection: 'row' }}>
                     <View style={style.left}>
                         <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
@@ -502,6 +328,14 @@ const ItemCellSector = ({
                     }}
                 >
                     <Icon name='edit' size={20} color={colors.green} style={{}} />
+                </TouchableOpacity>
+                <TouchableOpacity style={{}}
+                    onPress={() => {
+                        setSpin(true);
+                        navigation.navigate('EditCellSectorScreen', { cellSectorDTO: item, updateDetailProgress: true });
+                        setSpin(false);
+                    }}>
+                    <Icon name='codesandbox' size={20} color={colors.blue} style={{}} />
                 </TouchableOpacity>
                 <TouchableOpacity style={{ backgroundColor: colors.red, borderRadius: 20, justifyContent: 'center', alignItems: 'center' }} onPress={() => { onDelete(item.id) }}>
                     <Icon name='x' size={18} color={colors.white} style={{}} />

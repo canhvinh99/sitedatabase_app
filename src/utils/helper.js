@@ -240,3 +240,18 @@ export function generateRandomColor() {
 }
 
 
+export const mappingValueLanguage = (item, langCode) => {
+  switch (langCode) {
+    case 'vi':
+      return item.valueVn;
+    case 'la':
+      return item.valueLa;
+    case 'en':
+      return item.valueEn;
+    default:
+      return 'Kiểm tra lại nhóm vấn đề';
+  }
+};
+
+
+
