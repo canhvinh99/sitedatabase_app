@@ -329,7 +329,7 @@ const ItemCellSector = ({
                 >
                     <Icon name='edit' size={20} color={colors.green} style={{}} />
                 </TouchableOpacity>
-                <TouchableOpacity style={{}}
+                <TouchableOpacity style={{ opacity: item.status != 3 ? 0 : 1 }} disabled={item.status != 3}
                     onPress={() => {
                         setSpin(true);
                         navigation.navigate('EditCellSectorScreen', { cellSectorDTO: item, updateDetailProgress: true });

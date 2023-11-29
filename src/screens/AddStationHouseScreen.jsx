@@ -83,7 +83,7 @@ function AddStationHouseScreen({ navigation }) {
     const [cbxMasterColumn, setCbxMasterColumn] = useState(cbxState.cbxMasterColumn);
     const [cbxOptionSetValue, setCbxOptionSetValue] = useState(cbxState.cbxOptionSetValue);
     const [cbxProblem, setCbxProblem] = useState(cbxState.cbxProblem);
-    const [cbxGroupProblem, setCbxGroupProblem] = useState([]);
+    const [cbxGroupProblem, setCbxGroupProblem] = useState();
     const [cbxGroupProblemName, setCbxGroupProblemName] = useState();
     const [render1, setRender1] = useState(false);
     const [render2, setRender2] = useState(false);
@@ -651,7 +651,7 @@ function AddStationHouseScreen({ navigation }) {
                 masterColumn,
                 problem ? problem : "",
                 admin ? provinceId : userProvinceId,
-                cbxGroupProblem.length > 0 ? cbxGroupProblem[0].id : 0
+                cbxGroupProblem ? cbxGroupProblem : 0
             );
             console.log(data);
             if (data.errorCode != 0) {
@@ -1292,9 +1292,9 @@ function AddStationHouseScreen({ navigation }) {
                                 //     setProblem(problem ? problem + ";" + item.problem : item.problem);
                                 //     setCbxGroupProblem([...cbxGroupProblem, item]);
                                 // }
-                                setCbxGroupProblem([item]);
+                                setCbxGroupProblem(item.id);
                             } else {
-                                setCbxGroupProblem([item]);
+                                setCbxGroupProblem(item.id);
                             }
                             setCbxGroupProblemName(mappingValueLanguage(item, code));
                         }}
@@ -1320,7 +1320,7 @@ function AddStationHouseScreen({ navigation }) {
                             opacity: cbxGroupProblemName ? 1 : 0.6
                         }}
                         renderDropdownIcon={isOpened => {
-                            return <TouchableOpacity onPress={() => { setCbxGroupProblem([]), setCbxGroupProblemName() }}>
+                            return <TouchableOpacity onPress={() => { setCbxGroupProblem(), setCbxGroupProblemName() }}>
                                 <IconIonicons name={'refresh'} color={'green'} size={23} />
                             </TouchableOpacity>
                         }}
@@ -1348,7 +1348,7 @@ function AddStationHouseScreen({ navigation }) {
                     // }}
                     />
                 </View>
-                <View style={[styles.row, { display: cbxGroupProblem.length > 0 ? 'flex' : 'none' }]} >
+                <View style={[styles.row, { display: cbxGroupProblem ? 'flex' : 'none' }]} >
                     <View style={styles.leftRow}>
                         <View style={{ flexDirection: 'row', marginRight: 5 }}>
                             <CText
@@ -1362,7 +1362,7 @@ function AddStationHouseScreen({ navigation }) {
                         ref={problemRef}
                         data={cbxProblem}
                         // data={cbxGroupProblem.length > 0 ? cbxGroupProblem[0].lstProblem : null}
-                        onFocus={() => { dispatch(fetchRootCbx('STATION_HOUSE_PROBLEM', cbxGroupProblem[0].id)); Keyboard.dismiss(); }}
+                        onFocus={() => { dispatch(fetchRootCbx('STATION_HOUSE_PROBLEM', cbxGroupProblem)); Keyboard.dismiss(); }}
                         onBlur={() => {
                             setProblem(problem ? problem + (valueInput ? ";" + valueInput : "") : (valueInput ? valueInput : problem)); setValueInput()
                         }}
@@ -1411,7 +1411,7 @@ function AddStationHouseScreen({ navigation }) {
                         searchPlaceHolder={languageData.TYPE}
                         searchPlaceHolderColor={'darkgrey'}
                         renderSearchInputLeftIcon={() => {
-                            return <TouchableOpacity onPress={() => { dispatch(fetchRootCbx('STATION_HOUSE_PROBLEM', cbxGroupProblem[0].id)) }}>
+                            return <TouchableOpacity onPress={() => { dispatch(fetchRootCbx('STATION_HOUSE_PROBLEM', cbxGroupProblem)) }}>
                                 {cbxState.loadingProblem ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
                             </TouchableOpacity>
                         }}

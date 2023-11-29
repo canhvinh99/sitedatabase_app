@@ -5,7 +5,7 @@ const { store } = configureStore();
 
 export function getListStationHouse(body) {
     var functionName = "getListStationHouse";
-    return apiClient.post(API_CONFIG.REDIRECT_FUN, {...body, functionName},
+    return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName },
         {
             headers: {
                 'Accept-Language': store.getState().languageState.code
@@ -78,4 +78,34 @@ export function editStationData(fileCreateRequest,
 export function approveAndRejectStationHouse(body) {
     var functionName = "updateBrowserStationHouse";
     return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName });
+}
+
+
+export function updateDetailProgressStationHouse(fileCreateRequest,
+    id,
+    stationHouseCode,
+    longitude,
+    latitude,
+    height,
+    columnType,
+    masterColumn,
+    problem,
+    groupProblemId,
+    resolveProgress) {
+    return apiClient.post(API_CONFIG.UPDATE_DETAIL_STATION_HOUSE, fileCreateRequest, {
+        params: {
+            id,
+            stationHouseCode,
+            longitude,
+            latitude,
+            height,
+            columnType,
+            masterColumn,
+            problem,
+            groupProblemId,
+            resolveProgress
+        }, headers: {
+            'Accept-Language': store.getState().languageState.code, "Content-Type": "multipart/form-data"
+        }
+    });
 }

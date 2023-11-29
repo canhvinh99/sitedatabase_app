@@ -28,6 +28,9 @@ import NavigationService from '../services/navigation.service.js';
 import SplashScreen from 'react-native-splash-screen';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import { BaseToast, ErrorToast, SuccessToast } from 'react-native-toast-message';
+import { Text, View } from 'react-native';
+import CText from '../components/Text.jsx';
+import ToastProp from '../components/ToastProp.jsx';
 const RootStack = createStackNavigator();
 
 const theme = {
@@ -46,28 +49,10 @@ export default function RootStackNavigator() {
 
   const toastConfig = {
     success: (props) => (
-      <SuccessToast
-        {...props}
-        text1Style={{
-          fontSize: 17
-        }}
-        text2Style={{
-          fontSize: 17,
-          color: "green"
-        }}
-      />
+      <ToastProp props={props} />
     ),
     error: (props) => (
-      <ErrorToast
-        {...props}
-        text1Style={{
-          fontSize: 17
-        }}
-        text2Style={{
-          fontSize: 17,
-          color: "red"
-        }}
-      />
+      <ToastProp props={props} />
     ),
     tomatoToast: ({ text1, props }) => (
       <View style={{ height: 60, width: '100%', backgroundColor: 'tomato' }}>

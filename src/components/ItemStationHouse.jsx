@@ -11,7 +11,7 @@ import {
     Alert, Platform
 } from 'react-native';
 import { colors, sizes } from '../constants/theme.js';
-import React, { useEffect, useState,memo } from 'react';
+import React, { useEffect, useState, memo } from 'react';
 import CText from '../components/Text.jsx';
 import SizedBox from '../components/SizedBox.jsx';
 import Divider from '../components/Divider.jsx';
@@ -157,11 +157,11 @@ const ItemStationHouse = ({
                             var rs = drawAzimuthFan(startPoint, azimuth, e.technology);
                             lstMap.push({ ...rs });
                         });
-                    }else{
+                    } else {
                         lstMap.push({
                             fanSectorPath: [{ latitude: parseFloat(item.latitude), longitude: parseFloat(item.longitude) }],
-                            colorAzimuth : colors.OTHER,
-                            cellInfo: {...item, cellCode: item.stationHouseCode}
+                            colorAzimuth: colors.OTHER,
+                            cellInfo: { ...item, cellCode: item.stationHouseCode }
                         });
                     }
 
@@ -266,81 +266,6 @@ const ItemStationHouse = ({
                         <CText style={{ flex: 1 }} size={14} >{item.createdDatetime}</CText>
                     </View>
                 </View>
-                {/* {authState.admin ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.LAST_UPDATED_BY}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.lastUpdatedBy}</CText>
-                    </View>
-                </View> : null}
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='calendar' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.LAST_UPDATE_DATE}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.lastUpdatedDatetime}</CText>
-                    </View>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <Icon name='image' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText size={14} type='bold'>{languageData.IMAGE_COORDINATES_COLUMN}</CText>
-                    </View>
-                    <TouchableOpacity style={style.right}
-                        onPress={async () => {
-                            try {
-                                setImage([{ url: item.imageCoordinatesColumn }, { url: item.imageColumn }, { url: item.imageStationHouse }]);
-                                setIndexImg(0);
-                                setVisibleModalImage(true);
-                            } catch (error) {
-                                setSpin(false);
-                            }
-                        }}
-                    >
-                        <CText size={14} style={{ fontSize: 14, textDecorationLine: 'underline' }} color={'blue'}>{languageData.LOOK}</CText>
-                    </TouchableOpacity>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <Icon name='image' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText size={14} type='bold'>{languageData.IMAGE_COLUMN}</CText>
-                    </View>
-                    <TouchableOpacity style={style.right}
-                        onPress={async () => {
-                            try {
-                                setImage([{ url: item.imageCoordinatesColumn }, { url: item.imageColumn }, { url: item.imageStationHouse }]);
-                                setIndexImg(1);
-                                setVisibleModalImage(true);
-                            } catch (error) {
-                                setSpin(false);
-                            }
-                        }}
-                    >
-                        <CText size={14} style={{ fontSize: 14, textDecorationLine: 'underline' }} color={'blue'}>{languageData.LOOK}</CText>
-                    </TouchableOpacity>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <Icon name='image' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText size={14} type='bold'>{languageData.IMAGE_STATION_HOUSE}</CText>
-                    </View>
-                    <TouchableOpacity style={style.right}
-                        onPress={async () => {
-                            try {
-                                setImage([{ url: item.imageCoordinatesColumn }, { url: item.imageColumn }, { url: item.imageStationHouse }]);
-                                setIndexImg(2);
-                                setVisibleModalImage(true);
-                            } catch (error) {
-                                setSpin(false);
-                            }
-                        }}
-                    >
-                        <CText size={14} style={{ fontSize: 14, textDecorationLine: 'underline' }} color={'blue'}>{languageData.LOOK}</CText>
-                    </TouchableOpacity>
-                </View> */}
                 <View style={{ flexDirection: 'row' }}>
                     <View style={style.left}>
                         <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
@@ -350,53 +275,6 @@ const ItemStationHouse = ({
                         <CText style={{ flex: 1 }} size={14} color={mappingColorStatus(item.status)}>{mappingStatus(item.status, languageData)}</CText>
                     </View>
                 </View>
-
-                {/* {(item.approvedBy && item.status == "3") ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' color={mappingColorStatus(item.status)}>{languageData.APPROVE_BY}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} color={mappingColorStatus(item.status)}>{item.approvedBy}</CText>
-                    </View>
-                </View> : null}
-                {(item.approvedDatetime && item.status == "3") ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' color={mappingColorStatus(item.status)}>{languageData.APPROVE_DATETIME}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} color={mappingColorStatus(item.status)}>{item.approvedDatetime}</CText>
-                    </View>
-                </View> : null}
-                {(item.reasonRefuse && item.status == "2") ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' color={colors.red}>{languageData.REASON_REFUSE}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} color={colors.red}>{item.reasonRefuse}</CText>
-                    </View>
-                </View> : null}
-                {(item.rejectBy && item.status == "2") ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' color={mappingColorStatus(item.status)}>{languageData.REJECT_BY}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} color={mappingColorStatus(item.status)}>{item.rejectBy}</CText>
-                    </View>
-                </View> : null}
-                {(item.rejectDatetime && item.status == "2") ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' color={mappingColorStatus(item.status)}>{languageData.REJECT_DATETIME}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} color={mappingColorStatus(item.status)}>{item.rejectDatetime}</CText>
-                    </View>
-                </View> : null} */}
-
             </View>
             <View style={{ justifyContent: 'space-around' }}>
                 <TouchableOpacity style={{}}
@@ -413,6 +291,14 @@ const ItemStationHouse = ({
                     }}
                 >
                     <Icon name='edit' size={20} color={colors.green} style={{}} />
+                </TouchableOpacity>
+                <TouchableOpacity style={{ opacity: item.status != 3 ? 0 : 1 }} disabled={item.status != 3}
+                    onPress={() => {
+                        setSpin(true);
+                        navigation.navigate('EditStationHouseScreen', { stationHouseDTO: item, updateDetailProgress: true });
+                        setSpin(false);
+                    }}>
+                    <Icon name='codesandbox' size={20} color={colors.blue} style={{}} />
                 </TouchableOpacity>
                 <TouchableOpacity style={{ backgroundColor: colors.red, borderRadius: 20, justifyContent: 'center', alignItems: 'center' }} onPress={() => { onDelete(item.id) }}>
                     <Icon name='x' size={18} color={colors.white} style={{}} />

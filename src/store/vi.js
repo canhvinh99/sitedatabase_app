@@ -242,4 +242,7 @@ export const VI = {
   PROCESSING_IMAGE: "Hình ảnh xử lý",
   PROCESSING_DETAIL_WARNING:"Chi tiết xử lý không được để trống!",
   PROCESSING_IMAGE_WARNING: "Hình ảnh xử lý không được để trống!",
+  LENGTH_OF_LIST_PROCESSING_IMAGE_WARNING: "Chỉ được chọn tối đa 5 ảnh xử lý!",
+  CANT_UPDATE_PROCESS_STATION_HOUSE: "Không thể cập nhật tiến độ chi tiết trạm!",
+  CANT_UPDATE_PROCESS_CELL_SECTOR: "Không thể cập nhật tiến độ chi tiết cell/sector"
 };

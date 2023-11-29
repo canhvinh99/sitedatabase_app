@@ -25,7 +25,7 @@ import LoadingIndicator from '../components/LoadingIndicator';
 import CText from '../components/Text.jsx';
 import TopNavigation from '../components/TopNavigation.jsx';
 import { colors, sizes } from '../constants/theme';
-import { editStationData, uploadStationData } from '../services/stationhouse.service';
+import { editStationData, updateDetailProgressStationHouse, uploadStationData } from '../services/stationhouse.service';
 import { fetchCbxColumnType, fetchCbxMasterColumn, fetchCbxOptionSetValue, fetchCbxProblem, fetchGroupProblem, fetchRootCbx } from '../store/actions/cbx.action';
 import { getLstProvince } from '../store/actions/location.action';
 import { getCbxLstStationHouse, getLstStationHouse } from '../store/actions/stationhouse.action';
@@ -74,11 +74,11 @@ function EditStationHouseScreen({ navigation, route }) {
     const [masterColumn, setMasterColumn] = useState(stationHouseDTO.masterColumnCode);
     const [problem, setProblem] = useState(stationHouseDTO.problem);
     const [valueInput, setValueInput] = useState();
-
+    const [indexImg, setIndexImg] = useState();
     const [lstImageCoordinatesColumn, setLstImageCoordinatesColumn] = useState([]);
     const [lstImageColumn, setLstImageColumn] = useState([]);
     const [lstImageStationHouse, setLstImageStationHouse] = useState([]);
-
+    const [lstImageResolved, setLstImageResolved] = useState([]);
     const [cbxStationHouse, setCbxStationHouse] = useState(stationHouseState.cbxStationHouse);
     const [cbxColumnType, setCbxColumnType] = useState(cbxState.cbxColumnType);
     const [cbxMasterColumn, setCbxMasterColumn] = useState(cbxState.cbxMasterColumn);
@@ -87,8 +87,10 @@ function EditStationHouseScreen({ navigation, route }) {
     const [render1, setRender1] = useState(false);
     const [render2, setRender2] = useState(false);
     const [render3, setRender3] = useState(false);
-    const [cbxGroupProblem, setCbxGroupProblem] = useState([]);
-    const [cbxGroupProblemName, setCbxGroupProblemName] = useState();
+    const [render5, setRender5] = useState(false);
+    const [resolveProgress, setResolveProgress] = useState(stationHouseDTO.resolveProgress ? stationHouseDTO.resolveProgress : null);
+    const [cbxGroupProblem, setCbxGroupProblem] = useState(stationHouseDTO.groupProblemId);
+    const [cbxGroupProblemName, setCbxGroupProblemName] = useState(stationHouseDTO.groupProblemName);
     const [image1, setImage1] = useState();
     const [image2, setImage2] = useState();
     const [image3, setImage3] = useState();
@@ -121,6 +123,12 @@ function EditStationHouseScreen({ navigation, route }) {
                 var list = lstImageStationHouse;
                 list.splice(index, 1);
                 setLstImageStationHouse([...list]);
+                break;
+            case 5:
+                // ảnh nhà trạm
+                var list = lstImageResolved;
+                list.splice(index, 1);
+                setLstImageResolved([...list]);
                 break;
             default:
             // code block
@@ -192,15 +200,18 @@ function EditStationHouseScreen({ navigation, route }) {
         setValueInput(value)
         setCbxProblem(current);
     };
-    const showError = (errorShow) => {
-        Toast.show({
-            type: 'error',
-            text1: languageData.NOTIFICATION,
-            text2: errorShow,
-            autoHide: true,
-            visibilityTime: 2000
-        });
+    const showButton = () => {
+        if (props.updateDetailProgress) {
+            if (stationHouseDTO.resolveStatus == 3 || stationHouseDTO.resolveStatus == 1) {
+                return 'none';
+            } else {
+                return 'flex';
+            }
+        } else {
+            return 'flex';
+        }
     }
+
     const openCamera = async (lst, type) => {
         try {
             if (!stationHouseCode) {
@@ -277,6 +288,23 @@ function EditStationHouseScreen({ navigation, route }) {
                             break;
                         case 3:
                             setRender3(true)
+                            break;
+                        case 5:
+                            ImageResizer.createResizedImage(response.assets[0].uri, response.assets[0].width, response.assets[0].height, 'JPEG', 60, 0)
+                                .then((result) => {
+                                    setRender5(false);
+                                    setLstImageResolved(prevImages => [...prevImages, {
+                                        name: response.assets[0].fileName,
+                                        fileCopyUri: null,
+                                        size: response.assets[0].fileSize,
+                                        type: response.assets[0].type,
+                                        uri: "file://" + result.uri,
+                                        url: "file://" + result.uri,
+                                    }]);
+                                })
+                                .catch(err => {
+
+                                });
                             break;
                         default:
                         // code block
@@ -391,7 +419,8 @@ function EditStationHouseScreen({ navigation, route }) {
                 storageOptions: {
                     path: 'images',
                     mediaType: 'photo'
-                }
+                },
+                selectionLimit: (type == 5) ? (5 - lstImageResolved.length) : 1,
             };
 
             launchImageLibrary(options, response => {
@@ -411,57 +440,77 @@ function EditStationHouseScreen({ navigation, route }) {
                     //     uri: response.assets[0].uri,
                     // })
                     // setLstImageColumn([...lst]);
-
-
-                    ImageResizer.createResizedImage(response.assets[0].uri, response.assets[0].width, response.assets[0].height, 'JPEG', 60, 0)
-                        .then((result) => {
-                            console.log(result);
-                            switch (type) {
-                                case 1:
-                                    // ảnh tọa độ
-                                    setRender1(false)
-                                    setLstImageCoordinatesColumn([{
-                                        name: response.assets[0].fileName,
+                    if (type == 5) {
+                        response.assets.forEach((img) => {
+                            ImageResizer.createResizedImage(img.uri, img.width, img.height, 'JPEG', 60, 0)
+                                .then((result) => {
+                                    setRender5(false);
+                                    setLstImageResolved(prevImages => [...prevImages, {
+                                        name: img.fileName,
                                         fileCopyUri: null,
                                         size: result.fileSize,
-                                        type: response.assets[0].type,
+                                        type: img.type,
                                         uri: "file://" + result.uri,
-                                        url: "file://" + result.uri,
+                                        url: "file://" + result.uri
                                     }]);
-
-                                    break;
-                                case 2:
-                                    // ảnh cột
-                                    setRender2(false)
-                                    setLstImageColumn([{
-                                        name: response.assets[0].fileName,
-                                        fileCopyUri: null,
-                                        size: result.fileSize,
-                                        type: response.assets[0].type,
-                                        uri: "file://" + result.uri,
-                                        url: "file://" + result.uri,
-                                    }]);
-                                    break;
-                                case 3:
-                                    setRender3(false)
-                                    setLstImageStationHouse([{
-                                        name: response.assets[0].fileName,
-                                        fileCopyUri: null,
-                                        size: result.fileSize,
-                                        type: response.assets[0].type,
-                                        uri: "file://" + result.uri,
-                                        url: "file://" + result.uri,
-                                    }]);
-                                    // ảnh nhà trạm
-                                    break;
-                                default:
-                                // code block
-                            }
+                                })
+                                .catch(err => {
+                                    console.log("sai deo j do");
+                                    // Oops, something went wrong. Check that the filename is correct and
+                                    // inspect err to get more details.
+                                });
                         })
-                        .catch(err => {
-                            // Oops, something went wrong. Check that the filename is correct and
-                            // inspect err to get more details.
-                        });
+                    } else {
+                        ImageResizer.createResizedImage(response.assets[0].uri, response.assets[0].width, response.assets[0].height, 'JPEG', 60, 0)
+                            .then((result) => {
+                                console.log(result);
+                                switch (type) {
+                                    case 1:
+                                        // ảnh tọa độ
+                                        setRender1(false)
+                                        setLstImageCoordinatesColumn([{
+                                            name: response.assets[0].fileName,
+                                            fileCopyUri: null,
+                                            size: result.fileSize,
+                                            type: response.assets[0].type,
+                                            uri: "file://" + result.uri,
+                                            url: "file://" + result.uri,
+                                        }]);
+
+                                        break;
+                                    case 2:
+                                        // ảnh cột
+                                        setRender2(false)
+                                        setLstImageColumn([{
+                                            name: response.assets[0].fileName,
+                                            fileCopyUri: null,
+                                            size: result.fileSize,
+                                            type: response.assets[0].type,
+                                            uri: "file://" + result.uri,
+                                            url: "file://" + result.uri,
+                                        }]);
+                                        break;
+                                    case 3:
+                                        setRender3(false)
+                                        setLstImageStationHouse([{
+                                            name: response.assets[0].fileName,
+                                            fileCopyUri: null,
+                                            size: result.fileSize,
+                                            type: response.assets[0].type,
+                                            uri: "file://" + result.uri,
+                                            url: "file://" + result.uri,
+                                        }]);
+                                        // ảnh nhà trạm
+                                        break;
+                                    default:
+                                    // code block
+                                }
+                            })
+                            .catch(err => {
+                                // Oops, something went wrong. Check that the filename is correct and
+                                // inspect err to get more details.
+                            });
+                    }
 
                 }
             });
@@ -605,18 +654,68 @@ function EditStationHouseScreen({ navigation, route }) {
             } else {
                 listFileImage.append('lstImageStationHouse', "HELLO");
             }
+            if (props.updateDetailProgress) {
+                if (!resolveProgress) {
+                    Toast.show({
+                        type: 'error',
+                        text1: languageData.NOTIFICATION,
+                        text2: languageData.PROCESSING_DETAIL_WARNING,
+                        autoHide: true,
+                        visibilityTime: 2000
+                    });
+                    setLoading(false);
+                    return false;
+                }
+                if (lstImageResolved.length != 0) {
+                    for (var x = 0; x < lstImageResolved.length; x++) {
+                        listFileImage.append('lstImageResolved', {
+                            name: lstImageResolved[x].name,
+                            type: lstImageResolved[x].type,
+                            uri: lstImageResolved[x].uri,
+                        });
+                    }
+                } else if (stationHouseDTO.lstUrl && stationHouseDTO.lstUrl.length > 0) {
+                    listFileImage.append('lstImageAzimuth', "chao");
+                } else {
+                    Toast.show({
+                        type: 'error',
+                        text1: languageData.NOTIFICATION,
+                        text2: languageData.PROCESSING_IMAGE_WARNING,
+                        autoHide: true,
+                        visibilityTime: 2000
+                    });
+                    setLoading(false);
+                    return false;
+                }
+            }
             console.log(listFileImage);
-            var data = await editStationData(listFileImage,
-                stationHouseDTO.id,
-                stationHouseCode,
-                longitude,
-                latitude,
-                height,
-                columnType,
-                masterColumn,
-                problem ? problem : "",
-                cbxGroupProblem.length > 0 ? cbxGroupProblem[0].id : 0
-            );
+            var data;
+            if (props.updateDetailProgress) {
+                data = await updateDetailProgressStationHouse(listFileImage,
+                    stationHouseDTO.id,
+                    stationHouseCode,
+                    longitude,
+                    latitude,
+                    height,
+                    columnType,
+                    masterColumn,
+                    problem ? problem : "",
+                    cbxGroupProblem ? cbxGroupProblem : 0,
+                    resolveProgress
+                );
+            } else {
+                data = await editStationData(listFileImage,
+                    stationHouseDTO.id,
+                    stationHouseCode,
+                    longitude,
+                    latitude,
+                    height,
+                    columnType,
+                    masterColumn,
+                    problem ? problem : "",
+                    cbxGroupProblem ? cbxGroupProblem : 0
+                );
+            }
             console.log(listFileImage);
             if (data.errorCode != 0) {
                 Toast.show({
@@ -656,7 +755,7 @@ function EditStationHouseScreen({ navigation, route }) {
         <Container style={styles.container}>
             <TopNavigation
                 style={{ paddingHorizontal: sizes.padding, backgroundColor: '#f49e2b' }}
-                title={languageData.EDIT_STATION_HOUSE_DATA}
+                title={props.updateDetailProgress ? languageData.UPDATE_DETAIL_PROGESS_STATION_HOUSE : languageData.EDIT_STATION_HOUSE_DATA}
                 colorTitle={colors.white}
                 // rightAction={
                 //     (
@@ -738,7 +837,7 @@ function EditStationHouseScreen({ navigation, route }) {
                         buttonTextStyle={{
                             fontFamily: 'HelveticaNeue',
                             color: colors.black,
-                            fontSize: 14,
+                            fontSize: 12,
                             textAlign: 'left',
                             marginLeft: 3,
                             opacity: stationHouseCode ? 1 : 0.6
@@ -960,7 +1059,7 @@ function EditStationHouseScreen({ navigation, route }) {
                         buttonTextStyle={{
                             fontFamily: 'HelveticaNeue',
                             color: colors.black,
-                            fontSize: 14,
+                            fontSize: 12,
                             textAlign: 'left',
                             marginLeft: 3,
                             opacity: columnType ? 1 : 0.6
@@ -1033,7 +1132,7 @@ function EditStationHouseScreen({ navigation, route }) {
                         buttonTextStyle={{
                             fontFamily: 'HelveticaNeue',
                             color: colors.black,
-                            fontSize: 14,
+                            fontSize: 12,
                             textAlign: 'left',
                             marginLeft: 3,
                             opacity: masterColumn ? 1 : 0.6
@@ -1226,13 +1325,13 @@ function EditStationHouseScreen({ navigation, route }) {
                                 //     setProblem(problem ? problem + ";" + item.problem : item.problem);
                                 //     setCbxGroupProblem([...cbxGroupProblem, item]);
                                 // }
-                                setCbxGroupProblem([item]);
+                                setCbxGroupProblem(item.id);
                             } else {
-                                setCbxGroupProblem([item]);
+                                setCbxGroupProblem(item.id);
                             }
                             setCbxGroupProblemName(mappingValueLanguage(item, code));
                         }}
-                        defaultButtonText={languageData.GROUP_PROBLEM}
+                        defaultButtonText={cbxGroupProblemName ? cbxGroupProblemName : languageData.GROUP_PROBLEM}
                         buttonTextAfterSelection={(selectedItem, index) => {
                             return cbxGroupProblemName ? cbxGroupProblemName : languageData.GROUP_PROBLEM;
                         }}
@@ -1254,7 +1353,7 @@ function EditStationHouseScreen({ navigation, route }) {
                             opacity: cbxGroupProblemName ? 1 : 0.6
                         }}
                         renderDropdownIcon={isOpened => {
-                            return <TouchableOpacity onPress={() => { setCbxGroupProblem([]), setCbxGroupProblemName() }}>
+                            return <TouchableOpacity onPress={() => { setCbxGroupProblem(), setCbxGroupProblemName() }}>
                                 <IconIonicons name={'refresh'} color={'green'} size={23} />
                             </TouchableOpacity>
                         }}
@@ -1282,7 +1381,7 @@ function EditStationHouseScreen({ navigation, route }) {
                     // }}
                     />
                 </View>
-                <View style={[styles.row, { display: cbxGroupProblem.length > 0 ? 'flex' : 'none' }]} >
+                <View style={[styles.row, { display: cbxGroupProblem ? 'flex' : 'none' }]} >
                     <View style={styles.leftRow}>
                         <View style={{ flexDirection: 'row', marginRight: 5 }}>
                             <CText
@@ -1295,7 +1394,7 @@ function EditStationHouseScreen({ navigation, route }) {
                     <SelectDropdown
                         ref={problemRef}
                         data={cbxProblem}
-                        onFocus={() => { dispatch(fetchRootCbx('STATION_HOUSE_PROBLEM', cbxGroupProblem[0].id)); Keyboard.dismiss(); }}
+                        onFocus={() => { dispatch(fetchRootCbx('STATION_HOUSE_PROBLEM', cbxGroupProblem)); Keyboard.dismiss(); }}
                         // defaultValueByIndex={1}
                         onBlur={() => {
                             setProblem(problem ? problem + (valueInput ? ";" + valueInput : "") : (valueInput ? valueInput : problem)); setValueInput()
@@ -1345,7 +1444,7 @@ function EditStationHouseScreen({ navigation, route }) {
                         searchPlaceHolder={languageData.TYPE}
                         searchPlaceHolderColor={'darkgrey'}
                         renderSearchInputLeftIcon={() => {
-                            return <TouchableOpacity onPress={() => { dispatch(fetchRootCbx('STATION_HOUSE_PROBLEM', cbxGroupProblem[0].id)) }}>
+                            return <TouchableOpacity onPress={() => { dispatch(fetchRootCbx('STATION_HOUSE_PROBLEM', cbxGroupProblem)) }}>
                                 {cbxState.loadingProblem ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
                             </TouchableOpacity>
                         }}
@@ -1385,7 +1484,143 @@ function EditStationHouseScreen({ navigation, route }) {
                             : null
                     }
                 </View>
-                <View style={{ alignItems: 'center', marginTop: 20, marginBottom: 10 }}>
+                {props.updateDetailProgress ?
+                    <>
+                        <View style={styles.row} >
+                            <View style={styles.leftRow}>
+                                <View style={{ flexDirection: 'row', marginRight: 5 }}>
+                                    <CText
+                                        type='bold'
+                                        size={15}
+                                        label={languageData.PROCESSING_DETAIL + ":"}
+                                    />
+                                    <CText
+                                        color={colors.red}
+                                        size={20}
+                                        label=' *'
+                                        style={{ opacity: 1 }}
+                                    />
+                                </View>
+                            </View>
+                            <Input
+                                style={styles.rightRow}
+                                value={resolveProgress}
+                                onChangeText={setResolveProgress}
+                                placeholder={languageData.PROCESSING_DETAIL}
+                            />
+                        </View>
+                        <View style={[styles.imgBox,{paddingBottom:10}]}>
+                            <View style={styles.leftRow}>
+                                <View style={{ flexDirection: 'row', marginRight: 5 }}>
+                                    <CText
+                                        type='bold'
+                                        size={15}
+                                        label={languageData.PROCESSING_IMAGE + ":"}
+                                    />
+                                    <CText
+                                        color={colors.red}
+                                        size={20}
+                                        label=' *'
+                                        style={{ opacity: 1 }}
+                                    />
+                                </View>
+                            </View>
+                            <View style={{ flexDirection: 'row', flex: 1.6, borderRadius: 10, borderWidth: 0.5 }}>
+                                <View style={{ flexDirection: 'row', textAlign: 'center', justifyContent: 'space-between', flex: 1 }}>
+                                    {lstImageResolved.length != 0 ?
+                                        (<View style={{ flex: 1, paddingRight: 10 }}>
+                                            <ScrollView horizontal >
+                                                {
+                                                    lstImageResolved.map((item, index) => (
+                                                        <TouchableOpacity style={{ flexDirection: 'row', marginRight: 7 }} key={index}
+                                                            onPress={() => { setImage([...lstImageResolved]), setVisibleModalImage(true), setIndexImg(index) }}>
+                                                            <Image source={{ uri: item.uri }}
+                                                                style={{ marginLeft: 7, marginVertical: 10, padding: 10, width: sizes.width / 6, height: sizes.height / 11 }}
+                                                            />
+                                                            <TouchableOpacity onPress={() => { deleteImage(index, 5) }} style={{ position: 'absolute', right: -6, top: 2, backgroundColor: colors.red, borderRadius: 10 }}>
+                                                                <Icon name='x' size={15} color={'white'} />
+                                                            </TouchableOpacity>
+                                                            {render5 ? <LoadingIndicator styleLoad={{ position: 'absolute', justifyContent: 'center', left: 20, top: 15 }} /> : null}
+                                                        </TouchableOpacity>
+                                                    ))
+                                                }
+                                            </ScrollView>
+                                        </View>)
+                                        : (
+                                            <View style={{ flex: 1, paddingRight: 10 }}>
+                                                <ScrollView horizontal >
+                                                    {
+                                                        stationHouseDTO.lstUrl ? stationHouseDTO.lstUrl.map((item, index) => (
+                                                            <TouchableOpacity style={{ flexDirection: 'row', marginRight: 7 }} key={index}
+                                                                onPress={() => {
+                                                                    setImage([...stationHouseDTO.lstUrl.map((img) => ({ url: img }))]),
+                                                                        setVisibleModalImage(true),
+                                                                        setIndexImg(index)
+                                                                }}
+                                                            >
+                                                                <Image source={{ uri: item }}
+                                                                    style={{ marginLeft: 7, marginVertical: 10, padding: 10, width: sizes.width / 6, height: sizes.height / 11 }}
+                                                                />
+                                                            </TouchableOpacity>
+                                                        ))
+                                                            : <View style={{ justifyContent: 'center', paddingRight: 7, flex: 1 }}>
+                                                                <Image source={icons.empty_img}
+                                                                    style={{ marginLeft: 7, marginVertical: 10, padding: 10, width: sizes.width / 6, height: sizes.height / 11 }}
+                                                                    indicator={ProgressBar}
+                                                                    indicatorProps={{
+                                                                        size: 10,
+                                                                        borderWidth: 0,
+                                                                        color: '#42b3f5',
+                                                                        unfilledColor: 'rgba(200, 200, 200, 0.2)',
+                                                                        width: 40
+                                                                    }}
+                                                                />
+                                                            </View>
+                                                    }
+                                                </ScrollView>
+                                            </View>
+                                        )
+                                    }
+                                    <View style={{ flex: 0.15, flexDirection: 'column', justifyContent: 'space-between', paddingRight: 10 }}>
+                                        <TouchableOpacity
+                                            onPress={() => {
+                                                if (lstImageResolved.length == 5) {
+                                                    Toast.show({
+                                                        type: 'error',
+                                                        text1: languageData.NOTIFICATION,
+                                                        text2: languageData.LENGTH_OF_LIST_PROCESSING_IMAGE_WARNING,
+                                                        autoHide: true,
+                                                        visibilityTime: 2000
+                                                    });
+                                                } else {
+                                                    openCamera(lstImageResolved, 5)
+                                                }
+                                            }}
+                                            style={{ flex: 1, paddingVertical: 10 }}
+                                        >
+                                            <Icon name='camera' size={25} color={colors.black} />
+                                        </TouchableOpacity>
+                                        <TouchableOpacity style={{ paddingVertical: 10, flex: 1 }}
+                                            onPress={() => {
+                                                if (lstImageResolved.length == 5) {
+                                                    Toast.show({
+                                                        type: 'error',
+                                                        text1: languageData.NOTIFICATION,
+                                                        text2: languageData.LENGTH_OF_LIST_PROCESSING_IMAGE_WARNING,
+                                                        autoHide: true,
+                                                        visibilityTime: 2000
+                                                    });
+                                                } else {
+                                                    openGallery(lstImageResolved, 5)
+                                                }
+                                            }}>
+                                            <IconFontAwesome name='folder-open-o' size={25} color={colors.black} />
+                                        </TouchableOpacity>
+                                    </View>
+                                </View>
+                            </View>
+                        </View></> : null}
+                <View style={{ alignItems: 'center', marginTop: 20, marginBottom: 10, display: showButton() }}>
                     <Button
                         label={languageData.SAVE_CHANGE}
                         style={{ width: sizes.width / 2.5, height: sizes.height / 20 }}
@@ -1398,14 +1633,14 @@ function EditStationHouseScreen({ navigation, route }) {
             <Modal
                 visible={visibleModalImage}
                 transparent={true}
-                onRequestClose={() => { setVisibleModalImage(!visibleModalImage), setImage([]) }}
+                onRequestClose={() => { setVisibleModalImage(!visibleModalImage), setImage([]), setIndexImg(0) }}
             >
                 <ImageViewer
                     style={{ height: sizes.height / 2, width: sizes.width }}
                     imageUrls={image}
-                    index={0}
+                    index={indexImg ? indexImg : 0}
                     onSwipeDown={() => {
-                        setVisibleModalImage(!visibleModalImage), setImage([])
+                        setVisibleModalImage(!visibleModalImage), setImage([]), setIndexImg(0)
                     }}
                     // onMove={}
                     enableSwipeDown={true}

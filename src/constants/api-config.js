@@ -10,6 +10,7 @@ const API_CONFIG = {
   UP_CELL_SECTOR_DATA:'nqm-gw/api/v1/redirect/uploadCellSectorData',
   EDIT_CELL_SECTOR_DATA:'nqm-gw/api/v1/redirect/editCellSectorData',
   UPDATE_DETAIL_CELL_SECTOR:'nqm-gw/api/v1/redirect/update-detail-progress-cell-sector',
+  UPDATE_DETAIL_STATION_HOUSE:'nqm-gw/api/v1/redirect/update-detail-progress',
 }; 
 
 export default API_CONFIG;
