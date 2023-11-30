@@ -147,10 +147,13 @@ export const STATUSES = {
   WAITING: 1,
   REJECT: 2,
   APPROVE: 3,
+  NO_PROCESS: 0
 };
 
 export const mappingStatus = (status, languageData) => {
   switch (status) {
+    case STATUSES.NO_PROCESS:
+      return languageData.NO_PROCESS;
     case STATUSES.WAITING:
       return languageData.WAITING;
     case STATUSES.REJECT:
@@ -163,6 +166,8 @@ export const mappingStatus = (status, languageData) => {
 };
 export const mappingColorStatus = (status) => {
   switch (status) {
+    case STATUSES.NO_PROCESS:
+      return "#0011ff";
     case STATUSES.WAITING:
       return "#D3A202";
     case STATUSES.REJECT:
@@ -170,9 +175,40 @@ export const mappingColorStatus = (status) => {
     case STATUSES.APPROVE:
       return "#2ec400";
     default:
+      return "#0011ff";
+  }
+};
+
+export const mappingResolveStatus = (status, languageData) => {
+  switch (status) {
+    case STATUSES.NO_PROCESS:
+      return languageData.NO_PROCESS;
+    case STATUSES.WAITING:
+      return languageData.WAITING_PROCESS;
+    case STATUSES.REJECT:
+      return languageData.REJECT_PROCESS;
+    case STATUSES.APPROVE:
+      return languageData.APPROVE_PROCESS;
+    default:
+      return languageData.NO_PROCESS;
+  }
+};
+
+export const mappingBackgroundColorStatus = (status) => {
+  switch (status) {
+    case STATUSES.NO_PROCESS:
+      return "rgba(223, 225, 255, 1)";
+    case STATUSES.WAITING:
+      return "rgba(255, 251, 224, 1)";
+    case STATUSES.REJECT:
+      return "rgba(255, 207, 207, 1)";
+    case STATUSES.APPROVE:
+      return "rgba(233, 255, 234, 1)";
+    default:
       return 'Chờ duyệt';
   }
 };
+
 
 export function convertYMDHMS(str) {
   var date = new Date(str),

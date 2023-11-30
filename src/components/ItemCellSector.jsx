@@ -1,55 +1,25 @@
-import {
-    View,
-    StyleSheet,
-    TextInput,
-    TouchableOpacity,
-    FlatList,
-    Image,
-    ScrollView,
-    Text,
-    Modal,
-    Alert, Platform
-} from 'react-native';
-import { colors, sizes } from '../constants/theme.js';
-import React, { useEffect, useState, memo } from 'react';
-import CText from '../components/Text.jsx';
-import SizedBox from '../components/SizedBox.jsx';
-import Divider from '../components/Divider.jsx';
-import icons from '../constants/icons.js';
-import Icon from 'react-native-vector-icons/Feather.js';
-import IconAntDesign from 'react-native-vector-icons/AntDesign.js';
-import IconIonicons from 'react-native-vector-icons/Ionicons';
-import IconFontisto from 'react-native-vector-icons/Fontisto.js';
-import IconMaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import IconMaterialIcons from 'react-native-vector-icons/MaterialIcons.js';
-import IconFontAwesome from 'react-native-vector-icons/FontAwesome';
-import IconEntypo from 'react-native-vector-icons/Entypo.js';
-import { formatCurrency } from 'react-native-format-currency';
-import { getDetailOrder } from '../services/order.service.js';
-import { searchOrder } from '../services/order.service.js';
-import { useDispatch, useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { TYPES } from '../store/types.js';
-import { convert, mappingColorStatus, mappingStatus } from '../utils/helper.js';
-import { removeOrder } from '../services/order.service.js';
-import CheckBox from '@react-native-community/checkbox';
-import { softDelete } from '../services/order.service.js';
-import Input from '../components/Input.jsx';
-import Button from '../components/Button.jsx';
-import { getImage } from '../services/speedtest.service.js';
-import { removeSpeedTest } from '../services/speedtest.service.js';
-import { getListNetworkSpeed } from '../services/speedtest.service';
-import { deleteStationHouse, getListStationHouse } from '../services/stationhouse.service.js';
+import React, { memo, useEffect, useRef } from 'react';
+import {
+    Alert,
+    Animated, Platform, StyleSheet, TouchableOpacity,
+    View
+} from 'react-native';
 import { Toast } from 'react-native-toast-message/lib/src/Toast.js';
-import { getLstStationHouse } from '../store/actions/stationhouse.action.js';
+import Icon from 'react-native-vector-icons/Feather.js';
+import { useDispatch, useSelector } from 'react-redux';
+import Divider from '../components/Divider.jsx';
+import CText from '../components/Text.jsx';
+import { colors, sizes } from '../constants/theme.js';
 import { deleteCellSector } from '../services/cellsector.service.js';
+import { getListStationHouse } from '../services/stationhouse.service.js';
 import { getLstCellSector } from '../store/actions/cellsector.action.js';
-import RNFetchBlob from 'rn-fetch-blob';
-import { getCbxOptinSetValue } from '../services/cbx.service.js';
+import { convert, mappingBackgroundColorStatus, mappingColorStatus, mappingResolveStatus, mappingStatus } from '../utils/helper.js';
 
 var isDay = new Date();
 const ItemCellSector = ({
     item,
+    index,
     setImage,
     setVisibleModalImage,
     setSpin,
@@ -63,6 +33,24 @@ const ItemCellSector = ({
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
     const authState = useSelector((state) => state.authState);
     const { admin } = useSelector((state) => state.authState);
+    const translateX = useRef(new Animated.Value(50)).current;
+    const opacity = useRef(new Animated.Value(0)).current;
+    useEffect(() => {
+        Animated.parallel([
+            Animated.timing(translateX, {
+                toValue: 0,
+                duration: 400,
+                delay: index * (400 / 3),
+                useNativeDriver: true,
+            }),
+            Animated.timing(opacity, {
+                toValue: 1,
+                duration: 400,
+                delay: index * (400 / 3),
+                useNativeDriver: true,
+            }),
+        ]).start();
+    });
 
     const onDelete = (id) => {
         Alert.alert(languageData.NOTIFICATION, languageData.CONFIRM_DELETE,
@@ -138,229 +126,265 @@ const ItemCellSector = ({
         // setListPolygon([...lst]);
         return { fanSectorPath, colorAzimuth: colorAzimuth ? colorAzimuth : colors.OTHER, cellInfo: propData };
     };
+
     return (
-        <TouchableOpacity style={style.edit} key={item.id}
-            onPress={async () => {
-                try {
-                    setSpin(true);
-                    var lstMap = [];
-                    let azimuth = parseFloat(item.azimuth);
-                    var long;
-                    var lat;
-                    if (!item.longitude || !item.latitude) {
-                        const { data } = await getListStationHouse({ fromDate: searchBody.fromDate, toDate: searchBody.toDate, isAdmin: admin, stationHouseCode: item.stationHouseCode, createdBy: item.createdBy });
-                        if (data.length && data) {
-                            long = parseFloat(data[0].longitude);
-                            lat = parseFloat(data[0].latitude);
-                        }
-                    } else {
-                        long = parseFloat(item.longitude);
-                        lat = parseFloat(item.latitude);
-                    }
-                    const startPoint = { ...item, latitude: lat, longitude: long };
-                    // Draw azimuth fan for each cell
-                    var rs = drawAzimuthFan(startPoint, azimuth, item.technology);
-                    console.log(rs);
-                    lstMap.push({ ...rs });
-                    setSpin(false);
-                    console.log(JSON.stringify(lstMap));
-                    navigation.navigate("CellSectorDetailScreen", { item: item, searchBody, listCoordinates: lstMap })
-
-                    setSpin(false);
-                } catch (e) {
-                    setSpin(false);
-                    throw e;
-                }
-            }}
+        <Animated.View
+            style={[style.ani, { opacity, transform: [{ translateX }] }]}
         >
-            {/* <TouchableOpacity style={{position:'absolute', backgroundColor: colors.red, borderRadius:20, right:2, top:2}} onPress={()=>{onDelete(item.id)}}>
-                <Icon name='x' size={15} color={colors.white} style={{}} />
-            </TouchableOpacity> */}
-            <View style={{ flex: 1 }}>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconIonicons name='cellular' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.CELL_CODE}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.cellCode}</CText>
-                    </View>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconMaterialCommunityIcons name={'transmission-tower'} size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.STATION_HOUSE_CODE}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.stationHouseCode}</CText>
-                    </View>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconEntypo name='network' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.NETWORK_TECH}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.technology}</CText>
-                    </View>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconAntDesign name='infocirlce' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.SECTOR}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.sector}</CText>
-                    </View>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontisto name='heartbeat-alt' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.FREQUENCY_BAND}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.frequencyBand}</CText>
-                    </View>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconMaterialIcons name='height' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' >{languageData.ANTEN_HIGHT_COLUMN}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.antenHightColumn}</CText>
-                    </View>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconMaterialIcons name='height' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' >{languageData.ANTEN_HIGHT_LAND}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.antenHightLand}</CText>
-                    </View>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconMaterialCommunityIcons name='angle-right' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.AZIMUTH}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.azimuth}</CText>
-                    </View>
-                </View>
-                {item.mechanicalTilt ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconMaterialCommunityIcons name='image-filter-tilt-shift' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.MECHANICAL_TILT}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.mechanicalTilt}</CText>
-                    </View>
-                </View> : null}
-                {item.electricTilt ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconMaterialCommunityIcons name='image-filter-tilt-shift' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.ELECTRIC_TILT}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.electricTilt}</CText>
-                    </View>
-                </View> : null}
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconMaterialCommunityIcons name='antenna' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.ANTEN_TYPE}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.antenType}</CText>
-                    </View>
-                </View>
-                {item.problem ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconMaterialCommunityIcons name='alert' size={15} color={colors.red} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' color={colors.red}>{languageData.PROBLEM}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} color={colors.red}>{item.problem}</CText>
-                    </View>
-                </View> : null}
-                {authState.admin ? <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.CREATED_BY}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.createdBy}</CText>
-                    </View>
-                </View> : null}
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='calendar' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold'>{languageData.CREATED_DATE}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} >{item.createdDatetime}</CText>
-                    </View>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <View style={style.left}>
-                        <IconFontAwesome name='user-circle-o' size={15} color={colors.blue} style={{ paddingRight: 10 }} />
-                        <CText style={{ flex: 1 }} size={14} type='bold' color={mappingColorStatus(item.status)}>{languageData.STATUS}</CText>
-                    </View>
-                    <View style={style.right}>
-                        <CText style={{ flex: 1 }} size={14} color={mappingColorStatus(item.status)}>{mappingStatus(item.status, languageData)}</CText>
-                    </View>
-                </View>
-            </View>
-            <View style={{ justifyContent: 'space-around' }}>
-                <TouchableOpacity style={{}}
-                    onPress={async () => {
-                        try {
-                            setSpin(true);
-                            navigation.navigate('EditCellSectorScreen', { cellSectorDTO: item });
-                            setSpin(false);
-                        } catch (e) {
-                            setSpin(false);
-                            throw e;
-                        }
-
-                    }}
-                >
-                    <Icon name='edit' size={20} color={colors.green} style={{}} />
-                </TouchableOpacity>
-                <TouchableOpacity style={{ opacity: item.status != 3 ? 0 : 1 }} disabled={item.status != 3}
-                    onPress={() => {
+            <TouchableOpacity style={style.edit} key={item.id}
+                onPress={async () => {
+                    try {
                         setSpin(true);
-                        navigation.navigate('EditCellSectorScreen', { cellSectorDTO: item, updateDetailProgress: true });
+                        var lstMap = [];
+                        let azimuth = parseFloat(item.azimuth);
+                        var long;
+                        var lat;
+                        if (!item.longitude || !item.latitude) {
+                            const { data } = await getListStationHouse({ fromDate: searchBody.fromDate, toDate: searchBody.toDate, isAdmin: admin, stationHouseCode: item.stationHouseCode, createdBy: item.createdBy });
+                            if (data.length && data) {
+                                long = parseFloat(data[0].longitude);
+                                lat = parseFloat(data[0].latitude);
+                            }
+                        } else {
+                            long = parseFloat(item.longitude);
+                            lat = parseFloat(item.latitude);
+                        }
+                        const startPoint = { ...item, latitude: lat, longitude: long };
+                        // Draw azimuth fan for each cell
+                        var rs = drawAzimuthFan(startPoint, azimuth, item.technology);
+                        console.log(rs);
+                        lstMap.push({ ...rs });
                         setSpin(false);
-                    }}>
-                    <Icon name='codesandbox' size={20} color={colors.blue} style={{}} />
-                </TouchableOpacity>
-                <TouchableOpacity style={{ backgroundColor: colors.red, borderRadius: 20, justifyContent: 'center', alignItems: 'center' }} onPress={() => { onDelete(item.id) }}>
-                    <Icon name='x' size={18} color={colors.white} style={{}} />
-                </TouchableOpacity>
-            </View>
-        </TouchableOpacity>
+                        console.log(JSON.stringify(lstMap));
+                        navigation.navigate("CellSectorDetailScreen", { item: item, searchBody, listCoordinates: lstMap })
+
+                        setSpin(false);
+                    } catch (e) {
+                        setSpin(false);
+                        throw e;
+                    }
+                }}
+            >
+                <View style={[style.oneRow, style.titleHeader, { backgroundColor: mappingBackgroundColorStatus(item.status) }]}>
+                    <CText label={item.cellCode} size={20} type={'bold'} />
+                    <View style={{}}>
+                        {
+                            item.status != 3
+                                ? <CText size={14} color={mappingColorStatus(item.status)} type={'bold'}>{mappingStatus(item.status, languageData)}</CText>
+                                : <CText size={14} color={mappingColorStatus(item.resolveStatus)} type={'bold'}>{mappingResolveStatus(item.resolveStatus, languageData)}</CText>
+                        }
+                    </View>
+                </View>
+                <Divider />
+                <View style={{ flex: 1, flexDirection: 'row', paddingHorizontal: 5 }}>
+                    <View style={{ flex: 1 }}>
+                        <View style={style.oneRow}>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.STATION_HOUSE_CODE} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.stationHouseCode != undefined ? item.stationHouseCode : null} size={16} type={'bold'} />
+                                </View>
+                            </View>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.NETWORK_TECH} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.technology != undefined ? item.technology : null} size={16} type={'bold'} />
+                                </View>
+                            </View>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.SECTOR} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.sector != undefined ? item.sector : null} size={16} type={'bold'} />
+                                </View>
+                            </View>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.FREQUENCY_BAND} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.frequencyBand != undefined ? item.frequencyBand : null} size={16} type={'bold'} />
+                                </View>
+                            </View>
+                        </View>
+
+                        <View style={style.oneRow}>
+
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.AZIMUTH} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.azimuth != undefined ? item.azimuth : null} size={16} type={'bold'} />
+                                </View>
+                            </View>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.ANTEN_TYPE} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.antenType != undefined ? item.antenType : null} size={16} type={'bold'} />
+                                </View>
+                            </View>
+                            {item.mechanicalTilt ? <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.MECHANICAL_TILT} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.mechanicalTilt != undefined ? item.mechanicalTilt : null} size={16} type={'bold'} />
+                                </View>
+                            </View> : null}
+                            {item.electricTilt ? <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.ELECTRIC_TILT} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.electricTilt != undefined ? item.electricTilt : null} size={16} type={'bold'} />
+                                </View>
+                            </View> : null}
+                        </View>
+                        <View style={style.oneRow}>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.ANTEN_HIGHT_COLUMN} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.antenHightColumn != undefined ? item.antenHightColumn : null} size={16} type={'bold'} />
+                                </View>
+                            </View>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.ANTEN_HIGHT_LAND} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.antenHightLand != undefined ? item.antenHightLand : null} size={16} type={'bold'} />
+                                </View>
+                            </View>
+                        </View>
+                        <View style={style.oneRow}>
+                            {item.groupProblemName ? <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.GROUP_PROBLEM} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.groupProblemName != undefined ? item.groupProblemName : null} size={16} type={'bold'} color={colors.red} />
+                                </View>
+                            </View> : null}
+                            {item.problem ? <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.PROBLEM} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.problem != undefined ? item.problem : null} size={16} type={'bold'} color={colors.red} />
+                                </View>
+                            </View> : null}
+                        </View>
+
+                        {authState.admin ?
+                            <>
+                                <Divider />
+                                <View style={style.oneRow}>
+
+                                    <View style={style.oneCol}>
+                                        <View style={style.top}>
+                                            <CText label={languageData.CREATED_DATE} size={10} />
+                                        </View>
+                                        <View style={style.bot}>
+                                            <CText label={item.createdDatetime != undefined ? item.createdDatetime : null} size={16} type={'bold'} />
+                                        </View>
+                                    </View>
+                                    <View style={style.oneCol}>
+                                        <View style={style.top}>
+                                            <CText label={languageData.CREATED_BY} size={10} />
+                                        </View>
+                                        <View style={style.bot}>
+                                            <CText label={item.createdBy != undefined ? item.createdBy : null} size={16} type={'bold'} />
+                                        </View>
+                                    </View>
+                                </View>
+                            </>
+                            : null}
+                    </View>
+
+                    <View style={{ justifyContent: 'space-around' }}>
+                        <TouchableOpacity style={{}}
+                            onPress={async () => {
+                                try {
+                                    setSpin(true);
+                                    navigation.navigate('EditCellSectorScreen', { cellSectorDTO: item });
+                                    setSpin(false);
+                                } catch (e) {
+                                    setSpin(false);
+                                    throw e;
+                                }
+
+                            }}
+                        >
+                            <Icon name='edit' size={20} color={colors.green} style={{}} />
+                        </TouchableOpacity>
+                        <TouchableOpacity style={{ opacity: item.status != 3 ? 0 : 1 }} disabled={item.status != 3}
+                            onPress={() => {
+                                setSpin(true);
+                                navigation.navigate('EditCellSectorScreen', { cellSectorDTO: item, updateDetailProgress: true });
+                                setSpin(false);
+                            }}>
+                            <Icon name='codesandbox' size={20} color={colors.blue} style={{}} />
+                        </TouchableOpacity>
+                        <TouchableOpacity style={{ backgroundColor: colors.red, borderRadius: 20, justifyContent: 'center', alignItems: 'center' }} onPress={() => { onDelete(item.id) }}>
+                            <Icon name='x' size={18} color={colors.white} style={{}} />
+                        </TouchableOpacity>
+                    </View>
+                </View>
+
+            </TouchableOpacity>
+        </Animated.View>
     );
 };
 const style = StyleSheet.create({
     edit: {
-        flexDirection: 'row',
-        // justifyContent: 'center',
-        // alignItems: 'center',
+        // flex:1,
+        // padding: 5,
+        marginBottom: 8
+    },
+    ani: {
+        elevation: Platform.OS === 'android' ? 7 : 3,
+        shadowColor: 'gray',
+        shadowOffset: { width: 5, height: 5 },
+        shadowOpacity: 1,
+        shadowRadius: 8,
         borderColor: colors.blue,
-        borderWidth: 1,
-        backgroundColor: "#FFFFCC",
+        borderWidth: 0.5,
+        backgroundColor: "white",
         borderRadius: 10,
-        margin: 2,
-        padding: 10
+        margin: 5,
     },
     left: {
         flex: 1, justifyContent: 'flex-start', alignItems: 'flex-start', flexDirection: 'row', marginRight: 5
     },
     right: {
         flex: 1.3, justifyContent: 'flex-start', alignItems: 'flex-start', marginLeft: 5
+    },
+    oneRow: { flex: 1, marginTop: 5, marginHorizontal: 4, flexDirection: 'row', alignItems: 'flex-end' },
+    oneCol: { flex: 1, marginTop: 5, marginHorizontal: 4 },
+    checkBChooseImage: {
+        backgroundColor: '#FFFF',
+        transform: Platform.OS === 'ios' ? [{ scaleX: 0.7 }, { scaleY: 0.7 }] : [{ scaleX: 1 }, { scaleY: 1 }]
+    },
+    padd2: {
+        padding: 2
+    },
+    top: { flex: 1 },
+    bot: { flex: 2 },
+    titleHeader: {
+        paddingHorizontal: 10, paddingVertical: 3,
+        alignItems: 'center', justifyContent: 'space-between',
+        marginHorizontal: 0, marginTop: 0,
+        borderTopLeftRadius: 10, borderTopRightRadius: 10
     }
 });
 export default memo(ItemCellSector);

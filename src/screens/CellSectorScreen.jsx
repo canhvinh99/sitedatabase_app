@@ -53,8 +53,11 @@ function CellSectorScreen({ navigation, route }) {
     const [fromDateOpen, setFromDateOpen] = useState(false);
     const [toDateOpen, setToDateOpen] = useState(false);
     const lstStatus = [1, 2, 3];
+    const lstProcessStatus = [0, 1, 2, 3];
     const [status, setStatus] = useState();
     const [statusName, setStatusName] = useState();
+    const [resolveStatus, setResolveStatus] = useState();
+    const [resolveStatusName, setResolveStatusName] = useState();
     const [cbxStationHouse, setCbxStationHouse] = useState(stationHouseState.cbxStationHouse);
     const [cbxAntenType, setCbxAntenType] = useState(cbxState.cbxAntenType);
     const [cbxFrequencyBand, setCbxFrequencyBand] = useState(cbxState.cbxFrequencyBand);
@@ -80,7 +83,7 @@ function CellSectorScreen({ navigation, route }) {
     const imageRef = useRef(null);
     const provinceRef = useRef({});
     const statusRef = useRef({});
-
+    const resolveStatusRef = useRef({});
     useEffect(() => {
         return () => {
             // Ngừng tải ảnh khi component bị hủy
@@ -157,7 +160,8 @@ function CellSectorScreen({ navigation, route }) {
             status,
             isAdmin: admin,
             provinceId,
-            isProblem: isProblem ? 1 : 0
+            isProblem: isProblem ? 1 : 0,
+            resolveStatus
         }
         dispatch(getLstCellSector(body));
     }
@@ -686,13 +690,81 @@ function CellSectorScreen({ navigation, route }) {
                         <CText
                             type='bold'
                             size={15}
+                            label={languageData.RESOLVE_STATUS + ":"}
+                        />
+                    </View>
+                    <SelectDropdown
+                        ref={resolveStatusRef}
+                        data={lstProcessStatus}
+                        // onFocus={() => { dispatch(fetchRootCbx('MASTER_COLUMN')) }}
+                        // defaultValueByIndex={1}
+                        defaultValue={mappingStatus(resolveStatus, languageData)}
+                        onSelect={(item, index) => {
+                            setResolveStatus(item);
+                            setResolveStatusName(mappingStatus(item, languageData));
+                        }}
+                        defaultButtonText={resolveStatusName ? resolveStatusName : languageData.RESOLVE_STATUS}
+                        buttonTextAfterSelection={(selectedItem, index) => {
+                            return mappingStatus(selectedItem, languageData);
+                        }}
+                        rowTextForSelection={(item, index) => {
+                            return mappingStatus(item, languageData);
+                        }}
+                        buttonStyle={[styles.rightRow, {
+                            backgroundColor: colors.lightGray,
+                            borderRadius: 30,
+                            alignItems: 'center',
+                            height: 40
+                        }]}
+                        buttonTextStyle={{
+                            fontFamily: 'HelveticaNeue',
+                            color: colors.black,
+                            fontSize: 14,
+                            textAlign: 'left',
+                            marginLeft: 3,
+                            opacity: resolveStatus != undefined ? 1 : 0.4
+                        }}
+                        renderDropdownIcon={isOpened => {
+                            return <TouchableOpacity onPress={() => { resolveStatusRef.current.reset(), setResolveStatus(), setResolveStatusName() }}>
+                                <IconIonicons name={'refresh'} color={'green'} size={23} />
+                            </TouchableOpacity>
+                        }}
+                        dropdownIconPosition={'right'}
+                        // dropdownStyle={styles.dropdown1DropdownStyle}
+                        rowStyle={{ backgroundColor: colors.white }}
+                        rowTextStyle={styles.dropdown1RowTxtStyle}
+                        // selectedRowStyle={{ backgroundColor: '#FFE4E1' }}
+                        search
+                        searchInputStyle={styles.dropdown1searchInputStyleStyle}
+                        searchPlaceHolder={languageData.TYPE}
+                        searchPlaceHolderColor={'darkgrey'}
+                        // renderSearchInputLeftIcon={() => {
+                        //     return <TouchableOpacity>
+                        //         {cbxState.loadingMC ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
+                        //     </TouchableOpacity>
+                        // }}
+                        renderSearchInputRightIcon={() => {
+                            return <TouchableOpacity onPress={() => { resolveStatusRef.current.reset(), resolveStatusRef.current.closeDropdown() }}>
+                                <IconFontAwesome name={'check-circle'} color={colors.green} size={25} />
+                            </TouchableOpacity>
+                        }}
+                    // onChangeSearchInputText={(value) => {
+                    //     onSearchMasterColumn(value);
+                    // }}
+                    />
+                </View>
+                {/* <View style={styles.row} >
+                    <View style={styles.leftRow}>
+                        <CText
+                            type='bold'
+                            size={15}
                             label={languageData.IS_PROBLEM + ":"}
                         />
                     </View>
                     <View style={styles.rightRow}>
                         <CheckBox value={isProblem} onValueChange={(value) => { setIsProblem(value) }} boxType='square' />
                     </View>
-                </View>
+                </View> */}
                 <View style={{ alignItems: 'center', marginVertical: 5 }}>
                     <Button
                         label={languageData.SEARCH}
@@ -747,9 +819,9 @@ function CellSectorScreen({ navigation, route }) {
             <FlashList
                 estimatedItemSize={100}
                 data={cellSectorState.listCellSector}
-                renderItem={({ item }) => {
+                renderItem={({ item, index }) => {
                     return (
-                        <ItemCellSector item={item} setSpin={setSpin} setImage={setImage} setVisibleModalImage={setVisibleModalImage} fromDate={fromDate} toDate={toDate} setIndexImg={setIndexImg}
+                        <ItemCellSector item={item} index={index} setSpin={setSpin} setImage={setImage} setVisibleModalImage={setVisibleModalImage} fromDate={fromDate} toDate={toDate} setIndexImg={setIndexImg}
                             searchBody={{
                                 fromDate: convert(fromDate),
                                 toDate: convert(toDate),

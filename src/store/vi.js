@@ -244,5 +244,10 @@ export const VI = {
   PROCESSING_IMAGE_WARNING: "Hình ảnh xử lý không được để trống!",
   LENGTH_OF_LIST_PROCESSING_IMAGE_WARNING: "Chỉ được chọn tối đa 5 ảnh xử lý!",
   CANT_UPDATE_PROCESS_STATION_HOUSE: "Không thể cập nhật tiến độ chi tiết trạm!",
-  CANT_UPDATE_PROCESS_CELL_SECTOR: "Không thể cập nhật tiến độ chi tiết cell/sector"
+  CANT_UPDATE_PROCESS_CELL_SECTOR: "Không thể cập nhật tiến độ chi tiết cell/sector",
+  NO_PROCESS:"Chưa xử lý",
+  RESOLVE_STATUS:'Trạng thái xử lý',
+  WAITING_PROCESS: "Chờ duyệt xử lý vấn đề",
+  REJECT_PROCESS: "Xử lý bị từ chối",
+  APPROVE_PROCESS: "Xử lý được duyệt"
 };

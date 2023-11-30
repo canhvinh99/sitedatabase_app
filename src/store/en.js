@@ -232,5 +232,7 @@ export const EN = {
   GROUP_PROBLEM:"Problem group",
   IS_PROBLEM:"Has problem",
   UPDATE_DETAIL_PROGESS_STATION_HOUSE:"Update detailed station progress",
-  UPDATE_DETAIL_PROGESS_CELL_SECTOR:"Update cell/sector detailed progress"
+  UPDATE_DETAIL_PROGESS_CELL_SECTOR:"Update cell/sector detailed progress",
+  NO_PROCESS:"No process",
+  RESOLVE_STATUS:'Resolve status'
 };

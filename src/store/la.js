@@ -233,5 +233,7 @@ export const LA = {
   GROUP_PROBLEM: "ກຸ່ມບັນຫາ",
   IS_PROBLEM: "ມີບັນຫາ",
   UPDATE_DETAIL_PROGESS_STATION_HOUSE: "ອັບເດດຄວາມຄືບໜ້າຂອງສະຖານີຢ່າງລະອຽດ",
-  UPDATE_DETAIL_PROGESS_CELL_SECTOR: "ອັບເດດຄວາມຄືບໜ້າລະອຽດຂອງຕາລາງ/ຂະແໜງ"
+  UPDATE_DETAIL_PROGESS_CELL_SECTOR: "ອັບເດດຄວາມຄືບໜ້າລະອຽດຂອງຕາລາງ/ຂະແໜງ",
+  NO_PROCESS: "ບໍ່ມີຂະບວນການ",
+  RESOLVE_STATUS: 'ແກ້​ໄຂ​ສະ​ຖາ​ນະ​ການ​'
 };

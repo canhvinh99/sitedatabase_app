@@ -98,7 +98,7 @@ function EditCellSectorScreen({ navigation, route }) {
     const [render5, setRender5] = useState(false);
     const [resolveProgress, setResolveProgress] = useState(cellSectorDTO.resolveProgress ? cellSectorDTO.resolveProgress : null);
     const [cbxGroupProblem, setCbxGroupProblem] = useState(cellSectorDTO.groupProblemId ? cellSectorDTO.groupProblemId : null);
-    const [cbxGroupProblemName, setCbxGroupProblemName] = useState(cellSectorDTO.groupProblemId ? cellSectorDTO.groupProblemId : null);
+    const [cbxGroupProblemName, setCbxGroupProblemName] = useState(cellSectorDTO.groupProblemName ? cellSectorDTO.groupProblemName : null);
 
     const [checkbox, setCheckBox] = useState((cellSectorDTO.longitude && cellSectorDTO.latitude) ? true : false);
     const [longitude, setLongitude] = useState(cellSectorDTO.longitude);
