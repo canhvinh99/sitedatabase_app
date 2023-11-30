@@ -235,5 +235,8 @@ export const LA = {
   UPDATE_DETAIL_PROGESS_STATION_HOUSE: "ອັບເດດຄວາມຄືບໜ້າຂອງສະຖານີຢ່າງລະອຽດ",
   UPDATE_DETAIL_PROGESS_CELL_SECTOR: "ອັບເດດຄວາມຄືບໜ້າລະອຽດຂອງຕາລາງ/ຂະແໜງ",
   NO_PROCESS: "ບໍ່ມີຂະບວນການ",
-  RESOLVE_STATUS: 'ແກ້​ໄຂ​ສະ​ຖາ​ນະ​ການ​'
+  RESOLVE_STATUS: 'ແກ້​ໄຂ​ສະ​ຖາ​ນະ​ການ​',
+  WAITING_PROCESS: "ການປະມວນຜົນທີ່ລໍຖ້າອະນຸມັດ",
+  REJECT_PROCESS: "ການປະມວນຜົນປະຕິເສດ",
+  APPROVE_PROCESS: "ອະນຸມັດການປະມວນຜົນ"
 };

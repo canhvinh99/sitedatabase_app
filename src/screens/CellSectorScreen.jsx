@@ -15,7 +15,7 @@ import CText from '../components/Text.jsx';
 import TopNavigation from '../components/TopNavigation.jsx';
 import TopNavigationIcon from '../components/TopNavigationIcon.jsx';
 import { colors, sizes } from '../constants/theme.js';
-import { changealias, convert, mappingStatus } from '../utils/helper.js';
+import { changealias, convert, mappingResolveStatus, mappingStatus } from '../utils/helper.js';
 import { getCbxLstStationHouse, getLstStationHouse } from '../store/actions/stationhouse.action.js';
 import SizedBox from '../components/SizedBox.jsx';
 import ItemStationHouse from '../components/ItemStationHouse.jsx';
@@ -698,17 +698,17 @@ function CellSectorScreen({ navigation, route }) {
                         data={lstProcessStatus}
                         // onFocus={() => { dispatch(fetchRootCbx('MASTER_COLUMN')) }}
                         // defaultValueByIndex={1}
-                        defaultValue={mappingStatus(resolveStatus, languageData)}
+                        defaultValue={mappingResolveStatus(resolveStatus, languageData)}
                         onSelect={(item, index) => {
                             setResolveStatus(item);
-                            setResolveStatusName(mappingStatus(item, languageData));
+                            setResolveStatusName(mappingResolveStatus(item, languageData));
                         }}
                         defaultButtonText={resolveStatusName ? resolveStatusName : languageData.RESOLVE_STATUS}
                         buttonTextAfterSelection={(selectedItem, index) => {
-                            return mappingStatus(selectedItem, languageData);
+                            return mappingResolveStatus(selectedItem, languageData);
                         }}
                         rowTextForSelection={(item, index) => {
-                            return mappingStatus(item, languageData);
+                            return mappingResolveStatus(item, languageData);
                         }}
                         buttonStyle={[styles.rightRow, {
                             backgroundColor: colors.lightGray,

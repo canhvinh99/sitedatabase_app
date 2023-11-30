@@ -167,13 +167,7 @@ const ItemCellSector = ({
             >
                 <View style={[style.oneRow, style.titleHeader, { backgroundColor: mappingBackgroundColorStatus(item.status) }]}>
                     <CText label={item.cellCode} size={20} type={'bold'} />
-                    <View style={{}}>
-                        {
-                            item.status != 3
-                                ? <CText size={14} color={mappingColorStatus(item.status)} type={'bold'}>{mappingStatus(item.status, languageData)}</CText>
-                                : <CText size={14} color={mappingColorStatus(item.resolveStatus)} type={'bold'}>{mappingResolveStatus(item.resolveStatus, languageData)}</CText>
-                        }
-                    </View>
+                    <CText size={14} color={mappingColorStatus(item.status)} type={'bold'}>{mappingStatus(item.status, languageData)}</CText>
                 </View>
                 <Divider />
                 <View style={{ flex: 1, flexDirection: 'row', paddingHorizontal: 5 }}>
@@ -265,6 +259,14 @@ const ItemCellSector = ({
                                     <CText label={item.antenHightLand != undefined ? item.antenHightLand : null} size={16} type={'bold'} />
                                 </View>
                             </View>
+                            {item.status == 3 ? <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.RESOLVE_STATUS} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={mappingResolveStatus(item.resolveStatus, languageData)} size={16} type={'bold'} color={mappingColorStatus(item.resolveStatus)} />
+                                </View>
+                            </View> : null}
                         </View>
                         <View style={style.oneRow}>
                             {item.groupProblemName ? <View style={style.oneCol}>

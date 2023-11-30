@@ -247,7 +247,7 @@ export const VI = {
   CANT_UPDATE_PROCESS_CELL_SECTOR: "Không thể cập nhật tiến độ chi tiết cell/sector",
   NO_PROCESS:"Chưa xử lý",
   RESOLVE_STATUS:'Trạng thái xử lý',
-  WAITING_PROCESS: "Chờ duyệt xử lý vấn đề",
+  WAITING_PROCESS: "Chờ duyệt xử lý",
   REJECT_PROCESS: "Xử lý bị từ chối",
   APPROVE_PROCESS: "Xử lý được duyệt"
 };

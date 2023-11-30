@@ -234,5 +234,8 @@ export const EN = {
   UPDATE_DETAIL_PROGESS_STATION_HOUSE:"Update detailed station progress",
   UPDATE_DETAIL_PROGESS_CELL_SECTOR:"Update cell/sector detailed progress",
   NO_PROCESS:"No process",
-  RESOLVE_STATUS:'Resolve status'
+  RESOLVE_STATUS:'Resolve status',
+  WAITING_PROCESS: "Pending processing approved", 
+  REJECT_PROCESS: "Processing refused", 
+  APPROVE_PROCESS: "Processing approved"
 };

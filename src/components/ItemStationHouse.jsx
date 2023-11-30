@@ -182,13 +182,7 @@ const ItemStationHouse = ({
             >
                 <View style={[style.oneRow, style.titleHeader, { backgroundColor: mappingBackgroundColorStatus(item.status) }]}>
                     <CText label={item.stationHouseCode} size={20} type={'bold'} />
-                    <View style={{}}>
-                        {
-                            item.status != 3
-                                ? <CText size={14} color={mappingColorStatus(item.status)} type={'bold'}>{mappingStatus(item.status, languageData)}</CText>
-                                : <CText size={14} color={mappingColorStatus(item.resolveStatus)} type={'bold'}>{mappingResolveStatus(item.resolveStatus, languageData)}</CText>
-                        }
-                    </View>
+                    <CText size={14} color={mappingColorStatus(item.status)} type={'bold'}>{mappingStatus(item.status, languageData)}</CText>
                 </View>
                 <Divider />
                 <View style={{ flex: 1, flexDirection: 'row', paddingHorizontal: 5 }}>
@@ -210,6 +204,14 @@ const ItemStationHouse = ({
                                     <CText label={item.latitude != undefined ? item.latitude : null} size={16} type={'bold'} />
                                 </View>
                             </View>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={languageData.MASTER_COLUMN} size={10} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.masterColumnCode != undefined ? item.masterColumnCode : null} size={16} type={'bold'} />
+                                </View>
+                            </View>
                         </View>
                         <View style={style.oneRow}>
                             <View style={style.oneCol}>
@@ -228,14 +230,14 @@ const ItemStationHouse = ({
                                     <CText label={item.columnTypeName != undefined ? item.columnTypeName : null} size={16} type={'bold'} />
                                 </View>
                             </View>
-                            <View style={style.oneCol}>
+                            {item.status == 3 ? <View style={style.oneCol}>
                                 <View style={style.top}>
-                                    <CText label={languageData.MASTER_COLUMN} size={10} />
+                                    <CText label={languageData.RESOLVE_STATUS} size={10} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.masterColumnCode != undefined ? item.masterColumnCode : null} size={16} type={'bold'} />
+                                    <CText label={mappingResolveStatus(item.resolveStatus, languageData)} size={16} type={'bold'} color={mappingColorStatus(item.resolveStatus)} />
                                 </View>
-                            </View>
+                            </View> : null}
                         </View>
                         <View style={style.oneRow}>
                             {item.groupProblemName ? <View style={style.oneCol}>
