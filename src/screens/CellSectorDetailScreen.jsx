@@ -157,6 +157,7 @@ export default function CellSectorDetailScreen({ navigation, route }) {
                         {item.mechanicalTilt ? <OrderRow iconType={Icons.MaterialCommunityIcons} iconName='image-filter-tilt-shift' label={languageData.MECHANICAL_TILT} value={item.mechanicalTilt} /> : null}
                         {item.electricTilt ? <OrderRow iconType={Icons.MaterialCommunityIcons} iconName='image-filter-tilt-shift' label={languageData.ELECTRIC_TILT} value={item.electricTilt} /> : null}
                         <OrderRow iconType={Icons.MaterialCommunityIcons} iconName='antenna' label={languageData.ANTEN_TYPE} value={item.antenType} />
+                        {item.groupProblemName ? <OrderRow iconType={Icons.MaterialCommunityIcons} iconName='alert' label={languageData.GROUP_PROBLEM} value={item.groupProblemName} color={colors.red} /> : null}
                         {item.problem ? <OrderRow iconType={Icons.MaterialCommunityIcons} iconName='alert' label={languageData.PROBLEM} value={item.problem} color={colors.red} /> : null}
                         {item.longitude ? <OrderRow iconType={Icons.Entypo} iconName='location' label={languageData.LONGITUDE} value={item.longitude} /> : null}
                         {item.latitude ? <OrderRow iconType={Icons.Entypo} iconName='location' label={languageData.LATITUDE} value={item.latitude} /> : null}

@@ -1752,7 +1752,7 @@ function EditCellSectorScreen({ navigation, route }) {
                             return cbxGroupProblemName ? cbxGroupProblemName : languageData.GROUP_PROBLEM;
                         }}
                         rowTextForSelection={(item, index) => {
-                            return item.valueVn
+                            return mappingValueLanguage(item, code)
                         }}
                         buttonStyle={[styles.rightRow, {
                             backgroundColor: colors.lightGray,
