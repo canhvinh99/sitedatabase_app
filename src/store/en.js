@@ -228,5 +228,7 @@ export const EN = {
   UN_SELECT_ALL: "Deselect all",
   VIEW_DETAIL: "View details",
   KPI_TU_PRB_DL_CHART: "KPI TU PRB DL chart",
-  KPI_TU_PRB_DL: "KPI TU PRB DL"
+  KPI_TU_PRB_DL: "KPI TU PRB DL",
+
+  CONFIG_CELL:"Configuration Cell"
 };

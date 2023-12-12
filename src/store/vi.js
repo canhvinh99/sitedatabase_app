@@ -234,5 +234,7 @@ export const VI = {
     VIEW_DETAIL: "Xem chi tiết",
     KPI_TU_PRB_DL_CHART: "Biểu đồ KPI TU PRB DL",
     KPI_TU_PRB_DL: "KPI TU PRB DL",
+
+    CONFIG_CELL:"Cấu hình Cell"
   };
   

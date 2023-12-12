@@ -4,14 +4,19 @@ import apiClient from '../utils/request';
 export function getAllCell(body) {
     var functionName = "getAllCell";
     return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName });
-} 
+}
 
 export function getCellData(body) {
     var functionName = "getCellData";
     return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName });
-} 
+}
 
 export function filterCellName(body) {
     var functionName = "filterCellName";
+    return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName });
+}
+
+export function getConfigCell(body) {
+    var functionName = "getConfigCell";
     return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName });
 } 

@@ -230,4 +230,6 @@ export const LA = {
   VIEW_DETAIL: "ເບິ່ງ​ລາຍ​ລະ​ອຽດ",
   KPI_TU_PRB_DL_CHART: "ຕາຕະລາງ KPI TU PRB DL",
   KPI_TU_PRB_DL: "KPI TU PRB DL",
+
+  CONFIG_CELL:"ການຕັ້ງຄ່າ Cell"
 };
