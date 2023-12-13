@@ -156,6 +156,13 @@ function KpiOssScreen({ navigation }) {
         }
         catch (e) {
             setSpin(false);
+            Toast.show({
+                type: 'error',
+                text1: languageData.NOTIFICATION,
+                text2: languageData.SYSTEM_ERROR,
+                autoHide: true,
+                visibilityTime: 2000
+            });
             throw e;
         }
     }
@@ -353,24 +360,24 @@ function KpiOssScreen({ navigation }) {
                 <View style={{ marginVertical: 5, flexDirection: 'row', backgroundColor: null }}>
                     <Button
                         label={"Trend KPI MIMO"}
-                        style={{ width: sizes.width / 4, height: sizes.height / 18, marginHorizontal: 7 }}
+                        style={{ width: sizes.width / 3.5, height: sizes.height / 18, marginHorizontal: 7 }}
                         onPress={() => { onViewMulCell(1) }}
                         // loading={kpiState.loading}
-                        sizeText={11}
+                        sizeText={10}
                     />
                     <Button
                         label={"Trend KPI TU PRB DL"}
-                        style={{ width: sizes.width / 4, height: sizes.height / 18, marginHorizontal: 7 }}
+                        style={{ width: sizes.width / 3.5, height: sizes.height / 18, marginHorizontal: 7 }}
                         onPress={() => { onViewMulCell(2) }}
                         // loading={kpiState.loading}
-                        sizeText={11}
+                        sizeText={10}
                     />
                     <Button
                         label={"Config Cell"}
-                        style={{ width: sizes.width / 4, height: sizes.height / 18, marginHorizontal: 7 }}
+                        style={{ width: sizes.width / 3.5, height: sizes.height / 18, marginHorizontal: 7 }}
                         onPress={() => { onGetConfigCellPress() }}
                         // loading={kpiState.loading}
-                        sizeText={11}
+                        sizeText={10}
                     />
                 </View>
             </View>
