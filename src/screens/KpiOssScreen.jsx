@@ -3,7 +3,8 @@ import {
     View,
     StyleSheet,
     TouchableOpacity,
-    Text
+    Text,
+    ActivityIndicator
 } from 'react-native';
 import { colors, fonts, sizes } from '../constants/theme';
 import CText from '../components/Text.jsx';
@@ -21,7 +22,7 @@ import IconAntDesign from 'react-native-vector-icons/AntDesign';
 import DatePicker from 'react-native-date-picker';
 import { FlashList } from '@shopify/flash-list';
 import SizedBox from '../components/SizedBox.jsx';
-import { getAllCell } from '../services/kpi.service.js';
+import { getAllCell, getConfigCell } from '../services/kpi.service.js';
 import { fetchAllCell, fetchFilterCellName } from '../store/actions/kpi.action.js';
 import Button from '../components/Button.jsx';
 import ItemKpiOss from '../components/ItemKpiOss.jsx';
@@ -52,6 +53,7 @@ function KpiOssScreen({ navigation }) {
     const [lstCellName, setLstCellName] = useState([]);
     const [euTranCell, setEuTranCell] = useState();
     const [checkAll, setCheckAll] = useState(false);
+    const [spin, setSpin] = useState(false);
 
     useEffect(() => {
         onSearchPress();
@@ -118,6 +120,49 @@ function KpiOssScreen({ navigation }) {
 
         }
         catch (e) {
+            throw e;
+        }
+    }
+
+    const onGetConfigCellPress = async () => {
+        try {
+            setSpin(true);
+            const selectedCellNames = kpiState.listKpiOss
+                .filter((item) => item.selected)
+                .map((item) => item.cellName);
+            if (selectedCellNames.length) {
+                const rs = await getConfigCell({ lstCellName: selectedCellNames });
+                if (rs.errorCode == 0) {
+                    navigation.navigate('CellConfigInfoScreen', { lstConfigCell: rs.data })
+                } else {
+                    Toast.show({
+                        type: 'error',
+                        text1: languageData.NOTIFICATION,
+                        text2: rs.description,
+                        autoHide: true,
+                        visibilityTime: 2000
+                    });
+                }
+            } else {
+                Toast.show({
+                    type: 'error',
+                    text1: languageData.NOTIFICATION,
+                    text2: languageData.REQ_SELECT_CELL,
+                    autoHide: true,
+                    visibilityTime: 2000
+                });
+            }
+            setSpin(false);
+        }
+        catch (e) {
+            setSpin(false);
+            Toast.show({
+                type: 'error',
+                text1: languageData.NOTIFICATION,
+                text2: languageData.SYSTEM_ERROR,
+                autoHide: true,
+                visibilityTime: 2000
+            });
             throw e;
         }
     }
@@ -304,28 +349,35 @@ function KpiOssScreen({ navigation }) {
                 }
                 showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}
-                contentContainerStyle={{paddingBottom: sizes.height / 17}}
+                contentContainerStyle={{ paddingBottom: sizes.height / 17 }}
                 ListFooterComponent={
                     kpiState.loading
-                    ? <LoadingIndicator />
-                    : <View></View>
+                        ? <LoadingIndicator />
+                        : <View></View>
                 }
             />
             <View style={styles.tabButtonKPI}>
                 <View style={{ marginVertical: 5, flexDirection: 'row', backgroundColor: null }}>
                     <Button
                         label={"Trend KPI MIMO"}
-                        style={{ width: sizes.width / 2.3, height: sizes.height / 18, marginHorizontal: 10 }}
+                        style={{ width: sizes.width / 3.5, height: sizes.height / 18, marginHorizontal: 7 }}
                         onPress={() => { onViewMulCell(1) }}
                         // loading={kpiState.loading}
-                        sizeText={11}
+                        sizeText={10}
                     />
                     <Button
                         label={"Trend KPI TU PRB DL"}
-                        style={{ width: sizes.width / 2.3, height: sizes.height / 18, marginHorizontal: 10 }}
+                        style={{ width: sizes.width / 3.5, height: sizes.height / 18, marginHorizontal: 7 }}
                         onPress={() => { onViewMulCell(2) }}
                         // loading={kpiState.loading}
-                        sizeText={11}
+                        sizeText={10}
+                    />
+                    <Button
+                        label={"Config Cell"}
+                        style={{ width: sizes.width / 3.5, height: sizes.height / 18, marginHorizontal: 7 }}
+                        onPress={() => { onGetConfigCellPress() }}
+                        // loading={kpiState.loading}
+                        sizeText={10}
                     />
                 </View>
             </View>
@@ -367,6 +419,21 @@ function KpiOssScreen({ navigation }) {
                 theme='light'
 
             />
+            <View
+                style={{
+                    position: 'absolute',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    backgroundColor: 'white',
+                    opacity: 0.7,
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    bottom: 0,
+                    display: spin ? 'flex' : 'none'
+                }}>
+                <ActivityIndicator size={sizes.width / 4} color={colors.red} style={{ opacity: 1 }} />
+            </View>
         </Container>
     );
 }
@@ -403,7 +470,7 @@ const styles = StyleSheet.create({
         fontSize: 13,
         textAlign: 'left'
     },
-    tabButtonKPI:{ position: 'absolute', bottom:0, right:0, left:0, justifyContent:'center', alignItems:'center'}
+    tabButtonKPI: { position: 'absolute', bottom: 0, right: 0, left: 0, justifyContent: 'center', alignItems: 'center' }
 });
 
 export default KpiOssScreen;

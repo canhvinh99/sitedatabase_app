@@ -17,6 +17,7 @@ import StationHouseDetailScreen from './StationHouseDetailScreen';
 import CellSectorDetailScreen from './CellSectorDetailScreen';
 import KpiOssScreen from './KpiOssScreen';
 import KpiMimoScreen from './KpiMimoScreen';
+import CellConfigInfoScreen from './CellConfigInfoScreen';
 export {
   LoginScreen,
   GNettrackScreen,
@@ -36,5 +37,6 @@ export {
   StationHouseDetailScreen,
   CellSectorDetailScreen,
   KpiOssScreen,
-  KpiMimoScreen
+  KpiMimoScreen,
+  CellConfigInfoScreen
 };

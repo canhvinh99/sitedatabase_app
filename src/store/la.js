@@ -238,5 +238,7 @@ export const LA = {
   RESOLVE_STATUS: 'ແກ້​ໄຂ​ສະ​ຖາ​ນະ​ການ​',
   WAITING_PROCESS: "ການປະມວນຜົນທີ່ລໍຖ້າອະນຸມັດ",
   REJECT_PROCESS: "ການປະມວນຜົນປະຕິເສດ",
-  APPROVE_PROCESS: "ອະນຸມັດການປະມວນຜົນ"
+  APPROVE_PROCESS: "ອະນຸມັດການປະມວນຜົນ",
+
+  CONFIG_CELL:"ການຕັ້ງຄ່າ Cell"
 };

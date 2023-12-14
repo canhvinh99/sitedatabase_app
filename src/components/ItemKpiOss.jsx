@@ -67,26 +67,26 @@ const ItemKpiOss = ({
 
                         <View style={style.oneCol}>
                             <View style={style.top}>
-                                <CText label={"Vendor: "} size={10} />
+                                <CText label={"Vendor: "} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.vendor != undefined ? item.vendor : null} size={16} type={'bold'} />
+                                <CText label={item.vendor != undefined ? item.vendor : null} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
                             <View style={style.top}>
-                                <CText label={"TU PRB DL: "} size={10} />
+                                <CText label={"TU PRB DL: "} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={typeof item.tu != "undefined" ? item.tu.toString() : null} size={16} type={'bold'} />
+                                <CText label={typeof item.tu != "undefined" ? item.tu.toString() : null} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
                             <View style={style.top}>
-                                <CText label={"%RI2 Report: "} size={10} />
+                                <CText label={"%RI2 Report: "} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={typeof item.value != "undefined" ? item.value.toString() : null} size={16} type={'bold'} />
+                                <CText label={typeof item.value != "undefined" ? item.value.toString() : null} size={14} type={'bold'} />
                             </View>
                         </View>
 
@@ -95,127 +95,127 @@ const ItemKpiOss = ({
 
                         <View style={style.oneCol}>
                             <View style={style.top}>
-                                <CText label={"Target MIMO: "} size={10} />
+                                <CText label={"Target MIMO: "} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.target != undefined ? item.target : null} size={16} type={'bold'} />
+                                <CText label={item.target != undefined ? item.target : null} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
                             <View style={style.top}>
-                                <CText label={"Result MIMO: "} size={10} style={style.padd2} />
+                                <CText label={"Result MIMO: "} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
                                 <CText label={item.result > item.value ? languageData.NOT_PASS : languageData.PASS}
-                                    size={16} type={'bold'}
+                                    size={14} type={'bold'}
                                     color={item.result > item.value ? "red" : "green"} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
-                            <CText label={null} size={10} />
-                            <CText label={null} size={16} type={'bold'} />
+                            <CText label={null} size={8} />
+                            <CText label={null} size={14} type={'bold'} />
                         </View>
                     </View>
                     <View style={{ display: showMore ? "flex" : 'none' }}>
                         <View style={style.oneRow}>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
-                                    <CText label={"PS Traffic (MB)"} size={10} style={style.padd2} />
+                                    <CText label={"PS Traffic (MB)"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.psTraffic != undefined ? item.psTraffic.toString() : null} size={16} type={'bold'} />
+                                    <CText label={item.psTraffic != undefined ? item.psTraffic.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
-                                    <CText label={"Thrput DL (Mbps)"} size={10} style={style.padd2} />
+                                    <CText label={"Thrput DL (Mbps)"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.thrputDl != undefined ? item.thrputDl.toString() : null} size={16} type={'bold'} />
+                                    <CText label={item.thrputDl != undefined ? item.thrputDl.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
-                                    <CText label={"Max User"} size={10} style={style.padd2} />
+                                    <CText label={"Max User"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.maxUser != undefined ? item.maxUser.toString() : null} size={16} type={'bold'} />
+                                    <CText label={item.maxUser != undefined ? item.maxUser.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
-                                    <CText label={languageData.CELL_ID} size={10} style={style.padd2} />
+                                    <CText label={languageData.CELL_ID} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.cellId != undefined ? item.cellId.toString() : null} size={16} type={'bold'} />
-                                </View>
-                            </View>
-                        </View>
-                        <View style={style.oneRow}>
-                            <View style={style.oneCol}>
-                                <View style={style.top}>
-                                    <CText label={languageData.NODE_ID + " :"} size={10} style={style.padd2} />
-                                </View>
-                                <View style={style.bot}>
-                                    <CText label={item.nodeId != undefined ? item.nodeId.toString() : null} size={16} type={'bold'} />
-                                </View>
-                            </View>
-                            <View style={style.oneCol}>
-                                <View style={style.top}>
-                                    <CText label={"ECI"} size={10} style={style.padd2} />
-                                </View>
-                                <View style={style.bot}>
-                                    <CText label={item.euTranCell != undefined ? item.euTranCell.toString() : null} size={16} type={'bold'} />
-                                </View>
-                            </View>
-                            <View style={style.oneCol}>
-                                <View style={style.top}>
-                                    <CText label={"ePS CSSR (%)"} size={10} style={style.padd2} />
-                                </View>
-                                <View style={style.bot}>
-                                    <CText label={item.epsCssr != undefined ? item.epsCssr.toString() : null} size={16} type={'bold'} />
-                                </View>
-                            </View>
-                            <View style={style.oneCol}>
-                                <View style={style.top}>
-                                    <CText label={"ePS CDR (%)"} size={10} style={style.padd2} />
-                                </View>
-                                <View style={style.bot}>
-                                    <CText label={item.epsCdr != undefined ? item.epsCdr.toString() : null} size={16} type={'bold'} />
+                                    <CText label={item.cellId != undefined ? item.cellId.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                         </View>
                         <View style={style.oneRow}>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
-                                    <CText label={"CSFB CSSR (%)"} size={10} style={style.padd2} />
+                                    <CText label={languageData.NODE_ID + " :"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.csfbCssr != undefined ? item.csfbCssr.toString() : null} size={16} type={'bold'} />
+                                    <CText label={item.nodeId != undefined ? item.nodeId.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
-                                    <CText label={"RRC Congestion"} size={10} style={style.padd2} />
+                                    <CText label={"ECI"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.rrcCongestion != undefined ? item.rrcCongestion.toString() : null} size={16} type={'bold'} />
+                                    <CText label={item.euTranCell != undefined ? item.euTranCell.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
-                                    <CText label={"ERAB Congestion"} size={10} style={style.padd2} />
+                                    <CText label={"ePS CSSR (%)"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.erabCongestion != undefined ? item.erabCongestion.toString() : null} size={16} type={'bold'} />
+                                    <CText label={item.epsCssr != undefined ? item.epsCssr.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
-                                    <CText label={"RTWP"} size={10} style={style.padd2} />
+                                    <CText label={"ePS CDR (%)"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.rtwp != undefined ? item.rtwp.toString() : null} size={16} type={'bold'} />
+                                    <CText label={item.epsCdr != undefined ? item.epsCdr.toString() : null} size={14} type={'bold'} />
+                                </View>
+                            </View>
+                        </View>
+                        <View style={style.oneRow}>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={"CSFB CSSR (%)"} size={8} style={style.padd2} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.csfbCssr != undefined ? item.csfbCssr.toString() : null} size={14} type={'bold'} />
+                                </View>
+                            </View>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={"RRC Congestion"} size={8} style={style.padd2} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.rrcCongestion != undefined ? item.rrcCongestion.toString() : null} size={14} type={'bold'} />
+                                </View>
+                            </View>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={"ERAB Congestion"} size={8} style={style.padd2} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.erabCongestion != undefined ? item.erabCongestion.toString() : null} size={14} type={'bold'} />
+                                </View>
+                            </View>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={"RTWP"} size={8} style={style.padd2} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.rtwp != undefined ? item.rtwp.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                         </View>

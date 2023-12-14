@@ -249,5 +249,7 @@ export const VI = {
   RESOLVE_STATUS:'Trạng thái xử lý',
   WAITING_PROCESS: "Chờ duyệt xử lý",
   REJECT_PROCESS: "Xử lý bị từ chối",
-  APPROVE_PROCESS: "Xử lý được duyệt"
+  APPROVE_PROCESS: "Xử lý được duyệt",
+
+  CONFIG_CELL:"Cấu hình Cell"
 };

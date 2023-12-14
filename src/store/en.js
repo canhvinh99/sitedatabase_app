@@ -237,5 +237,8 @@ export const EN = {
   RESOLVE_STATUS:'Resolve status',
   WAITING_PROCESS: "Pending processing approved", 
   REJECT_PROCESS: "Processing refused", 
-  APPROVE_PROCESS: "Processing approved"
+  APPROVE_PROCESS: "Processing approved",
+  KPI_TU_PRB_DL: "KPI TU PRB DL",
+
+  CONFIG_CELL:"Configuration Cell"
 };
