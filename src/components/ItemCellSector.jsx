@@ -127,51 +127,51 @@ const ItemCellSector = ({
         return { fanSectorPath, colorAzimuth: colorAzimuth ? colorAzimuth : colors.OTHER, cellInfo: propData };
     };
 
+    const onViewPress = async () => {
+        try {
+            setSpin(true);
+            var lstMap = [];
+            let azimuth = parseFloat(item.azimuth);
+            var long;
+            var lat;
+            if (!item.longitude || !item.latitude) {
+                const { data } = await getListStationHouse({ fromDate: searchBody.fromDate, toDate: searchBody.toDate, isAdmin: admin, stationHouseCode: item.stationHouseCode, createdBy: item.createdBy });
+                if (data.length && data) {
+                    long = parseFloat(data[0].longitude);
+                    lat = parseFloat(data[0].latitude);
+                }
+            } else {
+                long = parseFloat(item.longitude);
+                lat = parseFloat(item.latitude);
+            }
+            const startPoint = { ...item, latitude: lat, longitude: long };
+            // Draw azimuth fan for each cell
+            var rs = drawAzimuthFan(startPoint, azimuth, item.technology);
+            console.log(rs);
+            lstMap.push({ ...rs });
+            setSpin(false);
+            console.log(JSON.stringify(lstMap));
+            navigation.navigate("CellSectorDetailScreen", { item: item, searchBody, listCoordinates: lstMap })
+
+            setSpin(false);
+        } catch (e) {
+            setSpin(false);
+            throw e;
+        }
+    };
+
     return (
         <Animated.View
             style={[style.ani, { opacity, transform: [{ translateX }] }]}
         >
-            <TouchableOpacity style={style.edit} key={item.id}
-                onPress={async () => {
-                    try {
-                        setSpin(true);
-                        var lstMap = [];
-                        let azimuth = parseFloat(item.azimuth);
-                        var long;
-                        var lat;
-                        if (!item.longitude || !item.latitude) {
-                            const { data } = await getListStationHouse({ fromDate: searchBody.fromDate, toDate: searchBody.toDate, isAdmin: admin, stationHouseCode: item.stationHouseCode, createdBy: item.createdBy });
-                            if (data.length && data) {
-                                long = parseFloat(data[0].longitude);
-                                lat = parseFloat(data[0].latitude);
-                            }
-                        } else {
-                            long = parseFloat(item.longitude);
-                            lat = parseFloat(item.latitude);
-                        }
-                        const startPoint = { ...item, latitude: lat, longitude: long };
-                        // Draw azimuth fan for each cell
-                        var rs = drawAzimuthFan(startPoint, azimuth, item.technology);
-                        console.log(rs);
-                        lstMap.push({ ...rs });
-                        setSpin(false);
-                        console.log(JSON.stringify(lstMap));
-                        navigation.navigate("CellSectorDetailScreen", { item: item, searchBody, listCoordinates: lstMap })
-
-                        setSpin(false);
-                    } catch (e) {
-                        setSpin(false);
-                        throw e;
-                    }
-                }}
-            >
+            <View style={style.edit} key={item.id}>
                 <View style={[style.oneRow, style.titleHeader, { backgroundColor: mappingBackgroundColorStatus(item.status) }]}>
                     <CText label={item.cellCode} size={20} type={'bold'} />
                     <CText size={14} color={mappingColorStatus(item.status)} type={'bold'}>{mappingStatus(item.status, languageData)}</CText>
                 </View>
                 <Divider />
                 <View style={{ flex: 1, flexDirection: 'row', paddingHorizontal: 5 }}>
-                    <View style={{ flex: 1 }}>
+                    <TouchableOpacity style={{ flex: 1 }} onPress={() => { onViewPress() }}>
                         <View style={style.oneRow}>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
@@ -311,9 +311,9 @@ const ItemCellSector = ({
                                 </View>
                             </>
                             : null}
-                    </View>
+                    </TouchableOpacity>
 
-                    <View style={{ justifyContent: 'space-around' }}>
+                    <View style={{ justifyContent: 'space-around', paddingHorizontal: 5 }}>
                         <TouchableOpacity style={{}}
                             onPress={async () => {
                                 try {
@@ -324,7 +324,6 @@ const ItemCellSector = ({
                                     setSpin(false);
                                     throw e;
                                 }
-
                             }}
                         >
                             <Icon name='edit' size={20} color={colors.green} style={{}} />
@@ -343,7 +342,7 @@ const ItemCellSector = ({
                     </View>
                 </View>
 
-            </TouchableOpacity>
+            </View>
         </Animated.View>
     );
 };

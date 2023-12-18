@@ -148,7 +148,7 @@ export default function StationHouseDetailScreen({ navigation, route }) {
                         <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.STATUS} color={mappingColorStatus(item.status)} value={mappingStatus(item.status, languageData)} />
                         {(item.approvedBy && item.status == "3") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.APPROVE_BY} color={mappingColorStatus(item.status)} value={item.approvedBy} /> : null}
                         {(item.approvedDatetime && item.status == "3") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.APPROVE_DATETIME} color={mappingColorStatus(item.status)} value={item.approvedDatetime} /> : null}
-                        {(item.reasonRefuse && item.status == "2") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.REASON_REFUSE} color={mappingColorStatus(item.status)} value={item.reasonRefuse} /> : null}
+                        {(item.reasonRefuse && (item.status == "2" || item.resolveStatus == '2')) ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.REASON_REFUSE} color={mappingColorStatus(item.status)} value={item.reasonRefuse} /> : null}
                         {(item.rejectBy && item.status == "2") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.REJECT_BY} color={mappingColorStatus(item.status)} value={item.rejectBy} /> : null}
                         {(item.rejectDatetime && item.status == "2") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.REJECT_DATETIME} color={mappingColorStatus(item.status)} value={item.rejectDatetime} /> : null}
                     </Box>
@@ -180,9 +180,9 @@ export default function StationHouseDetailScreen({ navigation, route }) {
                         }
                     </View>
                     {/* {listCoordinates.length ? */}
-                        <View style={{ height: sizes.height / 2, width: sizes.width, padding: 15 }}>
-                            <StationHouseMap propData={item} searchBody={searchBody} listCoordinates={listCoordinates} listCellSectorOfStationHouse={listCellSectorOfStationHouse} />
-                        </View> 
+                    <View style={{ height: sizes.height / 2, width: sizes.width, padding: 15 }}>
+                        <StationHouseMap propData={item} searchBody={searchBody} listCoordinates={listCoordinates} listCellSectorOfStationHouse={listCellSectorOfStationHouse} />
+                    </View>
                     <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', display: (authState.admin && item.status != 3) ? "flex" : "none" }}>
                         <Button
                             style={{ width: sizes.width / 3, backgroundColor: colors.blue, height: sizes.height / 20 }}

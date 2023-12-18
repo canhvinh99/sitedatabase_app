@@ -135,58 +135,59 @@ const ItemStationHouse = ({
         // setListPolygon([...lst]);
         return { fanSectorPath, colorAzimuth: colorAzimuth ? colorAzimuth : colors.OTHER, cellInfo: propData };
     };
+
+    const onViewPress = async () => {
+        try {
+            setSpin(true);
+            const { data } = await getListCellSector({ fromDate: searchBody.fromDate, toDate: searchBody.toDate, isAdmin: admin, stationHouseCode: item.stationHouseCode, createdBy: item.createdBy });
+            var lstMap = [];
+            console.log(data.length);
+
+            if (data.length > 0) {
+                data.forEach((e) => {
+                    let azimuth = parseFloat(e.azimuth);
+                    const long = parseFloat(e.longitude ? e.longitude : item.longitude);
+                    const lat = parseFloat(e.latitude ? e.latitude : item.latitude);
+                    const startPoint = { ...e, latitude: lat, longitude: long };
+                    // Draw azimuth fan for each cell
+                    var rs = drawAzimuthFan(startPoint, azimuth, e.technology);
+                    lstMap.push({ ...rs });
+                });
+            } else {
+                lstMap.push({
+                    fanSectorPath: [{ latitude: parseFloat(item.latitude), longitude: parseFloat(item.longitude) }],
+                    colorAzimuth: colors.OTHER,
+                    cellInfo: { ...item, cellCode: item.stationHouseCode }
+                });
+            }
+
+            //sắp xếp theo thứ tự 4G,3G,2G
+            const customSort = (a, b) => {
+                const techOrder = { "4G": 0, "3G": 1, "2G": 2 };
+                return techOrder[a.cellInfo.technology] - techOrder[b.cellInfo.technology];
+            };
+            lstMap.sort((a, b) => customSort(a, b));
+
+            setSpin(false);
+            navigation.navigate("StationHouseDetailScreen", { item: item, searchBody, listCoordinates: lstMap, listCellSectorOfStationHouse: data })
+        } catch (e) {
+            setSpin(false);
+            throw e;
+        }
+    };
+
     return (
         <Animated.View
             style={[style.ani, { opacity, transform: [{ translateX }] }]}
         >
-            <TouchableOpacity style={style.edit} key={item.id}
-                onPress={async () => {
-                    try {
-                        setSpin(true);
-                        const { data } = await getListCellSector({ fromDate: searchBody.fromDate, toDate: searchBody.toDate, isAdmin: admin, stationHouseCode: item.stationHouseCode, createdBy: item.createdBy });
-                        var lstMap = [];
-                        console.log(data.length);
-
-                        if (data.length > 0) {
-                            data.forEach((e) => {
-                                let azimuth = parseFloat(e.azimuth);
-                                const long = parseFloat(e.longitude ? e.longitude : item.longitude);
-                                const lat = parseFloat(e.latitude ? e.latitude : item.latitude);
-                                const startPoint = { ...e, latitude: lat, longitude: long };
-                                // Draw azimuth fan for each cell
-                                var rs = drawAzimuthFan(startPoint, azimuth, e.technology);
-                                lstMap.push({ ...rs });
-                            });
-                        } else {
-                            lstMap.push({
-                                fanSectorPath: [{ latitude: parseFloat(item.latitude), longitude: parseFloat(item.longitude) }],
-                                colorAzimuth: colors.OTHER,
-                                cellInfo: { ...item, cellCode: item.stationHouseCode }
-                            });
-                        }
-
-                        //sắp xếp theo thứ tự 4G,3G,2G
-                        const customSort = (a, b) => {
-                            const techOrder = { "4G": 0, "3G": 1, "2G": 2 };
-                            return techOrder[a.cellInfo.technology] - techOrder[b.cellInfo.technology];
-                        };
-                        lstMap.sort((a, b) => customSort(a, b));
-
-                        setSpin(false);
-                        navigation.navigate("StationHouseDetailScreen", { item: item, searchBody, listCoordinates: lstMap, listCellSectorOfStationHouse: data })
-                    } catch (e) {
-                        setSpin(false);
-                        throw e;
-                    }
-                }}
-            >
+            <View style={style.edit} key={item.id}>
                 <View style={[style.oneRow, style.titleHeader, { backgroundColor: mappingBackgroundColorStatus(item.status) }]}>
                     <CText label={item.stationHouseCode} size={20} type={'bold'} />
                     <CText size={14} color={mappingColorStatus(item.status)} type={'bold'}>{mappingStatus(item.status, languageData)}</CText>
                 </View>
                 <Divider />
                 <View style={{ flex: 1, flexDirection: 'row', paddingHorizontal: 5 }}>
-                    <View style={{ flex: 1 }}>
+                    <TouchableOpacity style={{ flex: 1 }} onPress={() => { onViewPress() }}>
                         <View style={style.oneRow}>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
@@ -281,8 +282,8 @@ const ItemStationHouse = ({
                                 </View>
                             </>
                             : null}
-                    </View>
-                    <View style={{ justifyContent: 'space-around' }}>
+                    </TouchableOpacity>
+                    <View style={{ justifyContent: 'space-around', paddingHorizontal:5 }}>
                         <TouchableOpacity style={{}}
                             onPress={async () => {
                                 try {
@@ -311,7 +312,7 @@ const ItemStationHouse = ({
                         </TouchableOpacity>
                     </View>
                 </View>
-            </TouchableOpacity>
+            </View>
         </Animated.View >
 
     );
