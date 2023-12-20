@@ -251,5 +251,9 @@ export const VI = {
   REJECT_PROCESS: "Xử lý bị từ chối",
   APPROVE_PROCESS: "Xử lý được duyệt",
 
-  CONFIG_CELL:"Cấu hình Cell"
+  CONFIG_CELL:"Cấu hình Cell",
+  APPROVE_PROCESS_BY:'Người phê duyệt xử lý',
+  APPROVE_PROCESS_DATETIME:'Ngày phê duyệt xử lý',
+  REJECT_PROCESS_BY:'Người từ chối xử lý',
+  REJECT_PROCESS_DATETIME:'Ngày từ chối xử lý'
 };

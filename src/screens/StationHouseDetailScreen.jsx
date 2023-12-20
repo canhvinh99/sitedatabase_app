@@ -14,7 +14,7 @@ import TopNavigationIcon from '../components/TopNavigationIcon.jsx';
 import OrderRow from '../components/OrderRow.jsx';
 import { Icons } from '../components/Icons';
 import Icon from 'react-native-vector-icons/Feather.js';
-import { convert, mappingColorStatus, mappingStatus } from '../utils/helper.js';
+import { convert, mappingColorStatus, mappingResolveStatus, mappingStatus } from '../utils/helper.js';
 import { TYPES } from '../store/types.js';
 import StationHouseMap from '../components/StationHouseMap.jsx';
 import ImageViewer from 'react-native-image-zoom-viewer';
@@ -131,7 +131,7 @@ export default function StationHouseDetailScreen({ navigation, route }) {
                     />
                     <Divider />
                     <SizedBox height={sizes.padding} />
-                    <Box>
+                    <View style={{ marginHorizontal: sizes.padding }}>
                         <OrderRow iconType={Icons.MaterialCommunityIcons} iconName={'transmission-tower'} label={languageData.STATION_HOUSE_CODE} value={item.stationHouseCode} />
                         <OrderRow iconType={Icons.Entypo} iconName='location' label={languageData.LONGITUDE} value={item.longitude} />
                         <OrderRow iconType={Icons.Entypo} iconName='location' label={languageData.LATITUDE} value={item.latitude} />
@@ -148,10 +148,15 @@ export default function StationHouseDetailScreen({ navigation, route }) {
                         <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.STATUS} color={mappingColorStatus(item.status)} value={mappingStatus(item.status, languageData)} />
                         {(item.approvedBy && item.status == "3") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.APPROVE_BY} color={mappingColorStatus(item.status)} value={item.approvedBy} /> : null}
                         {(item.approvedDatetime && item.status == "3") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.APPROVE_DATETIME} color={mappingColorStatus(item.status)} value={item.approvedDatetime} /> : null}
-                        {(item.reasonRefuse && (item.status == "2" || item.resolveStatus == '2')) ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.REASON_REFUSE} color={mappingColorStatus(item.status)} value={item.reasonRefuse} /> : null}
                         {(item.rejectBy && item.status == "2") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.REJECT_BY} color={mappingColorStatus(item.status)} value={item.rejectBy} /> : null}
                         {(item.rejectDatetime && item.status == "2") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.REJECT_DATETIME} color={mappingColorStatus(item.status)} value={item.rejectDatetime} /> : null}
-                    </Box>
+                        {item.resolveStatus ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.RESOLVE_STATUS} color={mappingColorStatus(item.resolveStatus)} value={mappingResolveStatus(item.resolveStatus, languageData)} /> : null}
+                        {(item.lastUpdatedBy && item.resolveStatus == "3") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.APPROVE_PROCESS_BY} color={mappingColorStatus(item.resolveStatus)} value={item.lastUpdatedBy} /> : null}
+                        {(item.lastUpdatedDatetime && item.resolveStatus == "3") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.APPROVE_PROCESS_DATETIME} color={mappingColorStatus(item.resolveStatus)} value={item.lastUpdatedDatetime} /> : null}
+                        {(item.lastUpdatedBy && item.resolveStatus == "2") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.REJECT_PROCESS_BY} color={mappingColorStatus(item.resolveStatus)} value={item.lastUpdatedBy} /> : null}
+                        {(item.lastUpdatedDatetime && item.resolveStatus == "2") ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.REJECT_PROCESS_DATETIME} color={mappingColorStatus(item.resolveStatus)} value={item.lastUpdatedDatetime} /> : null}
+                        {(item.reasonRefuse && (item.status == "2" || item.resolveStatus == '2')) ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.REASON_REFUSE} color={mappingColorStatus(item.status == 3 ? item.resolveStatus : item.status)} value={item.reasonRefuse} /> : null}
+                    </View>
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
                         {
                             listImage ?

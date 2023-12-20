@@ -240,5 +240,9 @@ export const LA = {
   REJECT_PROCESS: "ການປະມວນຜົນປະຕິເສດ",
   APPROVE_PROCESS: "ອະນຸມັດການປະມວນຜົນ",
 
-  CONFIG_CELL:"ການຕັ້ງຄ່າ Cell"
+  CONFIG_CELL: "ການຕັ້ງຄ່າ Cell",
+  APPROVE_PROCESS_BY: 'Process approver',
+  APPROVE_PROCESS_DATETIME: 'Process approval date',
+  REJECT_PROCESS_BY: 'Process refuseser ',
+  REJECT_PROCESS_DATETIME: 'Process rejection date'
 };

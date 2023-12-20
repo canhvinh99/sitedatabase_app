@@ -277,6 +277,7 @@ export function generateRandomColor() {
 
 
 export const mappingValueLanguage = (item, langCode) => {
+  console.log(langCode);
   switch (langCode) {
     case 'vi':
       return item.valueVn;

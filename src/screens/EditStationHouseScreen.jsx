@@ -1336,7 +1336,7 @@ function EditStationHouseScreen({ navigation, route }) {
                             return cbxGroupProblemName ? cbxGroupProblemName : languageData.GROUP_PROBLEM;
                         }}
                         rowTextForSelection={(item, index) => {
-                            return item.valueVn
+                            return mappingValueLanguage(item, code)
                         }}
                         buttonStyle={[styles.rightRow, {
                             backgroundColor: colors.lightGray,
@@ -1509,7 +1509,7 @@ function EditStationHouseScreen({ navigation, route }) {
                                 placeholder={languageData.PROCESSING_DETAIL}
                             />
                         </View>
-                        <View style={[styles.imgBox,{paddingBottom:10}]}>
+                        <View style={[styles.imgBox, { paddingBottom: 10 }]}>
                             <View style={styles.leftRow}>
                                 <View style={{ flexDirection: 'row', marginRight: 5 }}>
                                     <CText
