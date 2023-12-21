@@ -59,7 +59,7 @@ const ItemCellConfigInfo = ({
                                 <CText label={"Vendor: "} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.vendor != undefined ? item.vendor : null} size={14} type={'bold'} />
+                                <CText label={item.vendor != undefined ? item.vendor : null} size={12} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -67,7 +67,7 @@ const ItemCellConfigInfo = ({
                                 <CText label={languageData.NODE_ID + " :"} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.nodeId != undefined ? item.nodeId.toString() : null} size={14} type={'bold'} />
+                                <CText label={item.nodeId != undefined ? item.nodeId.toString() : null} size={12} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -75,7 +75,7 @@ const ItemCellConfigInfo = ({
                                 <CText label={languageData.CELL_ID} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.cellId != undefined ? item.cellId.toString() : null} size={14} type={'bold'} />
+                                <CText label={item.cellId != undefined ? item.cellId.toString() : null} size={12} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -83,7 +83,7 @@ const ItemCellConfigInfo = ({
                                 <CText label={"Band: "} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.band != undefined ? item.band : null} size={14} type={'bold'} />
+                                <CText label={item.band != undefined ? item.band : null} size={12} type={'bold'} />
                             </View>
                         </View>
 
@@ -96,7 +96,7 @@ const ItemCellConfigInfo = ({
                                 <CText label={"Config: "} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.config != undefined ? item.config : null} size={14} type={'bold'} />
+                                <CText label={item.config != undefined ? item.config : null} size={12} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -104,7 +104,7 @@ const ItemCellConfigInfo = ({
                                 <CText label={"Port RRU: "} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.port != undefined ? item.port : null} size={14} type={'bold'} />
+                                <CText label={item.port != undefined ? item.port : null} size={12} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -112,7 +112,7 @@ const ItemCellConfigInfo = ({
                                 <CText label={"RRU Id: "} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={typeof item.rruId != "undefined" ? item.rruId.toString() : null} size={14} type={'bold'} />
+                                <CText label={typeof item.rruId != "undefined" ? item.rruId.toString() : null} size={12} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -120,7 +120,7 @@ const ItemCellConfigInfo = ({
                                 <CText label={"Slot_Port optic BBU"} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.slotPort != undefined ? item.slotPort.toString() : null} size={14} type={'bold'} />
+                                <CText label={item.slotPort != undefined ? item.slotPort.toString() : null} size={12} type={'bold'} />
                             </View>
                         </View>
                     </View>
@@ -131,7 +131,7 @@ const ItemCellConfigInfo = ({
                                     <CText label={"Serial Number RRU: "} size={8} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={typeof item.serialNumber != "undefined" ? item.serialNumber.toString() : null} size={14} type={'bold'} />
+                                    <CText label={typeof item.serialNumber != "undefined" ? item.serialNumber.toString() : null} size={12} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
@@ -139,7 +139,7 @@ const ItemCellConfigInfo = ({
                                     <CText label={"RF Port: "} size={8} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.rfPort != undefined ? item.rfPort : null} size={14} type={'bold'} />
+                                    <CText label={item.rfPort != undefined ? item.rfPort : null} size={12} type={'bold'} />
                                 </View>
                             </View>
                         </View>
@@ -149,7 +149,7 @@ const ItemCellConfigInfo = ({
                                     <CText label={"Downlink Port"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.dlPort != undefined ? item.dlPort.toString() : null} size={14} type={'bold'} />
+                                    <CText label={item.dlPort != undefined ? item.dlPort.toString() : null} size={12} type={'bold'} />
                                 </View>
                             </View>}
                             {/* <View style={style.oneCol}>
@@ -157,7 +157,7 @@ const ItemCellConfigInfo = ({
                                     <CText label={"Uplink Port"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.ulPort != undefined ? item.ulPort.toString() : null} size={14} type={'bold'} />
+                                    <CText label={item.ulPort != undefined ? item.ulPort.toString() : null} size={12} type={'bold'} />
                                 </View>
                             </View> */}
                         </View>
@@ -167,7 +167,7 @@ const ItemCellConfigInfo = ({
                                     <CText label={"Downlink Port"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.dlPort != undefined ? item.dlPort.toString() : null} size={14} type={'bold'} />
+                                    <CText label={item.dlPort != undefined ? item.dlPort.toString() : null} size={12} type={'bold'} />
                                 </View>
                             </View> */}
                             {item.ulPort && <View style={style.oneCol}>
@@ -175,7 +175,7 @@ const ItemCellConfigInfo = ({
                                     <CText label={"Uplink Port"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.ulPort != undefined ? item.ulPort.toString() : null} size={14} type={'bold'} />
+                                    <CText label={item.ulPort != undefined ? item.ulPort.toString() : null} size={12} type={'bold'} />
                                 </View>
                             </View>}
                         </View>

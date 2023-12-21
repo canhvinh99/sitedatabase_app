@@ -1,8 +1,8 @@
 
 const API_CONFIG = {
-  // BASE_URL: 'https://nqm-gw.unitel.com.la:9094/',
+  BASE_URL: 'https://nqm-gw.unitel.com.la:9094/',
   // BASE_URL: 'https://183.182.118.7:9094/',
-  BASE_URL: 'http://183.182.100.186:8086/',
+  // BASE_URL: 'http://183.182.100.186:8086/',
   LOGIN: 'nqm-gw/api/v1/redirect/loginAuthenticationSiteDB',
   REDIRECT_FUN: 'nqm-gw/api/v1/redirect/redirectFunction',
   UP_STATION_DATA:'nqm-gw/api/v1/redirect/uploadStationData',
