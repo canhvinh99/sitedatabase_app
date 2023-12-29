@@ -41,6 +41,8 @@ import { request, PERMISSIONS } from 'react-native-permissions';
 import ImageResizer from 'react-native-image-resizer';
 import { Chip } from 'react-native-paper';
 import SelectedProblemGroup from '../components/groupProblem/SelectedProblemGroup.jsx';
+import DatePicker from 'react-native-date-picker';
+import Combobox from '../components/Combobox.jsx';
 var isDay = new Date();
 function AddStationHouseScreen({ navigation }) {
     const dispatch = useDispatch();
@@ -57,7 +59,6 @@ function AddStationHouseScreen({ navigation }) {
             }
         })();
     }, []);
-
     const { listProvince, listDistrict, templistProvince, templistDistrict } = useSelector((state) => state.locationState);
     const { userDistrictName, userProvinceName, userProvinceId, userDistrictId, staffId, userName, admin } = useSelector((state) => state.authState);
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
@@ -93,6 +94,9 @@ function AddStationHouseScreen({ navigation }) {
     const [loading, setLoading] = useState(false);
     const [fromDate, setFromDate] = useState(new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate() - 10));
     const [toDate, setToDate] = useState(isDay);
+    const [createdDatetime, setCreatedDatetime] = useState(isDay);
+    const [dateOpen, setDateOpen] = useState(false);
+
     const dropdownRef = useRef({});
     const columnTypeRef = useRef({});
     const masterColumnRef = useRef({});
@@ -626,7 +630,19 @@ function AddStationHouseScreen({ navigation }) {
                 setLoading(false);
                 return;
             }
-
+            if (cbxGroupProblemName) {
+                if (!problem) {
+                    Toast.show({
+                        type: 'error',
+                        text1: languageData.NOTIFICATION,
+                        text2: languageData.REQUIRE_CHOISE_PROBLEM,
+                        autoHide: true,
+                        visibilityTime: 2000
+                    });
+                    setLoading(false);
+                    return;
+                }
+            }
             listFileImage.append('lstImageCoordinatesColumn', {
                 name: lstImageCoordinatesColumn[0].name,
                 type: lstImageCoordinatesColumn[0].type,
@@ -651,7 +667,8 @@ function AddStationHouseScreen({ navigation }) {
                 masterColumn,
                 problem ? problem : "",
                 admin ? provinceId : userProvinceId,
-                cbxGroupProblem ? cbxGroupProblem : 0
+                cbxGroupProblem ? cbxGroupProblem : 0,
+                moment(createdDatetime).format('YYYY-MM-DD HH:mm:ss.S')
             );
             console.log(data);
             if (data.errorCode != 0) {
@@ -1458,6 +1475,32 @@ function AddStationHouseScreen({ navigation }) {
                             : null
                     }
                 </View>
+                <View style={styles.row} >
+                    <View style={styles.leftRow}>
+                        <View style={{ flexDirection: 'row', marginRight: 5 }}>
+                            <CText
+                                type='bold'
+                                size={15}
+                                label={languageData.MEASURE_DATE + ":"}
+                            />
+                            <CText
+                                color={colors.red}
+                                size={20}
+                                label=' *'
+                                style={{ opacity: 1 }}
+                            />
+                        </View>
+                    </View>
+                    <Combobox
+                        style={styles.rightRow}
+                        value={convert(createdDatetime)}
+                        placeholder={languageData.LONGITUDE}
+                        onPress={() => { setDateOpen(true) }}
+                        rightAction={
+                            <Icon name={'chevron-down'} color={'#444'} size={18} />
+                        }
+                    />
+                </View>
                 <View style={{ alignItems: 'center', marginTop: 20, marginBottom: 10 }}>
                     <Button
                         label={languageData.ADD}
@@ -1484,6 +1527,25 @@ function AddStationHouseScreen({ navigation }) {
                     enableSwipeDown={true}
                 />
             </Modal>
+            <DatePicker
+                maximumDate={isDay}
+                modal
+                open={dateOpen}
+                date={createdDatetime}
+                mode='date'
+                onConfirm={(date) => {
+                    setDateOpen(false)
+                    setCreatedDatetime(date)
+                }}
+                onCancel={() => {
+                    setDateOpen(false)
+                }}
+                confirmText='Xác nhận'
+                cancelText='Hủy'
+                title='Ngày đo'
+                theme='light'
+
+            />
         </Container>
     );
 }

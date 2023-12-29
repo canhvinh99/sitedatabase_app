@@ -43,6 +43,9 @@ import CheckBox from '@react-native-community/checkbox';
 import IconEntypo from 'react-native-vector-icons/Entypo.js';
 import Geolocation from 'react-native-geolocation-service';
 import icons from '../constants/icons.js';
+import DatePicker from 'react-native-date-picker';
+import Combobox from '../components/Combobox.jsx';
+import moment from 'moment';
 
 var isDay = new Date();
 function EditCellSectorScreen({ navigation, route }) {
@@ -108,6 +111,16 @@ function EditCellSectorScreen({ navigation, route }) {
     const [loading, setLoading] = useState(false);
     const [fromDate, setFromDate] = useState(new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate() - 10));
     const [toDate, setToDate] = useState(isDay);
+    const [createdDatetime, setCreatedDatetime] = useState(
+        () => {
+            try {
+                return moment(cellSectorDTO.createdDatetime, "DD/MM/YYYY HH:mm:ss").toDate();
+            } catch (e) {
+                return isDay;
+            }
+        }
+    );
+    const [dateOpen, setDateOpen] = useState(false);
     const dropdownRef = useRef({});
     const antenTypeRef = useRef({});
     const frequencyBandRef = useRef({});
@@ -738,6 +751,19 @@ function EditCellSectorScreen({ navigation, route }) {
                     return false;
                 }
             }
+            if (cbxGroupProblemName) {
+                if (!problem) {
+                    Toast.show({
+                        type: 'error',
+                        text1: languageData.NOTIFICATION,
+                        text2: languageData.REQUIRE_CHOISE_PROBLEM,
+                        autoHide: true,
+                        visibilityTime: 2000
+                    });
+                    setLoading(false);
+                    return;
+                }
+            }
             if (props.updateDetailProgress) {
                 if (!resolveProgress) {
                     Toast.show({
@@ -792,7 +818,8 @@ function EditCellSectorScreen({ navigation, route }) {
                     checkbox ? longitude : null,
                     checkbox ? latitude : null,
                     cbxGroupProblem ? cbxGroupProblem : 0,
-                    resolveProgress
+                    resolveProgress,
+                    moment(createdDatetime).format('YYYY-MM-DD HH:mm:ss.S')
                 );
             } else {
                 data = await editCellSectorData(listFileImage,
@@ -812,7 +839,8 @@ function EditCellSectorScreen({ navigation, route }) {
                     problem ? problem : "",
                     checkbox ? longitude : null,
                     checkbox ? latitude : null,
-                    cbxGroupProblem > 0 ? cbxGroupProblem : 0
+                    cbxGroupProblem > 0 ? cbxGroupProblem : 0,
+                    moment(createdDatetime).format('YYYY-MM-DD HH:mm:ss.S')
                 );
             }
             if (data.errorCode != 0) {
@@ -2109,7 +2137,32 @@ function EditCellSectorScreen({ navigation, route }) {
                                 </View>
                             </View>
                         </View></> : null}
-
+                <View style={styles.row} >
+                    <View style={styles.leftRow}>
+                        <View style={{ flexDirection: 'row', marginRight: 5 }}>
+                            <CText
+                                type='bold'
+                                size={15}
+                                label={languageData.MEASURE_DATE + ":"}
+                            />
+                            <CText
+                                color={colors.red}
+                                size={20}
+                                label=' *'
+                                style={{ opacity: 1 }}
+                            />
+                        </View>
+                    </View>
+                    <Combobox
+                        style={styles.rightRow}
+                        value={convert(createdDatetime)}
+                        placeholder={languageData.LONGITUDE}
+                        onPress={() => { setDateOpen(true) }}
+                        rightAction={
+                            <Icon name={'chevron-down'} color={'#444'} size={18} />
+                        }
+                    />
+                </View>
                 <View style={{ alignItems: 'center', marginTop: 20, marginBottom: 20, display: showButton() }}>
                     <Button
                         label={languageData.SAVE_CHANGE}
@@ -2136,6 +2189,25 @@ function EditCellSectorScreen({ navigation, route }) {
                     enableSwipeDown={true}
                 />
             </Modal>
+            <DatePicker
+                maximumDate={isDay}
+                modal
+                open={dateOpen}
+                date={createdDatetime}
+                mode='date'
+                onConfirm={(date) => {
+                    setDateOpen(false)
+                    setCreatedDatetime(date)
+                }}
+                onCancel={() => {
+                    setDateOpen(false)
+                }}
+                confirmText='Xác nhận'
+                cancelText='Hủy'
+                title='Ngày đo'
+                theme='light'
+
+            />
         </Container>
     );
 }

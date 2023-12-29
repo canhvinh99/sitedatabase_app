@@ -244,5 +244,7 @@ export const EN = {
   APPROVE_PROCESS_BY: 'Process approver',
   APPROVE_PROCESS_DATETIME: 'Process approval date',
   REJECT_PROCESS_BY: 'Process refuseser ',
-  REJECT_PROCESS_DATETIME: 'Process rejection date'
+  REJECT_PROCESS_DATETIME: 'Process rejection date',
+  MEASURE_DATE: 'Measure date',
+  REQUIRE_CHOISE_PROBLEM: 'Requires selecting/entering an issue when selecting an problem group',
 };

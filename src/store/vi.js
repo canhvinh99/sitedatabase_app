@@ -255,5 +255,7 @@ export const VI = {
   APPROVE_PROCESS_BY:'Người phê duyệt xử lý',
   APPROVE_PROCESS_DATETIME:'Ngày phê duyệt xử lý',
   REJECT_PROCESS_BY:'Người từ chối xử lý',
-  REJECT_PROCESS_DATETIME:'Ngày từ chối xử lý'
+  REJECT_PROCESS_DATETIME:'Ngày từ chối xử lý',
+  MEASURE_DATE: 'Ngày đo',
+  REQUIRE_CHOISE_PROBLEM: 'Yêu cầu chọn/nhập vấn đề khi chọn nhóm vấn đề',
 };

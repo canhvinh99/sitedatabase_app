@@ -33,20 +33,7 @@ export function uploadCellSectorData(fileCreateRequest,
     problem,
     longitude,
     latitude,
-    groupProblemId) {
-    console.log(cellCode,
-        technology,
-        sector,
-        antenHightColumn,
-        antenHightLand,
-        frequencyBand,
-        azimuth,
-        mechanicalTilt,
-        electricTilt,
-        antenType,
-        stationHouseCode,
-        provinceId,
-        problem);
+    groupProblemId, createdDatetime) {
     return apiClient.post(API_CONFIG.UP_CELL_SECTOR_DATA, fileCreateRequest, {
         params: {
             cellCode,
@@ -64,7 +51,8 @@ export function uploadCellSectorData(fileCreateRequest,
             problem,
             longitude,
             latitude,
-            groupProblemId
+            groupProblemId,
+            createdDatetime
         }, headers: {
             'Accept-Language': store.getState().languageState.code, "Content-Type": "multipart/form-data"
         }
@@ -88,7 +76,8 @@ export function editCellSectorData(fileCreateRequest,
     problem,
     longitude,
     latitude,
-    groupProblemId) {
+    groupProblemId,
+    createdDatetime) {
     return apiClient.post(API_CONFIG.EDIT_CELL_SECTOR_DATA, fileCreateRequest, {
         params: {
             id,
@@ -107,7 +96,8 @@ export function editCellSectorData(fileCreateRequest,
             problem,
             longitude,
             latitude,
-            groupProblemId
+            groupProblemId,
+            createdDatetime
         }, headers: {
             'Accept-Language': store.getState().languageState.code, "Content-Type": "multipart/form-data"
         }
@@ -138,7 +128,8 @@ export function updateDetailProgressCellSector(fileCreateRequest,
     longitude,
     latitude,
     groupProblemId,
-    resolveProgress) {
+    resolveProgress,
+    createdDatetime) {
     return apiClient.post(API_CONFIG.UPDATE_DETAIL_CELL_SECTOR, fileCreateRequest, {
         params: {
             id,
@@ -158,7 +149,8 @@ export function updateDetailProgressCellSector(fileCreateRequest,
             longitude,
             latitude,
             groupProblemId,
-            resolveProgress
+            resolveProgress,
+            createdDatetime
         }, headers: {
             'Accept-Language': store.getState().languageState.code, "Content-Type": "multipart/form-data"
         }

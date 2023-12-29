@@ -41,6 +41,8 @@ import { request, PERMISSIONS } from 'react-native-permissions';
 import RNFetchBlob from 'rn-fetch-blob';
 import ImageResizer from 'react-native-image-resizer';
 import { Chip } from 'react-native-paper';
+import Combobox from '../components/Combobox.jsx';
+import DatePicker from 'react-native-date-picker';
 
 var isDay = new Date();
 function EditStationHouseScreen({ navigation, route }) {
@@ -99,6 +101,16 @@ function EditStationHouseScreen({ navigation, route }) {
     const [loading, setLoading] = useState(false);
     const [fromDate, setFromDate] = useState(new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate() - 10));
     const [toDate, setToDate] = useState(isDay);
+    const [createdDatetime, setCreatedDatetime] = useState(
+        ()=>{
+            try{
+                return moment(stationHouseDTO.createdDatetime, "DD/MM/YYYY HH:mm:ss").toDate();
+            }catch(e){
+                return isDay;
+            }
+        }
+    );
+    const [dateOpen, setDateOpen] = useState(false);
     const dropdownRef = useRef({});
     const columnTypeRef = useRef({});
     const masterColumnRef = useRef({});
@@ -688,6 +700,19 @@ function EditStationHouseScreen({ navigation, route }) {
                     return false;
                 }
             }
+            if (cbxGroupProblemName) {
+                if (!problem) {
+                    Toast.show({
+                        type: 'error',
+                        text1: languageData.NOTIFICATION,
+                        text2: languageData.REQUIRE_CHOISE_PROBLEM,
+                        autoHide: true,
+                        visibilityTime: 2000
+                    });
+                    setLoading(false);
+                    return;
+                }
+            }
             console.log(listFileImage);
             var data;
             if (props.updateDetailProgress) {
@@ -701,7 +726,8 @@ function EditStationHouseScreen({ navigation, route }) {
                     masterColumn,
                     problem ? problem : "",
                     cbxGroupProblem ? cbxGroupProblem : 0,
-                    resolveProgress
+                    resolveProgress,
+                    moment(createdDatetime).format('YYYY-MM-DD HH:mm:ss.S')
                 );
             } else {
                 data = await editStationData(listFileImage,
@@ -713,7 +739,8 @@ function EditStationHouseScreen({ navigation, route }) {
                     columnType,
                     masterColumn,
                     problem ? problem : "",
-                    cbxGroupProblem ? cbxGroupProblem : 0
+                    cbxGroupProblem ? cbxGroupProblem : 0,
+                    moment(createdDatetime).format('YYYY-MM-DD HH:mm:ss.S')
                 );
             }
             console.log(listFileImage);
@@ -1620,6 +1647,32 @@ function EditStationHouseScreen({ navigation, route }) {
                                 </View>
                             </View>
                         </View></> : null}
+                <View style={styles.row} >
+                    <View style={styles.leftRow}>
+                        <View style={{ flexDirection: 'row', marginRight: 5 }}>
+                            <CText
+                                type='bold'
+                                size={15}
+                                label={languageData.MEASURE_DATE + ":"}
+                            />
+                            <CText
+                                color={colors.red}
+                                size={20}
+                                label=' *'
+                                style={{ opacity: 1 }}
+                            />
+                        </View>
+                    </View>
+                    <Combobox
+                        style={styles.rightRow}
+                        value={convert(createdDatetime)}
+                        placeholder={languageData.LONGITUDE}
+                        onPress={() => { setDateOpen(true) }}
+                        rightAction={
+                            <Icon name={'chevron-down'} color={'#444'} size={18} />
+                        }
+                    />
+                </View>
                 <View style={{ alignItems: 'center', marginTop: 20, marginBottom: 10, display: showButton() }}>
                     <Button
                         label={languageData.SAVE_CHANGE}
@@ -1646,6 +1699,25 @@ function EditStationHouseScreen({ navigation, route }) {
                     enableSwipeDown={true}
                 />
             </Modal>
+            <DatePicker
+                maximumDate={isDay}
+                modal
+                open={dateOpen}
+                date={createdDatetime}
+                mode='date'
+                onConfirm={(date) => {
+                    setDateOpen(false)
+                    setCreatedDatetime(date)
+                }}
+                onCancel={() => {
+                    setDateOpen(false)
+                }}
+                confirmText='Xác nhận'
+                cancelText='Hủy'
+                title='Ngày đo'
+                theme='light'
+
+            />
         </Container>
     );
 }

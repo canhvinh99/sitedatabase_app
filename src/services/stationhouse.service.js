@@ -30,7 +30,8 @@ export function uploadStationData(fileCreateRequest,
     masterColumn,
     problem,
     provinceId,
-    groupProblemId) {
+    groupProblemId,
+    createdDatetime) {
     return apiClient.post(API_CONFIG.UP_STATION_DATA, fileCreateRequest, {
         params: {
             stationHouseCode,
@@ -41,7 +42,8 @@ export function uploadStationData(fileCreateRequest,
             masterColumn,
             provinceId,
             problem,
-            groupProblemId
+            groupProblemId,
+            createdDatetime
         }, headers: {
             'Accept-Language': store.getState().languageState.code, "Content-Type": "multipart/form-data"
         }
@@ -57,7 +59,8 @@ export function editStationData(fileCreateRequest,
     columnType,
     masterColumn,
     problem,
-    groupProblemId) {
+    groupProblemId,
+    createdDatetime) {
     return apiClient.post(API_CONFIG.EDIT_STATION_DATA, fileCreateRequest, {
         params: {
             id,
@@ -68,7 +71,8 @@ export function editStationData(fileCreateRequest,
             columnType,
             masterColumn,
             problem,
-            groupProblemId
+            groupProblemId,
+            createdDatetime
         }, headers: {
             'Accept-Language': store.getState().languageState.code, "Content-Type": "multipart/form-data"
         }
@@ -91,7 +95,8 @@ export function updateDetailProgressStationHouse(fileCreateRequest,
     masterColumn,
     problem,
     groupProblemId,
-    resolveProgress) {
+    resolveProgress,
+    createdDatetime) {
     return apiClient.post(API_CONFIG.UPDATE_DETAIL_STATION_HOUSE, fileCreateRequest, {
         params: {
             id,
@@ -103,7 +108,8 @@ export function updateDetailProgressStationHouse(fileCreateRequest,
             masterColumn,
             problem,
             groupProblemId,
-            resolveProgress
+            resolveProgress,
+            createdDatetime
         }, headers: {
             'Accept-Language': store.getState().languageState.code, "Content-Type": "multipart/form-data"
         }

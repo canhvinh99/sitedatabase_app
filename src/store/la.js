@@ -244,5 +244,7 @@ export const LA = {
   APPROVE_PROCESS_BY: 'Process approver',
   APPROVE_PROCESS_DATETIME: 'Process approval date',
   REJECT_PROCESS_BY: 'Process refuseser ',
-  REJECT_PROCESS_DATETIME: 'Process rejection date'
+  REJECT_PROCESS_DATETIME: 'Process rejection date',
+  MEASURE_DATE: 'ວັນທີວັດແທກ',
+  REQUIRE_CHOISE_PROBLEM: 'ຕ້ອງການເລືອກ/ໃສ່ບັນຫາໃນເວລາເລືອກກຸ່ມບັນຫາ'
 };
