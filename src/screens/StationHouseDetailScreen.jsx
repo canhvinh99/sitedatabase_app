@@ -140,7 +140,7 @@ export default function StationHouseDetailScreen({ navigation, route }) {
                         <OrderRow iconType={Icons.AntDesign} iconName='infocirlce' label={languageData.MASTER_COLUMN} value={item.masterColumnCode} />
                         {item.groupProblemName ? <OrderRow iconType={Icons.MaterialCommunityIcons} iconName='alert' label={languageData.GROUP_PROBLEM} value={item.groupProblemName} color={colors.red} /> : null}
                         {item.problem ? <OrderRow iconType={Icons.MaterialCommunityIcons} iconName='alert' label={languageData.PROBLEM} value={item.problem} color={colors.red} /> : null}
-                        {authState.admin ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.CREATED_BY} value={item.createdBy} /> : null}
+                        <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.CREATED_BY} value={item.createdBy} />
                         <OrderRow iconType={Icons.FontAwesome} iconName='calendar' label={languageData.CREATED_DATE} value={item.createdDatetime} />
                         {authState.admin ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.LAST_UPDATED_BY} value={item.lastUpdatedBy} /> : null}
                         <OrderRow iconType={Icons.FontAwesome} iconName='calendar' label={languageData.LAST_UPDATE_DATE} value={item.lastUpdatedDatetime} />

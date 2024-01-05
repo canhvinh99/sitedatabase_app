@@ -51,7 +51,17 @@ const ItemCellSector = ({
             }),
         ]).start();
     });
-
+    const validEdit = () => {
+        if (authState.admin == 0) {
+            if (authState.userName == item.createdBy) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    };
     const onDelete = (id) => {
         Alert.alert(languageData.NOTIFICATION, languageData.CONFIRM_DELETE,
             [
@@ -314,7 +324,7 @@ const ItemCellSector = ({
                     </TouchableOpacity>
 
                     <View style={{ justifyContent: 'space-around', paddingHorizontal: 5 }}>
-                        <TouchableOpacity style={{}}
+                        <TouchableOpacity style={{ display: validEdit() ? 'flex' : 'none' }}
                             onPress={async () => {
                                 try {
                                     setSpin(true);
@@ -328,7 +338,7 @@ const ItemCellSector = ({
                         >
                             <Icon name='edit' size={20} color={colors.green} style={{}} />
                         </TouchableOpacity>
-                        <TouchableOpacity style={{ opacity: item.status != 3 ? 0 : 1 }} disabled={item.status != 3}
+                        <TouchableOpacity style={{ opacity: item.status == 3 && validEdit() ? 1 : 0 }} disabled={item.status != 3}
                             onPress={() => {
                                 setSpin(true);
                                 navigation.navigate('EditCellSectorScreen', { cellSectorDTO: item, updateDetailProgress: true });
@@ -336,7 +346,8 @@ const ItemCellSector = ({
                             }}>
                             <Icon name='codesandbox' size={20} color={colors.blue} style={{}} />
                         </TouchableOpacity>
-                        <TouchableOpacity style={{ backgroundColor: colors.red, borderRadius: 20, justifyContent: 'center', alignItems: 'center' }} onPress={() => { onDelete(item.id) }}>
+                        <TouchableOpacity style={{ backgroundColor: colors.red, borderRadius: 20, justifyContent: 'center', alignItems: 'center', display: validEdit() ? 'flex' : 'none' }}
+                            onPress={() => { onDelete(item.id) }}>
                             <Icon name='x' size={18} color={colors.white} style={{}} />
                         </TouchableOpacity>
                     </View>
