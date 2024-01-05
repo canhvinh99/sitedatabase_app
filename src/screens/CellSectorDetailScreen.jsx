@@ -161,7 +161,7 @@ export default function CellSectorDetailScreen({ navigation, route }) {
                         {item.problem ? <OrderRow iconType={Icons.MaterialCommunityIcons} iconName='alert' label={languageData.PROBLEM} value={item.problem} color={colors.red} /> : null}
                         {item.longitude ? <OrderRow iconType={Icons.Entypo} iconName='location' label={languageData.LONGITUDE} value={item.longitude} /> : null}
                         {item.latitude ? <OrderRow iconType={Icons.Entypo} iconName='location' label={languageData.LATITUDE} value={item.latitude} /> : null}
-                        {authState.admin ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.CREATED_BY} value={item.createdBy} /> : null}
+                        <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.CREATED_BY} value={item.createdBy} />
                         <OrderRow iconType={Icons.FontAwesome} iconName='calendar' label={languageData.CREATED_DATE} value={item.createdDatetime} />
                         {authState.admin ? <OrderRow iconType={Icons.FontAwesome} iconName='user-circle-o' label={languageData.LAST_UPDATED_BY} value={item.lastUpdatedBy} /> : null}
                         <OrderRow iconType={Icons.FontAwesome} iconName='calendar' label={languageData.LAST_UPDATE_DATE} value={item.lastUpdatedDatetime} />
