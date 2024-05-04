@@ -78,7 +78,6 @@ export const fetchCelLData = (body, type) => {
                             item.x = index + 1;
                         });
                         var color;
-                        console.log(lstDataChart.filter(item => item.label == line));
                         try {
                             if (lstDataChart.filter(item => item.label == line)) {
                                 color = lstDataChart.filter(item => item.label == line)[0].config.colorHex;
@@ -113,7 +112,8 @@ export const fetchCelLData = (body, type) => {
                     }
                 }
                 dateArray.push(data.toDateRoot);
-                dateArray.sort((a, b) => new Date(a.collectTime) - new Date(b.collectTime));
+                dateArray.sort((a, b) => new Date(a) - new Date(b));
+
                 const lstDate = dateArray.map(item => convertDMYHMS(item));
                 dataSets.forEach((dataSet) => {
                     // Duyệt qua mỗi phần tử trong dataSet
