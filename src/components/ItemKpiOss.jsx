@@ -27,13 +27,13 @@ const ItemKpiOss = ({
             Animated.timing(translateX, {
                 toValue: 0,
                 duration: 400,
-                delay: index * (400 / 3),
+                delay: index,
                 useNativeDriver: true,
             }),
             Animated.timing(opacity, {
                 toValue: 1,
                 duration: 400,
-                delay: index * (400 / 3),
+                delay: index,
                 useNativeDriver: true,
             }),
         ]).start();

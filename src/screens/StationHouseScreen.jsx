@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { ActivityIndicator, FlatList, Modal, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Modal, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import DatePicker from 'react-native-date-picker';
 import ImageViewer from 'react-native-image-zoom-viewer';
 import Icon from 'react-native-vector-icons/Feather';
@@ -16,18 +16,16 @@ import SizedBox from '../components/SizedBox.jsx';
 import CText from '../components/Text.jsx';
 import TopNavigation from '../components/TopNavigation.jsx';
 import { colors, sizes } from '../constants/theme.js';
-import { getCbxLstStationHouse, getLstStationHouse } from '../store/actions/stationhouse.action.js';
+import { getCbxLstStationHouse, getLstStationHouse, getMoreLstStationHouse } from '../store/actions/stationhouse.action.js';
 import { changealias, convert, mappingResolveStatus, mappingStatus } from '../utils/helper.js';
 import SelectDropdown from 'react-native-select-dropdown';
-import { fetchCbxColumnType, fetchCbxMasterColumn, fetchRootCbx } from '../store/actions/cbx.action.js';
+import { fetchRootCbx } from '../store/actions/cbx.action.js';
 import TopNavigationIcon from '../components/TopNavigationIcon.jsx';
-import Image from 'react-native-image-progress';
-import ProgressBar from 'react-native-progress/Bar.js';
 import FastImage from 'react-native-fast-image';
 import { getLstProvince } from '../store/actions/location.action.js';
 import { FlashList } from '@shopify/flash-list';
-import CheckBox from '@react-native-community/checkbox';
 var isDay = new Date();
+const PAGE_SIZE = 40;
 
 function StationHouseScreen({ navigation, route }) {
     const payload = route.params
@@ -73,6 +71,8 @@ function StationHouseScreen({ navigation, route }) {
     const [showSearchTab, setShowSearchTab] = useState(true);
     const dispatch = useDispatch();
     const imageRef = useRef(null);
+    const [pageSize, setPageSize] = useState(PAGE_SIZE);
+
     useEffect(() => {
         return () => {
             // Ngừng tải ảnh khi component bị hủy
@@ -93,11 +93,14 @@ function StationHouseScreen({ navigation, route }) {
             isAdmin: admin,
             provinceId,
             isProblem: isProblem ? 1 : 0,
-            resolveStatus
+            resolveStatus,
+            pageIndex: 0,
+            pageSize: pageSize
         }
         console.log(body);
         dispatch(getLstStationHouse(body));
     }
+
     const onSearchStationHouse = (value) => {
         const current = stationHouseState.cbxStationHouse.filter((item) => {
             return changealias(item.stationHouseCode).toLowerCase().includes(changealias(value).toLowerCase())
@@ -130,7 +133,7 @@ function StationHouseScreen({ navigation, route }) {
     }, [stationHouseState.loadingCbx]);
     useEffect(() => {
         onSearchPress();
-    }, []);
+    }, [pageSize]);
 
     const contentHeader = (
         <>
@@ -580,7 +583,14 @@ function StationHouseScreen({ navigation, route }) {
                     <Button
                         label={languageData.SEARCH}
                         style={{ width: sizes.width / 2.5, height: sizes.height / 20 }}
-                        onPress={() => { onSearchPress() }}
+                        onPress={() => {
+                            setPageSize(prev => {
+                                if (prev == PAGE_SIZE) {
+                                    onSearchPress();
+                                }
+                                return PAGE_SIZE;
+                            });
+                        }}
                         loading={stationHouseState.loading}
                     />
                 </View>
@@ -648,6 +658,11 @@ function StationHouseScreen({ navigation, route }) {
                 }}
                 ListHeaderComponent={contentHeader}
                 keyExtractor={(item) => item.id}
+                onEndReached={() => {
+                    if (stationHouseState.listStationHouse.length > 0 && stationHouseState.listStationHouse.length >= pageSize) {
+                        setPageSize(prev => prev + PAGE_SIZE);
+                    }
+                }}
                 onEndReachedThreshold={0.4}
                 ListEmptyComponent={
                     <Container center>
@@ -656,6 +671,11 @@ function StationHouseScreen({ navigation, route }) {
                             {languageData.NO_RESULT}
                         </CText>
                     </Container>
+                }
+                ListFooterComponent={
+                    stationHouseState.loading && <View style={{ marginVertical: 10 }}>
+                        <LoadingIndicator color={colors.primary} />
+                    </View>
                 }
             />
             {/* } */}
@@ -745,7 +765,7 @@ function StationHouseScreen({ navigation, route }) {
                     enableSwipeDown={true}
                 />
             </Modal>
-            <View
+            {/* <View
                 style={{
                     position: 'absolute',
                     alignItems: 'center',
@@ -759,7 +779,7 @@ function StationHouseScreen({ navigation, route }) {
                     display: spin || stationHouseState.loading ? 'flex' : 'none'
                 }}>
                 <ActivityIndicator size={sizes.width / 4} color={colors.red} style={{ opacity: 1 }} />
-            </View>
+            </View> */}
         </Container>
     );
 }

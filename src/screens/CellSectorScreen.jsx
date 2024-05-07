@@ -1,6 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, Modal, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { FlashList } from '@shopify/flash-list';
+import React, { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Modal, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import DatePicker from 'react-native-date-picker';
+import FastImage from 'react-native-fast-image';
+import ImageViewer from 'react-native-image-zoom-viewer';
+import SelectDropdown from 'react-native-select-dropdown';
 import Icon from 'react-native-vector-icons/Feather';
 import IconFontAwesome from 'react-native-vector-icons/FontAwesome';
 import IconIonicons from 'react-native-vector-icons/Ionicons';
@@ -10,29 +14,22 @@ import Combobox from '../components/Combobox.jsx';
 import Container from '../components/Container.jsx';
 import Divider from '../components/Divider.jsx';
 import Input from '../components/Input.jsx';
+import ItemCellSector from '../components/ItemCellSector.jsx';
 import LoadingIndicator from '../components/LoadingIndicator.jsx';
+import SizedBox from '../components/SizedBox.jsx';
 import CText from '../components/Text.jsx';
 import TopNavigation from '../components/TopNavigation.jsx';
 import TopNavigationIcon from '../components/TopNavigationIcon.jsx';
 import { colors, sizes } from '../constants/theme.js';
-import { changealias, convert, mappingResolveStatus, mappingStatus } from '../utils/helper.js';
-import { getCbxLstStationHouse, getLstStationHouse } from '../store/actions/stationhouse.action.js';
-import SizedBox from '../components/SizedBox.jsx';
-import ItemStationHouse from '../components/ItemStationHouse.jsx';
-import ImageViewer from 'react-native-image-zoom-viewer';
+import { fetchCbxOptionSetValue, fetchRootCbx } from '../store/actions/cbx.action.js';
 import { getLstCellSector } from '../store/actions/cellsector.action.js';
-import { TYPES } from '../store/types.js';
-import ItemCellSector from '../components/ItemCellSector.jsx';
-import SelectDropdown from 'react-native-select-dropdown';
-import { fetchCbxAntenType, fetchCbxFrequencyBand, fetchCbxOptionSetValue, fetchRootCbx } from '../store/actions/cbx.action.js';
-import Image from 'react-native-image-progress';
-import ProgressBar from 'react-native-progress/Bar.js';
-import FastImage from 'react-native-fast-image';
 import { getLstProvince } from '../store/actions/location.action.js';
-import { FlashList } from '@shopify/flash-list';
-import CheckBox from '@react-native-community/checkbox';
+import { getCbxLstStationHouse } from '../store/actions/stationhouse.action.js';
+import { TYPES } from '../store/types.js';
+import { changealias, convert, mappingResolveStatus, mappingStatus } from '../utils/helper.js';
 
 var isDay = new Date();
+const PAGE_SIZE = 40;
 
 function CellSectorScreen({ navigation, route }) {
     const payload = route.params
@@ -84,6 +81,8 @@ function CellSectorScreen({ navigation, route }) {
     const provinceRef = useRef({});
     const statusRef = useRef({});
     const resolveStatusRef = useRef({});
+    const [pageSize, setPageSize] = useState(PAGE_SIZE);
+
     useEffect(() => {
         return () => {
             // Ngừng tải ảnh khi component bị hủy
@@ -161,14 +160,16 @@ function CellSectorScreen({ navigation, route }) {
             isAdmin: admin,
             provinceId,
             isProblem: isProblem ? 1 : 0,
-            resolveStatus
+            resolveStatus,
+            pageIndex: 0,
+            pageSize: pageSize
         }
         dispatch(getLstCellSector(body));
     }
     useEffect(() => {
         dispatch({ type: TYPES.RE_SET_LANGUAGE });
         onSearchPress();
-    }, []);
+    }, [pageSize]);
 
     const contentHeader = (
         <>
@@ -769,7 +770,15 @@ function CellSectorScreen({ navigation, route }) {
                     <Button
                         label={languageData.SEARCH}
                         style={{ width: sizes.width / 2.5, height: sizes.height / 20 }}
-                        onPress={() => { onSearchPress(); handleBlur() }}
+                        onPress={() => {
+                            setPageSize(prev => {
+                                if (prev == PAGE_SIZE) {
+                                    onSearchPress();
+                                }
+                                handleBlur()
+                                return PAGE_SIZE;
+                            });
+                        }}
                         loading={cellSectorState.loading}
                     />
                 </View>
@@ -840,6 +849,11 @@ function CellSectorScreen({ navigation, route }) {
                 }}
                 ListHeaderComponent={contentHeader}
                 keyExtractor={(item) => item.id}
+                onEndReached={() => {
+                    if (cellSectorState.listCellSector.length > 0 && cellSectorState.listCellSector.length >= pageSize) {
+                        setPageSize(prev => prev + PAGE_SIZE);
+                    }
+                }}
                 onEndReachedThreshold={0.4}
                 ListEmptyComponent={
                     <Container center>
@@ -848,6 +862,11 @@ function CellSectorScreen({ navigation, route }) {
                             {languageData.NO_RESULT}
                         </CText>
                     </Container>
+                }
+                ListFooterComponent={
+                    cellSectorState.loading && <View style={{ marginVertical: 10 }}>
+                        <LoadingIndicator color={colors.primary} />
+                    </View>
                 }
             />
             {/* } */}
@@ -936,7 +955,7 @@ function CellSectorScreen({ navigation, route }) {
                     enableSwipeDown={true}
                 />
             </Modal>
-            <View
+            {/* <View
                 style={{
                     position: 'absolute',
                     alignItems: 'center',
@@ -950,7 +969,7 @@ function CellSectorScreen({ navigation, route }) {
                     display: spin || cellSectorState.loading ? 'flex' : 'none'
                 }}>
                 <ActivityIndicator size={sizes.width / 4} color={colors.red} style={{ opacity: 1 }} />
-            </View>
+            </View> */}
         </Container>
     );
 }

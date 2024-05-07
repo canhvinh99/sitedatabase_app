@@ -35,7 +35,7 @@ import Input from '../components/Input.jsx';
 import { TYPES } from '../store/types.js';
 
 var isDay = new Date();
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 40;
 function KpiOssScreen({ navigation }) {
     const dispatch = useDispatch();
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
@@ -54,11 +54,14 @@ function KpiOssScreen({ navigation }) {
     const [euTranCell, setEuTranCell] = useState();
     const [checkAll, setCheckAll] = useState(false);
     const [spin, setSpin] = useState(false);
+    const [eNodeBid, setENodeBid] = useState();
+    const [cellId, setCellId] = useState();
+    const [pageSize, setPageSize] = useState(PAGE_SIZE);
 
     useEffect(() => {
         onSearchPress();
         dispatch(fetchFilterCellName({}));
-    }, [filter]);
+    }, [filter, pageSize]);
     useEffect(() => {
         setCbxCellName(kpiState.listFilterCellName);
     }, [kpiState.loadingCbx]);
@@ -68,36 +71,20 @@ function KpiOssScreen({ navigation }) {
         // console.log(current);
         // setCbxCellName(current);
     };
-    const onEndReached = () => {
-        if (kpiState.listKpiOss.length < PAGE_SIZE) {
-            return;
-        }
-        if (kpiState.listKpiOss.length % PAGE_SIZE != 0) {
-            return;
-        }
-        if (kpiState.listKpiOss.length > 0) {
-            setPageIndex(pageIndex + 1)
-        }
-        var body = {
-            fromDate: convertYMD(fromDate),
-            toDate: convertYMD(toDate),
-            limitValue: (pageIndex + 1) * PAGE_SIZE,
-            fromRow: 0,
-            cellName: cellCode,
-            euTranCell: euTranCell ? euTranCell : null
-        }
-        dispatch(fetchAllCell(body, true));
-    }
+
     const onSearchPress = () => {
         setPageIndex(1);
         var body = {
             fromDate: convertYMD(fromDate),
             toDate: convertYMD(toDate),
-            limitValue: PAGE_SIZE,
+            limitValue: pageSize,
             fromRow: 0,
             cellName: cellCode,
-            euTranCell: euTranCell ? euTranCell : null
+            euTranCell: euTranCell ? euTranCell : null,
+            eNodeBid: eNodeBid,
+            cellId: cellId
         }
+        console.log(body);
         dispatch(fetchAllCell(body));
     }
 
@@ -287,7 +274,7 @@ function KpiOssScreen({ navigation }) {
                         <CText
                             type='bold'
                             size={15}
-                            label={"ECI :"}
+                            label={"ECI:"}
                         />
                     </View>
                     <Input
@@ -299,11 +286,52 @@ function KpiOssScreen({ navigation }) {
                         keyboardType="numeric"
                     />
                 </View>
+                <View style={styles.row} >
+                    <View style={styles.leftRow}>
+                        <CText
+                            type='bold'
+                            size={15}
+                            label={"eNodeB id :"}
+                        />
+                    </View>
+                    <Input
+                        style={styles.rightRow}
+                        value={eNodeBid}
+                        onChangeText={setENodeBid}
+                        placeholder={"eNodeBid"}
+                        placeholderTextColor={colors.gray}
+                        keyboardType="numeric"
+                    />
+                </View>
+                <View style={styles.row} >
+                    <View style={styles.leftRow}>
+                        <CText
+                            type='bold'
+                            size={15}
+                            label={"Cell id:"}
+                        />
+                    </View>
+                    <Input
+                        style={styles.rightRow}
+                        value={cellId}
+                        onChangeText={setCellId}
+                        placeholder={"cellId"}
+                        placeholderTextColor={colors.gray}
+                        keyboardType="numeric"
+                    />
+                </View>
                 <View style={{ alignItems: 'center', marginVertical: 5, flexDirection: 'row', justifyContent: 'space-evenly' }}>
                     <Button
                         label={languageData.SEARCH}
                         style={{ width: sizes.width / 2, height: sizes.height / 20 }}
-                        onPress={() => { onSearchPress() }}
+                        onPress={() => {
+                            setPageSize(prev => {
+                                if (prev == PAGE_SIZE) {
+                                    onSearchPress();
+                                }
+                                return PAGE_SIZE;
+                            });
+                        }}
                         loading={kpiState.loading}
                         sizeText={12}
                     />
@@ -335,11 +363,14 @@ function KpiOssScreen({ navigation }) {
                 }}
                 keyExtractor={(item) => item.cellName}
                 onEndReachedThreshold={0.6}
-                onEndReached={onEndReached}
+                onEndReached={() => {
+                    if (kpiState.listKpiOss.length > 0 && kpiState.listKpiOss.length >= pageSize) {
+                        setPageSize(prev => prev + PAGE_SIZE);
+                    }
+                }}
                 ListEmptyComponent={
-                    kpiState.loading
-                        ? <LoadingIndicator />
-                        : <Container center>
+                    !kpiState.loading
+                    && <Container center>
                             <SizedBox height={10} />
                             <CText size={17} >
                                 {languageData.NO_RESULT}
@@ -351,9 +382,7 @@ function KpiOssScreen({ navigation }) {
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={{ paddingBottom: sizes.height / 17 }}
                 ListFooterComponent={
-                    kpiState.loading
-                        ? <LoadingIndicator />
-                        : <View></View>
+                    kpiState.loading && <LoadingIndicator />
                 }
             />
             <View style={styles.tabButtonKPI}>
