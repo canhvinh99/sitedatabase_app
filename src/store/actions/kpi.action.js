@@ -30,6 +30,7 @@ export const fetchAllCell = (body, getNew) => {
             }
         } catch (e) {
             dispatch({ type: TYPES.GET_ALL_CELL_KPI_SUCCESS, payload: [] });
+            throw e;
         }
     };
 };

@@ -81,8 +81,8 @@ function KpiOssScreen({ navigation }) {
             fromRow: 0,
             cellName: cellCode,
             euTranCell: euTranCell ? euTranCell : null,
-            eNodeBid: eNodeBid,
-            cellId: cellId
+            nodeId: eNodeBid ? eNodeBid : null,
+            cellId: cellId ? cellId : null
         }
         console.log(body);
         dispatch(fetchAllCell(body));
@@ -371,11 +371,11 @@ function KpiOssScreen({ navigation }) {
                 ListEmptyComponent={
                     !kpiState.loading
                     && <Container center>
-                            <SizedBox height={10} />
-                            <CText size={17} >
-                                {languageData.NO_RESULT}
-                            </CText>
-                        </Container>
+                        <SizedBox height={10} />
+                        <CText size={17} >
+                            {languageData.NO_RESULT}
+                        </CText>
+                    </Container>
 
                 }
                 showsVerticalScrollIndicator={false}
