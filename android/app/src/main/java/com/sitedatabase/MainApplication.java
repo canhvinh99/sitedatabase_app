@@ -17,6 +17,18 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import com.facebook.react.modules.network.OkHttpClientProvider;
 
+import android.content.BroadcastReceiver;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+
+import androidx.core.content.ContextCompat;
+
+import org.jetbrains.annotations.Nullable;
+
+import java.lang.reflect.Field;
+
+
 public class MainApplication extends Application implements ReactApplication {
 
   private final ReactNativeHost mReactNativeHost =
@@ -51,6 +63,22 @@ public class MainApplication extends Application implements ReactApplication {
     } else {
       return mReactNativeHost;
     }
+  }
+
+      
+  @Override
+  public Intent registerReceiver(@Nullable BroadcastReceiver receiver, IntentFilter filter) {
+    if (Build.VERSION.SDK_INT >= 34 && getApplicationInfo().targetSdkVersion >= 34) {
+      try {
+        // Sử dụng reflection để lấy giá trị của Context.RECEIVER_EXPORTED
+        Field receiverExportedField = Context.class.getDeclaredField("RECEIVER_EXPORTED");
+        int receiverExportedFlag = receiverExportedField.getInt(null);
+        return super.registerReceiver(receiver, filter, receiverExportedFlag);
+      } catch (NoSuchFieldException | IllegalAccessException e) {
+        e.printStackTrace();
+      }
+    }
+    return super.registerReceiver(receiver, filter);
   }
 
   @Override
