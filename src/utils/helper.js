@@ -290,5 +290,7 @@ export const mappingValueLanguage = (item, langCode) => {
   }
 };
 
-
+export function isEmpty(obj) {
+  return Object.keys(obj).length === 0;
+}
 

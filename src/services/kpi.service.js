@@ -20,3 +20,8 @@ export function getConfigCell(body) {
     var functionName = "getConfigCell";
     return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName });
 } 
+
+export function getTrendKPIConfig(body) {
+    var functionName =  "getTrendKPIConfig";
+    return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName});
+  }

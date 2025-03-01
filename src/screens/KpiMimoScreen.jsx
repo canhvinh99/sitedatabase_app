@@ -11,7 +11,7 @@ import Container from '../components/Container.jsx';
 import TopNavigation from '../components/TopNavigation.jsx';
 import TopNavigationIcon from '../components/TopNavigationIcon.jsx';
 import Divider from '../components/Divider.jsx';
-import { convert, convertDMYHMS, convertYMDHMS, formatMiniTime } from '../utils/helper.js';
+import { convert, convertDMYHMS, convertYMDHMS, formatMiniTime, isEmpty } from '../utils/helper.js';
 import { useSelector, useDispatch } from 'react-redux';
 import Combobox from '../components/Combobox.jsx';
 import Icon from 'react-native-vector-icons/Feather';
@@ -21,7 +21,7 @@ import DatePicker from 'react-native-date-picker';
 import { FlashList } from '@shopify/flash-list';
 import SizedBox from '../components/SizedBox.jsx';
 import { getAllCell } from '../services/kpi.service.js';
-import { fetchAllCell, fetchCelLData } from '../store/actions/kpi.action.js';
+import { fetchAllCell, fetchCellData, fetchTrendKPIConfig } from '../store/actions/kpi.action.js';
 import Button from '../components/Button.jsx';
 import ItemKpiOss from '../components/ItemKpiOss.jsx';
 import { useEffect } from 'react';
@@ -44,6 +44,7 @@ function KpiMimoScreen({ navigation, route }) {
     const [showSearchTab, setShowSearchTab] = useState(true);
     const [fromDate, setFromDate] = useState(moment(isDay).subtract(4, 'hours').toDate());
     const [toDate, setToDate] = useState(new Date());
+    const [trendKpiConfig, setTrendKpiConfig] = useState({});
     const fromDateRef = useRef(fromDate);
     const toDateRef = useRef(toDate);
     const changedToDateRef = useRef(toDate);
@@ -159,7 +160,8 @@ function KpiMimoScreen({ navigation, route }) {
             // cellName: props.cellName ? props.cellName : '',
             lstCellName: props.lstCellName
         }
-        dispatch(fetchCelLData(body, props.type));
+        dispatch(fetchCellData(body, props.type));
+        dispatch(fetchTrendKPIConfig({}));
     }
     return (
         <Container style={{
@@ -197,6 +199,57 @@ function KpiMimoScreen({ navigation, route }) {
                             rightAction={
                                 <IconFontAwesome name='calendar' size={15} style={{ marginRight: 5 }} color={'green'} />
                             }
+                        />
+                    </View>
+                    <View style={styles.row} >
+                        <View style={styles.leftRow}>
+                            <CText
+                                type='bold'
+                                size={15}
+                                label={languageData.KPI_TYPE + ":"}
+                            />
+                        </View>
+                        <SelectDropdown
+                            ref={timeRef}
+                            data={kpiState.listTrendKpiConfig}
+                            onFocus={() => { }}
+                            defaultValue={trendKpiConfig?.name}
+                            onSelect={(item, index) => {
+                                setTrendKpiConfig({ ...item });
+                            }}
+                            defaultButtonText={!isEmpty(trendKpiConfig) ? trendKpiConfig?.name : languageData.KPI_TYPE}
+                            buttonTextAfterSelection={(selectedItem, index) => {
+                                return selectedItem.name;
+                            }}
+                            rowTextForSelection={(item, index) => {
+                                return item.name;
+                            }}
+                            buttonStyle={[styles.rightRow, {
+                                backgroundColor: colors.lightGray,
+                                borderRadius: 30,
+                                alignItems: 'center',
+                                height: 40
+                            }]}
+                            buttonTextStyle={{
+                                fontFamily: 'HelveticaNeue',
+                                color: colors.black,
+                                fontSize: 14,
+                                textAlign: 'left',
+                                marginLeft: 3,
+                                opacity: isEmpty(trendKpiConfig) ? 0.4 : 1
+                            }}
+                            renderDropdownIcon={isOpened => {
+                                return <IconIonicons name={'refresh'} color={'green'} size={23} />
+                            }}
+                            dropdownIconPosition={'right'}
+                            // dropdownStyle={styles.dropdown1DropdownStyle}
+                            rowStyle={{ backgroundColor: colors.white }}
+                            rowTextStyle={styles.dropdown1RowTxtStyle}
+                            // selectedRowStyle={{ backgroundColor: '#FFE4E1' }}
+                            search
+                            searchInputStyle={styles.dropdown1searchInputStyleStyle}
+                            searchPlaceHolder={languageData.KPI_TYPE}
+                            searchPlaceHolderColor={'darkgrey'}
                         />
                     </View>
                     <View style={styles.row} >
@@ -316,6 +369,7 @@ function KpiMimoScreen({ navigation, route }) {
                             searchPlaceHolderColor={'darkgrey'}
                         />
                     </View>
+
                     <View style={{ justifyContent: 'space-between', alignItems: 'center', marginVertical: 5, flexDirection: 'row' }}>
                         <CText label={''} style={{ marginHorizontal: 20, flex: 1, textAlign: 'left' }} />
                         <Button
@@ -328,7 +382,11 @@ function KpiMimoScreen({ navigation, route }) {
                     </View>
                 </View>
                 <Divider />
-                <KpiMimoChart limitLine={props.type == 1 ? true : false} chartName={props.type == 1 ? languageData.KPI_MIMO_CHART : languageData.KPI_TU_PRB_DL_CHART} />
+                <KpiMimoChart
+                    // limitLine={props.type == 1 ? true : false}
+                    chartName={props.type == 1 ? languageData.KPI_MIMO_CHART : languageData.KPI_TU_PRB_DL_CHART}
+                    target={trendKpiConfig?.value}
+                />
                 <DatePicker
                     maximumDate={toDate}
                     modal

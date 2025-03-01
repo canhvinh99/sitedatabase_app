@@ -9,6 +9,7 @@ const initState = {
     rangeX: [],
     listKpiOss: [],
     listKpiMimo: [],
+    listTrendKpiConfig: [],
     errorMessage: null
 };
 
@@ -58,6 +59,11 @@ const kpiReducer = (state = initState, { type, payload }) => {
             return {
                 ...state,
                 listKpiOss: payload
+            };
+        case TYPES.GET_LIST_TREND_KPI_CONFIG:
+            return {
+                ...state,
+                listTrendKpiConfig: payload
             };
         default:
             return state;

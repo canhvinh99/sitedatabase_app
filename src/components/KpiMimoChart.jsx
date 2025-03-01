@@ -45,10 +45,10 @@ const KpiMimoChart = (props) => {
             left: {
                 axisMaximum: 110, axisMinimum: -10, granularity: 20, drawAxisLine: true,
                 limitLines:
-                    props.limitLine ? [
+                    props?.target ? [
                         {
-                            limit: 20,
-                            label: languageData.TARGET + " 20%",
+                            limit: parseInt(props?.target),
+                            label: languageData.TARGET + " " + parseInt(props?.target) + "%",
                             lineColor: processColor('green'),
                             lineWidth: 2,
                             valueTextColor: processColor('green'),
@@ -88,6 +88,25 @@ const KpiMimoChart = (props) => {
                         valueFormatter: kpiState.rangeX ? [...kpiState.rangeX] : [1, 2, 3],
                         axisMaximum: kpiState.rangeX ? kpiState.rangeX.length : 3
                     },
+                },
+                yAxis: {
+                    left: {
+                        $set: {
+                            ...chartData.yAxis.left,
+                            limitLines: props?.target
+                                ? [
+                                    {
+                                        limit: parseInt(props?.target),
+                                        label: languageData.TARGET + parseInt(props?.target) + "%",
+                                        lineColor: processColor('green'),
+                                        lineWidth: 2,
+                                        valueTextColor: processColor('green'),
+                                        lineDashPhase: 0,
+                                    },
+                                ]
+                                : []
+                        }
+                    }
                 }
             })
         );

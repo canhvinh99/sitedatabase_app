@@ -21,7 +21,7 @@ import DatePicker from 'react-native-date-picker';
 import { FlashList } from '@shopify/flash-list';
 import SizedBox from '../components/SizedBox.jsx';
 import { getAllCell } from '../services/kpi.service.js';
-import { fetchAllCell, fetchCelLData } from '../store/actions/kpi.action.js';
+import { fetchAllCell, fetchCellData } from '../store/actions/kpi.action.js';
 import Button from '../components/Button.jsx';
 import ItemKpiOss from '../components/ItemKpiOss.jsx';
 import { useEffect } from 'react';

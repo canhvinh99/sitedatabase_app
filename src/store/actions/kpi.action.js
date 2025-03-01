@@ -1,5 +1,5 @@
 import { processColor } from 'react-native';
-import { filterCellName, getAllCell, getCellData } from '../../services/kpi.service.js';
+import { filterCellName, getAllCell, getCellData, getTrendKPIConfig } from '../../services/kpi.service.js';
 import { TYPES } from '../types.js';
 import { convertDMYHMS, generateRandomColor } from '../../utils/helper.js';
 import configureStore from '../index.js';
@@ -36,7 +36,7 @@ export const fetchAllCell = (body, getNew) => {
 };
 const COLOR_SHOW = ["#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9'];
 
-export const fetchCelLData = (body, type) => {
+export const fetchCellData = (body, type) => {
     var lstDataChart = store.getState().kpiState.kpiMimoChartData;
     return async (dispatch) => {
         try {
@@ -186,3 +186,13 @@ export const selecteCell = (index, value) => {
 };
 
 
+export const fetchTrendKPIConfig = (body) => {
+    return async (dispatch) => {
+        try {
+            // dispatch({ type: TYPES.GET_LIST_PROVINCE });
+            const lstObject = await getTrendKPIConfig(body);
+            dispatch({ type: TYPES.GET_LIST_TREND_KPI_CONFIG, payload: lstObject.data && lstObject.data.length ? lstObject.data : [] });
+        } catch (e) {
+        }
+    };
+};

@@ -258,4 +258,5 @@ export const VI = {
   REJECT_PROCESS_DATETIME:'Ngày từ chối xử lý',
   MEASURE_DATE: 'Ngày đo',
   REQUIRE_CHOISE_PROBLEM: 'Yêu cầu chọn/nhập vấn đề khi chọn nhóm vấn đề',
+  KPI_TYPE: "Loại KPI"
 };
