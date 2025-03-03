@@ -247,5 +247,6 @@ export const EN = {
   REJECT_PROCESS_DATETIME: 'Process rejection date',
   MEASURE_DATE: 'Measure date',
   REQUIRE_CHOISE_PROBLEM: 'Requires selecting/entering an issue when selecting an problem group',
-  KPI_TYPE: "KPI type"
+  KPI_TYPE: "KPI type",
+  KPI_5G_REALTIME: "KPI 5G Realtime",
 };

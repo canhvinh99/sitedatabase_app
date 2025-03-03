@@ -85,7 +85,7 @@ function HomeScreen({ navigation }) {
     { iconName: 'transmission-tower', iconType: Icons.MaterialCommunityIcons, label: languageData.STATION_HOUSE_DATA, screenName: 'StationHouseScreen' },
     { iconName: 'cellular', iconType: Icons.Ionicons, label: languageData.CELL_SECTOR_DATA, screenName: 'CellSectorScreen' },
     { iconName: 'linechart', iconType: Icons.AntDesign, label: languageData.CELL_PEAK_HOUR_KPI_MIMO, screenName: 'KpiOssScreen' },
-    { iconName: 'linechart', iconType: Icons.AntDesign, label: "HÍ", screenName: 'KpiOssScreen', hide: true }
+    { iconName: 'linechart', iconType: Icons.AntDesign, label: languageData.KPI_5G_REALTIME, screenName: 'Kpi5gScreen'}
   ];
 
   return (

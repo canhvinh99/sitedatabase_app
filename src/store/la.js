@@ -247,5 +247,6 @@ export const LA = {
   REJECT_PROCESS_DATETIME: 'Process rejection date',
   MEASURE_DATE: 'ວັນທີວັດແທກ',
   REQUIRE_CHOISE_PROBLEM: 'ຕ້ອງການເລືອກ/ໃສ່ບັນຫາໃນເວລາເລືອກກຸ່ມບັນຫາ',
-  KPI_TYPE: "ປະເພດ KPI"
+  KPI_TYPE: "ປະເພດ KPI",
+  KPI_5G_REALTIME: "KPI 5G ໃນເວລາຈິງ",
 };

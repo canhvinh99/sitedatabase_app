@@ -36,11 +36,13 @@ export const fetchAllCell = (body, getNew) => {
 };
 const COLOR_SHOW = ["#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9'];
 
-export const fetchCellData = (body, type) => {
+export const fetchCellData = (body) => {
     var lstDataChart = store.getState().kpiState.kpiMimoChartData;
     return async (dispatch) => {
         try {
             dispatch({ type: TYPES.GET_ALL_CELL_KPI });
+            console.log(body);
+            
             const { data, errorCode } = await getCellData(body);
             // console.log(data);
             var dataSets = [];
@@ -53,21 +55,11 @@ export const fetchCellData = (body, type) => {
                         var values = [];
                         for (var i = 0; i < items.length; i++) {
                             // var collectTimeLabel = items[i].collectTimeLabel;
-                            if (type == 1) {
-                                values.push({
-                                    x: 1, y: items[i].value,
-                                    collectTime: items[i].collectTime,
-                                    marker: items[i].cellName + "\n" + items[i].value + "%" + "\n" + items[i].labelTime
-                                });
-                            } else {
-                                if (items[i].tu) {
-                                    values.push({
-                                        x: 1, y: items[i].tu,
-                                        collectTime: items[i].collectTime,
-                                        marker: items[i].cellName + "\n" + items[i].tu + "%" + "\n" + items[i].labelTime
-                                    });
-                                }
-                            }
+                            values.push({
+                                x: 1, y: items[i].kpiValue,
+                                collectTime: items[i].collectTime,
+                                marker: items[i].cellName + "\n" + items[i].value + "%" + "\n" + items[i].labelTime
+                            });
 
                             if (!(dateArray.some((item) => item == items[i].collectTime))) {
                                 dateArray.push(items[i].collectTime);
@@ -127,14 +119,14 @@ export const fetchCellData = (body, type) => {
                         }
                     });
                 });
-                type == 1 && dataSets.push({
+                body.type && dataSets.push({
                     values: [{ y: 20 }, { y: 20 }],
                     label: store.getState().languageState.languageData.TARGET,
                     config: {
                         colorHex: 'green',
                         drawValues: false,
                         drawCircles: false,
-                        lineWidth: 2,
+                        lineWidth: 0,
                         drawHorizontalHighlightIndicator: false,
                         color: processColor('green'),
                     },

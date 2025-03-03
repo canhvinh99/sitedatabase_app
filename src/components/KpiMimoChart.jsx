@@ -56,7 +56,7 @@ const KpiMimoChart = (props) => {
                         },
                     ] : []
             },
-            right: { enabled: false }
+            right: { enabled: false }   
         },
         xAxis: {
             valueFormatter: ['ALo', 'Blo', 'Clo'],
@@ -97,7 +97,7 @@ const KpiMimoChart = (props) => {
                                 ? [
                                     {
                                         limit: parseInt(props?.target),
-                                        label: languageData.TARGET + parseInt(props?.target) + "%",
+                                        label: languageData.TARGET + " " + parseInt(props?.target) + "%",
                                         lineColor: processColor('green'),
                                         lineWidth: 2,
                                         valueTextColor: processColor('green'),

@@ -35,7 +35,7 @@ import moment from 'moment';
 var isDay = new Date();
 const PAGE_SIZE = 10;
 function KpiMimoScreen({ navigation, route }) {
-    console.log(moment().format('YYYY-MM-DDTHH:mm:ss'));
+    // console.log(moment().format('YYYY-MM-DDTHH:mm:ss'));
     const props = route.params;
     const dispatch = useDispatch();
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
@@ -44,21 +44,33 @@ function KpiMimoScreen({ navigation, route }) {
     const [showSearchTab, setShowSearchTab] = useState(true);
     const [fromDate, setFromDate] = useState(moment(isDay).subtract(4, 'hours').toDate());
     const [toDate, setToDate] = useState(new Date());
-    const [trendKpiConfig, setTrendKpiConfig] = useState({});
     const fromDateRef = useRef(fromDate);
     const toDateRef = useRef(toDate);
     const changedToDateRef = useRef(toDate);
     const [fromDateOpen, setFromDateOpen] = useState(false);
     const [toDateOpen, setToDateOpen] = useState(false);
-    const [pageIndex, setPageIndex] = useState(1);
     const [changedToDate, setChangedToDate] = useState(false);
     const dropdownRef = useRef({});
     const timeRef = useRef({});
+    const kpiTypeRef = useRef({});
     const [filter, setFilter] = useState();
     const [loopTime, setLoopTime] = useState(10 * 1000);
     const [loopTimeLabel, setLoopTimeLabel] = useState();
     const intervalRef = useRef(null);
     const loopTimeRef = useRef(5);
+    const initKpi = {
+        createdBy: "thienvv",
+        createdDatetime: "16/05/2023",
+        description: "Target KPI 4G MIMO (%)",
+        id: 212,
+        language: "",
+        name: "MIMO",
+        optionSetId: 37,
+        status: 1,
+        value: 20
+    };
+    const [trendKpiConfig, setTrendKpiConfig] = useState({ ...initKpi });
+
     const listFilter = [
         {
             label: languageData.TO_DAY,
@@ -116,28 +128,20 @@ function KpiMimoScreen({ navigation, route }) {
             setTimeLeft((prevTime) => prevTime == 1000 ? loopTime : prevTime - 1000);
         }, 1000);
         const interval1 = setInterval(() => {
-            onSearchPress();
+            onSearchPress(trendKpiConfig);
         }, loopTime);
         return () => {
             clearInterval(interval);
             clearInterval(interval1);
         };
     }, [loopTime]);
-
+    // trendKpiConfig?.value, fromDate, toDate
     useEffect(() => {
         fromDateRef.current = fromDate;
         toDateRef.current = toDate;
         changedToDateRef.current = changedToDate;
         loopTimeRef.current = loopTime;
     }, [fromDate, toDate, changedToDate, loopTime]);
-
-    const chartConfig = {
-        backgroundGradientFrom: '#ffffff',
-        backgroundGradientTo: '#ffffff',
-        color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-        withVerticalLabels: true, // Hiển thị yAxisLabel bên phải
-        horizontalLabelRotation: 90,
-    };
 
     useEffect(() => {
         const intervalId = setInterval(() => {
@@ -149,18 +153,18 @@ function KpiMimoScreen({ navigation, route }) {
     }, []);
 
     useEffect(() => {
-        onSearchPress();
+        onSearchPress(trendKpiConfig);
     }, [cellCode]);
-
-    const onSearchPress = () => {
-        setPageIndex(1);
+    // trendKpiConfig?.value, fromDate, toDate
+    const onSearchPress = (trendKpiConfig) => {
         var body = {
             fromDate: convertYMDHMS(fromDateRef.current),
             toDate: convertYMDHMS(toDateRef.current),
             // cellName: props.cellName ? props.cellName : '',
-            lstCellName: props.lstCellName
+            lstCellName: props.lstCellName,
+            type: !isEmpty(trendKpiConfig) ? trendKpiConfig?.value : 1
         }
-        dispatch(fetchCellData(body, props.type));
+        dispatch(fetchCellData(body));
         dispatch(fetchTrendKPIConfig({}));
     }
     return (
@@ -171,7 +175,7 @@ function KpiMimoScreen({ navigation, route }) {
             <ScrollView>
                 <TopNavigation
                     style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
-                    title={props.type == 1 ? 'KPI MIMO 4G (%)' : 'KPI TU PRB DL (%)'}
+                    title={'KPI MIMO 4G (%)'}
                     leftAction={(
                         <TouchableOpacity onPress={() => { navigation.goBack() }}>
                             <Icon name={"chevron-left"} size={30} color={colors.white} />
@@ -210,7 +214,7 @@ function KpiMimoScreen({ navigation, route }) {
                             />
                         </View>
                         <SelectDropdown
-                            ref={timeRef}
+                            ref={kpiTypeRef}
                             data={kpiState.listTrendKpiConfig}
                             onFocus={() => { }}
                             defaultValue={trendKpiConfig?.name}
@@ -239,7 +243,11 @@ function KpiMimoScreen({ navigation, route }) {
                                 opacity: isEmpty(trendKpiConfig) ? 0.4 : 1
                             }}
                             renderDropdownIcon={isOpened => {
-                                return <IconIonicons name={'refresh'} color={'green'} size={23} />
+                                return <TouchableOpacity onPress={() => {
+                                    kpiTypeRef.current.reset(), setTrendKpiConfig({ ...initKpi })
+                                }}>
+                                    <IconIonicons name={'refresh'} color={'green'} size={23} />
+                                </TouchableOpacity>
                             }}
                             dropdownIconPosition={'right'}
                             // dropdownStyle={styles.dropdown1DropdownStyle}
@@ -375,7 +383,7 @@ function KpiMimoScreen({ navigation, route }) {
                         <Button
                             label={languageData.SEARCH}
                             style={{ width: sizes.width / 2.5, height: sizes.height / 20 }}
-                            onPress={() => { onSearchPress() }}
+                            onPress={() => { onSearchPress(trendKpiConfig) }}
                             loading={kpiState.loading}
                         />
                         <CText label={""} style={{ marginHorizontal: 20, flex: 1, textAlign: 'right' }} />
@@ -384,7 +392,7 @@ function KpiMimoScreen({ navigation, route }) {
                 <Divider />
                 <KpiMimoChart
                     // limitLine={props.type == 1 ? true : false}
-                    chartName={props.type == 1 ? languageData.KPI_MIMO_CHART : languageData.KPI_TU_PRB_DL_CHART}
+                    chartName={languageData.KPI_MIMO_CHART}
                     target={trendKpiConfig?.value}
                 />
                 <DatePicker
