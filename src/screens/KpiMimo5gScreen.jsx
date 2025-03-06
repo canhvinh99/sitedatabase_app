@@ -161,10 +161,9 @@ function KpiMimo5gScreen({ navigation, route }) {
             fromDate: convertYMDHMS(fromDateRef.current),
             toDate: convertYMDHMS(toDateRef.current),
             // cellName: props.cellName ? props.cellName : '',
-            lstCellName: props.lstCellName,
-            type: !isEmpty(trendKpiConfig) ? trendKpiConfig?.value : 1
+            lstCellName: props.lstCellName
         }
-        dispatch(fetchCellData(body));
+        dispatch(fetchCellData(body, !isEmpty(trendKpiConfig) ? trendKpiConfig?.name : 'MIMO'));
         dispatch(fetchTrendKPIConfig({}));
     }
     return (

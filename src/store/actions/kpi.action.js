@@ -36,13 +36,11 @@ export const fetchAllCell = (body, getNew) => {
 };
 const COLOR_SHOW = ["#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9'];
 
-export const fetchCellData = (body) => {
+export const fetchCellData = (body, kpiType) => {
     var lstDataChart = store.getState().kpiState.kpiMimoChartData;
     return async (dispatch) => {
         try {
             dispatch({ type: TYPES.GET_ALL_CELL_KPI });
-            console.log(body);
-            
             const { data, errorCode } = await getCellData(body);
             // console.log(data);
             var dataSets = [];
@@ -55,17 +53,95 @@ export const fetchCellData = (body) => {
                         var values = [];
                         for (var i = 0; i < items.length; i++) {
                             // var collectTimeLabel = items[i].collectTimeLabel;
-                            values.push({
-                                x: 1, y: items[i].kpiValue,
-                                collectTime: items[i].collectTime,
-                                marker: items[i].cellName + "\n" + items[i].value + "%" + "\n" + items[i].labelTime
-                            });
+                            // if (type == 1) {
+                            //     values.push({
+                            //         x: 1, y: items[i].value,
+                            //         collectTime: items[i].collectTime,
+                            //         marker: items[i].cellName + "\n" + items[i].value + "%" + "\n" + items[i].labelTime
+                            //     });
+                            // } else {
+                            //     if (items[i].tu) {
+                            //         values.push({
+                            //             x: 1, y: items[i].tu,
+                            //             collectTime: items[i].collectTime,
+                            //             marker: items[i].cellName + "\n" + items[i].tu + "%" + "\n" + items[i].labelTime
+                            //         });
+                            //     }
+                            // }
+
+                            switch (String(kpiType || "").trim().toLowerCase()) {
+                                case 'mimo':
+                                    if (items[i].value) {
+                                        values.push({
+                                            x: 1, y: items[i].value,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].value + "%" + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'tu prb dl':
+                                    if (items[i].tu) {
+                                        values.push({
+                                            x: 1, y: items[i].tu,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].tu + "%" + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'thrput dl':
+                                    if (items[i].thrputDl) {
+                                        values.push({
+                                            x: 1, y: items[i].thrputDl,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].thrputDl + "%" + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'rtwp':
+                                    if (items[i].rtwp) {
+                                        values.push({
+                                            x: 1, y: items[i].rtwp,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].rtwp + "%" + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'eps cssr':
+                                    if (items[i].epsCssr) {
+                                        values.push({
+                                            x: 1, y: items[i].epsCssr,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].epsCssr + "%" + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'eps cdr':
+                                    if (items[i].epsCdr) {
+                                        values.push({
+                                            x: 1, y: items[i].epsCdr,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].epsCdr + "%" + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'csfb cssr':
+                                    if (items[i].csfbCssr) {
+                                        values.push({
+                                            x: 1, y: items[i].csfbCssr,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].csfbCssr + "%" + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                            }
+
 
                             if (!(dateArray.some((item) => item == items[i].collectTime))) {
                                 dateArray.push(items[i].collectTime);
                             }
 
                         }
+
                         values.sort((a, b) => new Date(a.collectTime) - new Date(b.collectTime));
                         values.forEach((item, index) => {
                             item.x = index + 1;
@@ -104,11 +180,23 @@ export const fetchCellData = (body) => {
                         });
                     }
                 }
+                const { maxY, minY } = dataSets.reduce(
+                    (acc, dataSet) => {
+                        dataSet.values.forEach(item => {
+                            acc.maxY = Math.max(acc.maxY, item.y);
+                            acc.minY = Math.min(acc.minY, item.y);
+                        });
+                        return acc;
+                    },
+                    { maxY: -Infinity, minY: Infinity }
+                );
                 dateArray.push(data.toDateRoot);
                 dateArray.sort((a, b) => new Date(a) - new Date(b));
 
                 const lstDate = dateArray.map(item => convertDMYHMS(item));
                 dataSets.forEach((dataSet) => {
+                    dataSet.maxY = maxY;
+                    dataSet.minY = minY;
                     // Duyệt qua mỗi phần tử trong dataSet
                     dataSet.values.forEach((dataPoint) => {
                         // Tìm vị trí của mốc thời gian tương ứng trong dateArray
@@ -131,6 +219,7 @@ export const fetchCellData = (body) => {
                         color: processColor('green'),
                     },
                 },);
+
                 if (Array.isArray(dataSets)) {
                     dispatch({ type: TYPES.GET_KPI_MIMO_CHART_SUCCESS, payload: { dataSets, dateArray: lstDate } });
                 }

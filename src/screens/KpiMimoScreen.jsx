@@ -134,7 +134,7 @@ function KpiMimoScreen({ navigation, route }) {
             clearInterval(interval);
             clearInterval(interval1);
         };
-    }, [loopTime]);
+    }, [loopTime, trendKpiConfig]);
     // trendKpiConfig?.value, fromDate, toDate
     useEffect(() => {
         fromDateRef.current = fromDate;
@@ -154,7 +154,7 @@ function KpiMimoScreen({ navigation, route }) {
 
     useEffect(() => {
         onSearchPress(trendKpiConfig);
-    }, [cellCode]);
+    }, [cellCode, trendKpiConfig]);
     // trendKpiConfig?.value, fromDate, toDate
     const onSearchPress = (trendKpiConfig) => {
         var body = {
@@ -162,11 +162,11 @@ function KpiMimoScreen({ navigation, route }) {
             toDate: convertYMDHMS(toDateRef.current),
             // cellName: props.cellName ? props.cellName : '',
             lstCellName: props.lstCellName,
-            type: !isEmpty(trendKpiConfig) ? trendKpiConfig?.value : 1
         }
-        dispatch(fetchCellData(body));
+        dispatch(fetchCellData(body, !isEmpty(trendKpiConfig) ? trendKpiConfig?.name : 'MIMO'));
         dispatch(fetchTrendKPIConfig({}));
     }
+    
     return (
         <Container style={{
             flex: 1,
