@@ -59,15 +59,14 @@ function KpiMimoScreen({ navigation, route }) {
     const intervalRef = useRef(null);
     const loopTimeRef = useRef(5);
     const initKpi = {
-        createdBy: "thienvv",
-        createdDatetime: "16/05/2023",
-        description: "Target KPI 4G MIMO (%)",
-        id: 212,
-        language: "",
+        id: 1,
         name: "MIMO",
-        optionSetId: 37,
-        status: 1,
-        value: 20
+        minValue: 0,
+        maxValue: 100,
+        target: 20.0,
+        unit: "%",
+        reportName: "KPI MIMO 4G (%)",
+        typeStr: "4G"
     };
     const [trendKpiConfig, setTrendKpiConfig] = useState({ ...initKpi });
 
@@ -164,9 +163,9 @@ function KpiMimoScreen({ navigation, route }) {
             lstCellName: props.lstCellName,
         }
         dispatch(fetchCellData(body, !isEmpty(trendKpiConfig) ? trendKpiConfig?.name : 'MIMO'));
-        dispatch(fetchTrendKPIConfig({}));
+        dispatch(fetchTrendKPIConfig({ type: 1 })); //4g
     }
-    
+
     return (
         <Container style={{
             flex: 1,

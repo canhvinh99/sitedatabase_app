@@ -11,7 +11,7 @@ import { generateRandomColor } from '../utils/helper.js';
 import { useRef } from 'react';
 import CheckBox from '@react-native-community/checkbox';
 import { TYPES } from '../store/types.js';
-import { selecteCell } from '../store/actions/kpi.action.js';
+import { selecteCell5g } from '../store/actions/kpi.5g.action.js';
 var isDay = new Date();
 const ItemKpi5g = ({
     item, index, setLstCellName, lstCellName
@@ -54,7 +54,7 @@ const ItemKpi5g = ({
                             value={item.selected}
                             onValueChange={(value) => {
                                 // setCheckBox(value);
-                                dispatch(selecteCell(index, value));
+                                dispatch(selecteCell5g(index, value));
                                 // setCheckBox(value);
                             }}
                             boxType='square'
@@ -86,7 +86,7 @@ const ItemKpi5g = ({
                                 <CText label={"Intra-SgNB PSCell Change SR (%): "} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={typeof item.value != "undefined" ? item.value.toString() : null} size={14} type={'bold'} />
+                                <CText label={typeof item.intraSgnbChangeSr != "undefined" ? item.intraSgnbChangeSr.toString() : null} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -94,7 +94,7 @@ const ItemKpi5g = ({
                                 <CText label={"Inter-SgNB PSCell Change SR (%):"} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={typeof item.value != "undefined" ? item.value.toString() : null} size={14} type={'bold'} />
+                                <CText label={typeof item.interSgnbChangeSr != "undefined" ? item.interSgnbChangeSr.toString() : null} size={14} type={'bold'} />
                             </View>
                         </View>
                     </View>
@@ -113,9 +113,9 @@ const ItemKpi5g = ({
                                 <CText label={"Result MIMO: "} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.result > item.value ? languageData.NOT_PASS : languageData.PASS}
+                                <CText label={item.result > item.dlRank1 ? languageData.NOT_PASS : languageData.PASS}
                                     size={14} type={'bold'}
-                                    color={item.result > item.value ? "red" : "green"} />
+                                    color={item.result > item.dlRank1 ? "red" : "green"} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -184,7 +184,7 @@ const ItemKpi5g = ({
                                     <CText label={"ENDC SSR (%)"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.epsCssr != undefined ? item.epsCssr.toString() : null} size={14} type={'bold'} />
+                                    <CText label={item.snAdditionSr != undefined ? item.snAdditionSr.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
@@ -192,7 +192,7 @@ const ItemKpi5g = ({
                                     <CText label={"ENDC CDR (%)"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.epsCdr != undefined ? item.epsCdr.toString() : null} size={14} type={'bold'} />
+                                    <CText label={item.snDropRate != undefined ? item.snDropRate.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                         </View>
@@ -202,7 +202,7 @@ const ItemKpi5g = ({
                                     <CText label={"MIMO DL RANK1 TB ratio(%)"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.csfbCssr != undefined ? item.csfbCssr.toString() : null} size={14} type={'bold'} />
+                                    <CText label={item.dlRank1 != undefined ? item.dlRank1.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
@@ -210,7 +210,7 @@ const ItemKpi5g = ({
                                     <CText label={"MIMO DL RANK2 TB ratio(%)"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.rrcCongestion != undefined ? item.rrcCongestion.toString() : null} size={14} type={'bold'} />
+                                    <CText label={item.dlRank2 != undefined ? item.dlRank2.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
@@ -218,7 +218,7 @@ const ItemKpi5g = ({
                                     <CText label={"MIMO DL RANK3 TB ratio(%)"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.erabCongestion != undefined ? item.erabCongestion.toString() : null} size={14} type={'bold'} />
+                                    <CText label={item.dlRank3 != undefined ? item.dlRank3.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
@@ -226,7 +226,7 @@ const ItemKpi5g = ({
                                     <CText label={"MIMO DL RANK4 TB ratio(%)"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.rtwp != undefined ? item.rtwp.toString() : null} size={14} type={'bold'} />
+                                    <CText label={item.dlRank4 != undefined ? item.dlRank4.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                         </View>

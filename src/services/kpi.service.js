@@ -22,6 +22,16 @@ export function getConfigCell(body) {
 } 
 
 export function getTrendKPIConfig(body) {
-    var functionName =  "getTrendKPIConfig";
+    var functionName =  "get-trend-kpi-config";
     return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName});
   }
+
+  export function getAllCell5g(body) {
+    var functionName = "get-all-cell-5g";
+    return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName });
+}
+
+export function getCellData5g(body) {
+    var functionName = "get-cell-data-5g";
+    return apiClient.post(API_CONFIG.REDIRECT_FUN, { ...body, functionName });
+}

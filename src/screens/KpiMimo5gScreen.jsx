@@ -1,36 +1,29 @@
-import React, { useState } from 'react';
-import {
-    View,
-    StyleSheet,
-    TouchableOpacity,
-    Text, ScrollView
-} from 'react-native';
-import { colors, fonts, sizes } from '../constants/theme.js';
-import CText from '../components/Text.jsx';
-import Container from '../components/Container.jsx';
-import TopNavigation from '../components/TopNavigation.jsx';
-import TopNavigationIcon from '../components/TopNavigationIcon.jsx';
-import Divider from '../components/Divider.jsx';
-import { convert, convertDMYHMS, convertYMDHMS, formatMiniTime, isEmpty } from '../utils/helper.js';
-import { useSelector, useDispatch } from 'react-redux';
-import Combobox from '../components/Combobox.jsx';
-import Icon from 'react-native-vector-icons/Feather';
-import IconIonicons from 'react-native-vector-icons/Ionicons';
-import IconFontAwesome from 'react-native-vector-icons/FontAwesome';
-import DatePicker from 'react-native-date-picker';
-import { FlashList } from '@shopify/flash-list';
-import SizedBox from '../components/SizedBox.jsx';
-import { getAllCell } from '../services/kpi.service.js';
-import { fetchAllCell, fetchCellData, fetchTrendKPIConfig } from '../store/actions/kpi.action.js';
-import Button from '../components/Button.jsx';
-import ItemKpiOss from '../components/ItemKpiOss.jsx';
-import { useEffect } from 'react';
-import { Dimensions } from 'react-native';
-import KpiMimoChart from '../components/KpiMimoChart.jsx';
-import { useRef } from 'react';
-import SelectDropdown from 'react-native-select-dropdown';
-import { TYPES } from '../store/types.js';
 import moment from 'moment';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View
+} from 'react-native';
+import DatePicker from 'react-native-date-picker';
+import SelectDropdown from 'react-native-select-dropdown';
+import Icon from 'react-native-vector-icons/Feather';
+import IconFontAwesome from 'react-native-vector-icons/FontAwesome';
+import IconIonicons from 'react-native-vector-icons/Ionicons';
+import { useDispatch, useSelector } from 'react-redux';
+import Button from '../components/Button.jsx';
+import Combobox from '../components/Combobox.jsx';
+import Container from '../components/Container.jsx';
+import Divider from '../components/Divider.jsx';
+import KpiMimo5GChart from '../components/KpiMimo5GChart.jsx';
+import CText from '../components/Text.jsx';
+import TopNavigation from '../components/TopNavigation.jsx';
+import { colors, fonts, sizes } from '../constants/theme.js';
+import { convertDMYHMS, convertYMDHMS, isEmpty } from '../utils/helper.js';
+import { fetchCellData5g } from '../store/actions/kpi.5g.action.js';
+import { fetchTrendKPIConfig } from '../store/actions/kpi.action.js';
 
 var isDay = new Date();
 const PAGE_SIZE = 10;
@@ -59,15 +52,14 @@ function KpiMimo5gScreen({ navigation, route }) {
     const intervalRef = useRef(null);
     const loopTimeRef = useRef(5);
     const initKpi = {
-        createdBy: "thienvv",
-        createdDatetime: "16/05/2023",
-        description: "Target KPI 4G MIMO (%)",
-        id: 212,
-        language: "",
-        name: "MIMO",
-        optionSetId: 37,
-        status: 1,
-        value: 20
+        id: 8,
+        name: "ENDC SSR",
+        minValue: 0,
+        maxValue: 100,
+        target: 95.0,
+        unit: "%",
+        reportName: "KPI ENDC SSR (%)",
+        typeStr: "5G"
     };
     const [trendKpiConfig, setTrendKpiConfig] = useState({ ...initKpi });
 
@@ -134,7 +126,7 @@ function KpiMimo5gScreen({ navigation, route }) {
             clearInterval(interval);
             clearInterval(interval1);
         };
-    }, [loopTime]);
+    }, [loopTime, trendKpiConfig]);
     // trendKpiConfig?.value, fromDate, toDate
     useEffect(() => {
         fromDateRef.current = fromDate;
@@ -154,7 +146,7 @@ function KpiMimo5gScreen({ navigation, route }) {
 
     useEffect(() => {
         onSearchPress(trendKpiConfig);
-    }, [cellCode]);
+    }, [cellCode, trendKpiConfig]);
     // trendKpiConfig?.value, fromDate, toDate
     const onSearchPress = (trendKpiConfig) => {
         var body = {
@@ -163,8 +155,8 @@ function KpiMimo5gScreen({ navigation, route }) {
             // cellName: props.cellName ? props.cellName : '',
             lstCellName: props.lstCellName
         }
-        dispatch(fetchCellData(body, !isEmpty(trendKpiConfig) ? trendKpiConfig?.name : 'MIMO'));
-        dispatch(fetchTrendKPIConfig({}));
+        dispatch(fetchCellData5g(body, !isEmpty(trendKpiConfig) ? trendKpiConfig?.name : 'ENDC SSR'));
+        dispatch(fetchTrendKPIConfig({ type: 2 })); //type =2 : 5g
     }
     return (
         <Container style={{
@@ -389,7 +381,7 @@ function KpiMimo5gScreen({ navigation, route }) {
                     </View>
                 </View>
                 <Divider />
-                <KpiMimoChart
+                <KpiMimo5GChart
                     // limitLine={props.type == 1 ? true : false}
                     chartName={languageData.KPI_MIMO_CHART}
                     target={trendKpiConfig?.value}
