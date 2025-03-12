@@ -52,13 +52,13 @@ function KpiMimo5gScreen({ navigation, route }) {
     const intervalRef = useRef(null);
     const loopTimeRef = useRef(5);
     const initKpi = {
-        id: 8,
-        name: "ENDC SSR",
+        id: 11,
+        name: "MIMO DL Rank1",
         minValue: 0,
         maxValue: 100,
-        target: 95.0,
+        target: 80.0,
         unit: "%",
-        reportName: "KPI ENDC SSR (%)",
+        reportName: "KPI MIMO DL Rank1 (%)",
         typeStr: "5G"
     };
     const [trendKpiConfig, setTrendKpiConfig] = useState({ ...initKpi });
@@ -384,7 +384,7 @@ function KpiMimo5gScreen({ navigation, route }) {
                 <KpiMimo5GChart
                     // limitLine={props.type == 1 ? true : false}
                     chartName={languageData.KPI_MIMO_CHART}
-                    target={trendKpiConfig?.value}
+                    target={trendKpiConfig?.target}
                 />
                 <DatePicker
                     maximumDate={toDate}

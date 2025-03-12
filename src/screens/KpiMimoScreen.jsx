@@ -392,7 +392,7 @@ function KpiMimoScreen({ navigation, route }) {
                 <KpiMimoChart
                     // limitLine={props.type == 1 ? true : false}
                     chartName={languageData.KPI_MIMO_CHART}
-                    target={trendKpiConfig?.value}
+                    target={trendKpiConfig?.target}
                 />
                 <DatePicker
                     maximumDate={toDate}
