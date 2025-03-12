@@ -94,8 +94,8 @@ const KpiMimo5GChart = (props) => {
                     left: {
                         $set: {
                             ...chartData.yAxis.left,
-                            axisMaximum: kpiState.kpiMimo5gChartData[0]?.maxY + 5 || 110, 
-                            axisMinimum: kpiState.kpiMimo5gChartData[0]?.minY - 5 || 0,
+                            axisMaximum: kpiState.kpiMimo5gChartData[0]?.maxY > props?.target ? kpiState.kpiMimo5gChartData[0]?.maxY + 5 : props?.target + 5, 
+                            axisMinimum: kpiState.kpiMimo5gChartData[0]?.minY < props?.target ? kpiState.kpiMimo5gChartData[0]?.minY - 5 : props?.target - 5, 
                             limitLines: props?.target
                                 ? [
                                     {

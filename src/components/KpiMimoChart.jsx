@@ -94,8 +94,8 @@ const KpiMimoChart = (props) => {
                     left: {
                         $set: {
                             ...chartData.yAxis.left,
-                            axisMaximum: kpiState.kpiMimoChartData[0]?.maxY + 5 || 110, 
-                            axisMinimum: kpiState.kpiMimoChartData[0]?.minY - 5 || 0,
+                            axisMaximum: kpiState.kpiMimoChartData[0]?.maxY > props?.target ? kpiState.kpiMimoChartData[0]?.maxY + 5 : props?.target + 5, 
+                            axisMinimum: kpiState.kpiMimoChartData[0]?.minY < props?.target ? kpiState.kpiMimoChartData[0]?.minY - 5 : props?.target - 5, 
                             limitLines: props?.target
                                 ? [
                                     {
