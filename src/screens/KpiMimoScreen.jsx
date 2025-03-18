@@ -68,7 +68,7 @@ function KpiMimoScreen({ navigation, route }) {
         reportName: "KPI MIMO 4G (%)",
         typeStr: "4G"
     };
-    const [trendKpiConfig, setTrendKpiConfig] = useState({ ...initKpi });
+    const [trendKpiConfig, setTrendKpiConfig] = useState(kpiState.listTrendKpiConfig?.find(item => item?.name?.toLowerCase() == "mimo".toLowerCase()) || {});
 
     const listFilter = [
         {
@@ -243,7 +243,7 @@ function KpiMimoScreen({ navigation, route }) {
                             }}
                             renderDropdownIcon={isOpened => {
                                 return <TouchableOpacity onPress={() => {
-                                    kpiTypeRef.current.reset(), setTrendKpiConfig({ ...initKpi })
+                                    kpiTypeRef.current.reset(), setTrendKpiConfig(kpiState.listTrendKpiConfig?.find(item => item?.name?.toLowerCase() == "mimo") || {})
                                 }}>
                                     <IconIonicons name={'refresh'} color={'green'} size={23} />
                                 </TouchableOpacity>

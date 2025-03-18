@@ -56,7 +56,7 @@ const KpiMimo5GChart = (props) => {
                         },
                     ] : []
             },
-            right: { enabled: false }   
+            right: { enabled: false }
         },
         xAxis: {
             valueFormatter: ['ALo', 'Blo', 'Clo'],
@@ -73,7 +73,7 @@ const KpiMimo5GChart = (props) => {
             drawAxisLine: true,
         },
     });
-    
+
     useEffect(() => {
         const size = 80;
         setChartData(
@@ -94,8 +94,8 @@ const KpiMimo5GChart = (props) => {
                     left: {
                         $set: {
                             ...chartData.yAxis.left,
-                            axisMaximum: kpiState.kpiMimo5gChartData[0]?.maxY > props?.target ? kpiState.kpiMimo5gChartData[0]?.maxY + 5 : props?.target + 5, 
-                            axisMinimum: kpiState.kpiMimo5gChartData[0]?.minY < props?.target ? kpiState.kpiMimo5gChartData[0]?.minY - 5 : props?.target - 5, 
+                            axisMaximum: (kpiState.kpiMimo5gChartData[0]?.maxY ?? 0) > (props?.target ?? 0) ? (kpiState.kpiMimo5gChartData[0]?.maxY ?? 0) + 5 : (props?.target ?? 0) + 5,
+                            axisMinimum: (kpiState.kpiMimo5gChartData[0]?.minY ?? 0) < (props?.target ?? 0) ? (kpiState.kpiMimo5gChartData[0]?.minY ?? 0) - 5 : (props?.target ?? 0) - 5,
                             limitLines: props?.target
                                 ? [
                                     {

@@ -37,6 +37,8 @@ export const fetchAllCell5g = (body, getNew) => {
 const COLOR_SHOW = ["#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9'];
 
 export const fetchCellData5g = (body, kpiType) => {
+    console.log(kpiType);
+    
     var lstDataChart = store.getState().kpiState.kpiMimo5gChartData;
     return async (dispatch) => {
         try {

@@ -61,8 +61,9 @@ function KpiMimo5gScreen({ navigation, route }) {
         reportName: "KPI MIMO DL Rank1 (%)",
         typeStr: "5G"
     };
-    const [trendKpiConfig, setTrendKpiConfig] = useState({ ...initKpi });
-
+    const [trendKpiConfig, setTrendKpiConfig] = useState(kpiState.listTrendKpiConfig?.find(item => item?.name?.toLowerCase() == "MIMO DL Rank1".toLowerCase()));
+    // console.log(kpiState.listTrendKpiConfig?.find(item => item?.name?.toLowerCase() == "MIMO DL Rank1".toLowerCase()));
+    
     const listFilter = [
         {
             label: languageData.TO_DAY,
@@ -155,7 +156,7 @@ function KpiMimo5gScreen({ navigation, route }) {
             // cellName: props.cellName ? props.cellName : '',
             lstCellName: props.lstCellName
         }
-        dispatch(fetchCellData5g(body, !isEmpty(trendKpiConfig) ? trendKpiConfig?.name : 'ENDC SSR'));
+        dispatch(fetchCellData5g(body, !isEmpty(trendKpiConfig) ? trendKpiConfig?.name : 'MIMO DL Rank1'));
         dispatch(fetchTrendKPIConfig({ type: 2 })); //type =2 : 5g
     }
     return (
@@ -235,7 +236,7 @@ function KpiMimo5gScreen({ navigation, route }) {
                             }}
                             renderDropdownIcon={isOpened => {
                                 return <TouchableOpacity onPress={() => {
-                                    kpiTypeRef.current.reset(), setTrendKpiConfig({ ...initKpi })
+                                    kpiTypeRef.current.reset(), setTrendKpiConfig(kpiState.listTrendKpiConfig?.find(item => item?.name?.toLowerCase() == "mimo dl rank1") || {})
                                 }}>
                                     <IconIonicons name={'refresh'} color={'green'} size={23} />
                                 </TouchableOpacity>

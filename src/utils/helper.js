@@ -291,6 +291,9 @@ export const mappingValueLanguage = (item, langCode) => {
 };
 
 export function isEmpty(obj) {
-  return Object.keys(obj).length === 0;
+  console.log(obj);
+  
+  return obj && typeof obj === "object" && !Array.isArray(obj)
+    ? Object.keys(obj).length === 0
+    : true;
 }
-
