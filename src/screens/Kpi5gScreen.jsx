@@ -23,7 +23,7 @@ import DatePicker from 'react-native-date-picker';
 import { FlashList } from '@shopify/flash-list';
 import SizedBox from '../components/SizedBox.jsx';
 import { getAllCell, getConfigCell } from '../services/kpi.service.js';
-import { fetchAllCell, fetchFilterCellName } from '../store/actions/kpi.action.js';
+import { fetchAllCell, fetchFilterCellName, fetchTrendKPIConfig } from '../store/actions/kpi.action.js';
 import Button from '../components/Button.jsx';
 import ItemKpiOss from '../components/ItemKpiOss.jsx';
 import { useEffect } from 'react';
@@ -34,6 +34,7 @@ import { Toast } from 'react-native-toast-message/lib/src/Toast.js';
 import Input from '../components/Input.jsx';
 import { TYPES } from '../store/types.js';
 import ItemKpi5g from '../components/ItemKpi5g.jsx';
+import { fetchAllCell5g } from '../store/actions/kpi.5g.action.js';
 
 var isDay = new Date();
 const PAGE_SIZE = 40;
@@ -62,6 +63,7 @@ function Kpi5gScreen({ navigation }) {
     useEffect(() => {
         onSearchPress();
         dispatch(fetchFilterCellName({}));
+        dispatch(fetchTrendKPIConfig({ type: 2 })); //type =2 : 5g
     }, [filter, pageSize]);
     useEffect(() => {
         setCbxCellName(kpiState.listFilterCellName);
@@ -86,12 +88,12 @@ function Kpi5gScreen({ navigation }) {
             cellId: cellId ? cellId : null
         }
         console.log(body);
-        dispatch(fetchAllCell(body));
+        dispatch(fetchAllCell5g(body));
     }
 
     const onViewMulCell = (value) => {
         try {
-            const selectedCellNames = kpiState.listKpiOss
+            const selectedCellNames = kpiState.listKpi5G
                 .filter((item) => item.selected)
                 .map((item) => item.cellName);
             if (selectedCellNames.length) {
@@ -112,56 +114,56 @@ function Kpi5gScreen({ navigation }) {
         }
     }
 
-    const onGetConfigCellPress = async () => {
-        try {
-            setSpin(true);
-            const selectedCellNames = kpiState.listKpiOss
-                .filter((item) => item.selected)
-                .map((item) => item.cellName);
-            if (selectedCellNames.length) {
-                const rs = await getConfigCell({ lstCellName: selectedCellNames });
-                if (rs.errorCode == 0) {
-                    navigation.navigate('CellConfigInfoScreen', { lstConfigCell: rs.data })
-                } else {
-                    Toast.show({
-                        type: 'error',
-                        text1: languageData.NOTIFICATION,
-                        text2: rs.description,
-                        autoHide: true,
-                        visibilityTime: 2000
-                    });
-                }
-            } else {
-                Toast.show({
-                    type: 'error',
-                    text1: languageData.NOTIFICATION,
-                    text2: languageData.REQ_SELECT_CELL,
-                    autoHide: true,
-                    visibilityTime: 2000
-                });
-            }
-            setSpin(false);
-        }
-        catch (e) {
-            setSpin(false);
-            Toast.show({
-                type: 'error',
-                text1: languageData.NOTIFICATION,
-                text2: languageData.SYSTEM_ERROR,
-                autoHide: true,
-                visibilityTime: 2000
-            });
-            throw e;
-        }
-    }
+    // const onGetConfigCellPress = async () => {
+    //     try {
+    //         setSpin(true);
+    //         const selectedCellNames = kpiState.listKpi5G
+    //             .filter((item) => item.selected)
+    //             .map((item) => item.cellName);
+    //         if (selectedCellNames.length) {
+    //             const rs = await getConfigCell({ lstCellName: selectedCellNames });
+    //             if (rs.errorCode == 0) {
+    //                 navigation.navigate('CellConfigInfoScreen', { lstConfigCell: rs.data })
+    //             } else {
+    //                 Toast.show({
+    //                     type: 'error',
+    //                     text1: languageData.NOTIFICATION,
+    //                     text2: rs.description,
+    //                     autoHide: true,
+    //                     visibilityTime: 2000
+    //                 });
+    //             }
+    //         } else {
+    //             Toast.show({
+    //                 type: 'error',
+    //                 text1: languageData.NOTIFICATION,
+    //                 text2: languageData.REQ_SELECT_CELL,
+    //                 autoHide: true,
+    //                 visibilityTime: 2000
+    //             });
+    //         }
+    //         setSpin(false);
+    //     }
+    //     catch (e) {
+    //         setSpin(false);
+    //         Toast.show({
+    //             type: 'error',
+    //             text1: languageData.NOTIFICATION,
+    //             text2: languageData.SYSTEM_ERROR,
+    //             autoHide: true,
+    //             visibilityTime: 2000
+    //         });
+    //         throw e;
+    //     }
+    // }
     const selectAllPress = () => {
         try {
             if (!checkAll) {
-                const lstSelectAll = kpiState.listKpiOss.map((item) => ({ ...item, selected: true }));
-                dispatch({ type: TYPES.GET_ALL_CELL_KPI_SUCCESS, payload: lstSelectAll });
+                const lstSelectAll = kpiState.listKpi5G.map((item) => ({ ...item, selected: true }));
+                dispatch({ type: TYPES.GET_ALL_CELL_KPI_5G_SUCCESS, payload: lstSelectAll });
             } else {
-                const lstSelectAll = kpiState.listKpiOss.map((item) => ({ ...item, selected: false }));
-                dispatch({ type: TYPES.GET_ALL_CELL_KPI_SUCCESS, payload: lstSelectAll });
+                const lstSelectAll = kpiState.listKpi5G.map((item) => ({ ...item, selected: false }));
+                dispatch({ type: TYPES.GET_ALL_CELL_KPI_5G_SUCCESS, payload: lstSelectAll });
             }
             setCheckAll(!checkAll);
         }
@@ -340,7 +342,7 @@ function Kpi5gScreen({ navigation }) {
             </View>
 
             <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }} onPress={() => setShowSearchTab(!showSearchTab)}>
-                <CText numberOfLines={4} size={10} type={'bold'} style={{ marginHorizontal: 20, flex: 1, textAlign: 'left' }}>{languageData.SEARCH_RESULT + " (" + kpiState.listKpiOss.length + ')'}</CText>
+                <CText numberOfLines={4} size={10} type={'bold'} style={{ marginHorizontal: 20, flex: 1, textAlign: 'left' }}>{languageData.SEARCH_RESULT + " (" + kpiState.listKpi5G.length + ')'}</CText>
                 {
                     showSearchTab
                         ? <Icon name={"chevron-down"} size={28} color={colors.black} />
@@ -356,7 +358,7 @@ function Kpi5gScreen({ navigation }) {
             {/* <Divider /> */}
             <FlashList
                 estimatedItemSize={100}
-                data={kpiState.listKpiOss}
+                data={kpiState.listKpi5G}
                 renderItem={({ item, index }) => {
                     return (
                         <ItemKpi5g item={item} index={index} setLstCellName={setLstCellName} lstCellName={lstCellName} />
@@ -365,7 +367,7 @@ function Kpi5gScreen({ navigation }) {
                 keyExtractor={(item) => item.cellName}
                 onEndReachedThreshold={0.6}
                 onEndReached={() => {
-                    if (kpiState.listKpiOss.length > 0 && kpiState.listKpiOss.length >= pageSize) {
+                    if (kpiState.listKpi5G.length > 0 && kpiState.listKpi5G.length >= pageSize) {
                         setPageSize(prev => prev + PAGE_SIZE);
                     }
                 }}
@@ -402,13 +404,13 @@ function Kpi5gScreen({ navigation }) {
                         // loading={kpiState.loading}
                         sizeText={10}
                     />
-                    <Button
+                    {/* <Button
                         label={"Config Cell"}
                         style={{ width: sizes.width / 2.555, height: sizes.height / 18, marginHorizontal: 7 }}
                         onPress={() => { onGetConfigCellPress() }}
                         // loading={kpiState.loading}
                         sizeText={10}
-                    />
+                    /> */}
                 </View>
             </View>
             <DatePicker

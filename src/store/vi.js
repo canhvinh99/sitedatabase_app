@@ -215,7 +215,7 @@ export const VI = {
   TO_DAY: "Hôm nay",
   ONE_DAY_AGO: "1 ngày trước",
   THREE_DAYS_AGO: "3 ngày trước",
-  SEVEN_DAYS_AGO: "1 ngày trước",
+  SEVEN_DAYS_AGO: "7 ngày trước",
   TEN_SECONDS: "10 giây",
   THIRTY_SECONDS: "30 giây",
   ONE_MIN: "1 phút",

@@ -59,17 +59,16 @@ function KpiMimoScreen({ navigation, route }) {
     const intervalRef = useRef(null);
     const loopTimeRef = useRef(5);
     const initKpi = {
-        createdBy: "thienvv",
-        createdDatetime: "16/05/2023",
-        description: "Target KPI 4G MIMO (%)",
-        id: 212,
-        language: "",
+        id: 1,
         name: "MIMO",
-        optionSetId: 37,
-        status: 1,
-        value: 20
+        minValue: 0,
+        maxValue: 100,
+        target: 20.0,
+        unit: "%",
+        reportName: "KPI MIMO 4G (%)",
+        typeStr: "4G"
     };
-    const [trendKpiConfig, setTrendKpiConfig] = useState({ ...initKpi });
+    const [trendKpiConfig, setTrendKpiConfig] = useState(kpiState.listTrendKpiConfig?.find(item => item?.name?.toLowerCase() == "mimo".toLowerCase()) || {});
 
     const listFilter = [
         {
@@ -164,9 +163,9 @@ function KpiMimoScreen({ navigation, route }) {
             lstCellName: props.lstCellName,
         }
         dispatch(fetchCellData(body, !isEmpty(trendKpiConfig) ? trendKpiConfig?.name : 'MIMO'));
-        dispatch(fetchTrendKPIConfig({}));
+        dispatch(fetchTrendKPIConfig({ type: 1 })); //4g
     }
-    
+
     return (
         <Container style={{
             flex: 1,
@@ -244,7 +243,7 @@ function KpiMimoScreen({ navigation, route }) {
                             }}
                             renderDropdownIcon={isOpened => {
                                 return <TouchableOpacity onPress={() => {
-                                    kpiTypeRef.current.reset(), setTrendKpiConfig({ ...initKpi })
+                                    kpiTypeRef.current.reset(), setTrendKpiConfig(kpiState.listTrendKpiConfig?.find(item => item?.name?.toLowerCase() == "mimo") || {})
                                 }}>
                                     <IconIonicons name={'refresh'} color={'green'} size={23} />
                                 </TouchableOpacity>
@@ -393,7 +392,7 @@ function KpiMimoScreen({ navigation, route }) {
                 <KpiMimoChart
                     // limitLine={props.type == 1 ? true : false}
                     chartName={languageData.KPI_MIMO_CHART}
-                    target={trendKpiConfig?.value}
+                    target={trendKpiConfig?.target}
                 />
                 <DatePicker
                     maximumDate={toDate}

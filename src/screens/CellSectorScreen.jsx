@@ -40,7 +40,7 @@ function CellSectorScreen({ navigation, route }) {
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
     const { listProvince, listDistrict, templistProvince, templistDistrict } = useSelector((state) => state.locationState);
 
-    const [fromDate, setFromDate] = useState(new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate() - 10));
+    const [fromDate, setFromDate] = useState(new Date(2022, 0, 1));
     const [toDate, setToDate] = useState(isDay);
     const [image, setImage] = useState([]);
     const [visibleModalImage, setVisibleModalImage] = useState(false);

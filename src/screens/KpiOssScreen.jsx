@@ -23,7 +23,7 @@ import DatePicker from 'react-native-date-picker';
 import { FlashList } from '@shopify/flash-list';
 import SizedBox from '../components/SizedBox.jsx';
 import { getAllCell, getConfigCell } from '../services/kpi.service.js';
-import { fetchAllCell, fetchFilterCellName } from '../store/actions/kpi.action.js';
+import { fetchAllCell, fetchFilterCellName, fetchTrendKPIConfig } from '../store/actions/kpi.action.js';
 import Button from '../components/Button.jsx';
 import ItemKpiOss from '../components/ItemKpiOss.jsx';
 import { useEffect } from 'react';
@@ -61,6 +61,7 @@ function KpiOssScreen({ navigation }) {
     useEffect(() => {
         onSearchPress();
         dispatch(fetchFilterCellName({}));
+        dispatch(fetchTrendKPIConfig({ type: 1 })); //type =1 : 4g
     }, [filter, pageSize]);
     useEffect(() => {
         setCbxCellName(kpiState.listFilterCellName);
