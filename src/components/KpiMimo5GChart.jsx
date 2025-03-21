@@ -73,7 +73,8 @@ const KpiMimo5GChart = (props) => {
             drawAxisLine: true,
         },
     });
-
+    console.log(chartData);
+    
     useEffect(() => {
         const size = 80;
         setChartData(

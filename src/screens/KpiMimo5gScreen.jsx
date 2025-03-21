@@ -385,7 +385,7 @@ function KpiMimo5gScreen({ navigation, route }) {
                 <KpiMimo5GChart
                     // limitLine={props.type == 1 ? true : false}
                     chartName={languageData.KPI_MIMO_CHART}
-                    target={trendKpiConfig?.target}
+                    target={trendKpiConfig?.target || null}
                 />
                 <DatePicker
                     maximumDate={toDate}

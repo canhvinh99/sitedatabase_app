@@ -38,7 +38,7 @@ const COLOR_SHOW = ["#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002
 
 export const fetchCellData5g = (body, kpiType) => {
     console.log(kpiType);
-    
+
     var lstDataChart = store.getState().kpiState.kpiMimo5gChartData;
     return async (dispatch) => {
         try {
@@ -70,7 +70,7 @@ export const fetchCellData5g = (body, kpiType) => {
                             //         });
                             //     }
                             // }
-                            
+
                             switch (String(kpiType || "").trim().toLowerCase()) {
                                 case 'thrput dl':
                                     if (items[i].thrputDl) {
@@ -105,6 +105,42 @@ export const fetchCellData5g = (body, kpiType) => {
                                             x: 1, y: items[i].snAdditionSr,
                                             collectTime: items[i].collectTime,
                                             marker: items[i].cellName + "\n" + items[i].snAdditionSr + "%" + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'mimo dl rank2':
+                                    if (items[i].dlRank2) {
+                                        values.push({
+                                            x: 1, y: items[i].dlRank2,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].dlRank2 + "%" + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'mimo dl rank3':
+                                    if (items[i].dlRank3) {
+                                        values.push({
+                                            x: 1, y: items[i].dlRank3,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].dlRank3 + "%" + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'mimo dl rank4':
+                                    if (items[i].dlRank4) {
+                                        values.push({
+                                            x: 1, y: items[i].dlRank4,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].dlRank4 + "%" + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'tu rbsym':
+                                    if (items[i].tu) {
+                                        values.push({
+                                            x: 1, y: items[i].tu,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].tu + "%" + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;

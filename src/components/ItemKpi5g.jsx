@@ -113,9 +113,9 @@ const ItemKpi5g = ({
                                 <CText label={"Result MIMO: "} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.result > item.dlRank1 ? languageData.NOT_PASS : languageData.PASS}
+                                <CText label={item.result < item.dlRank1 ? languageData.NOT_PASS : languageData.PASS}
                                     size={14} type={'bold'}
-                                    color={item.result > item.dlRank1 ? "red" : "green"} />
+                                    color={item.result < item.dlRank1 ? "red" : "green"} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -173,7 +173,7 @@ const ItemKpi5g = ({
                             </View>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
-                                    <CText label={"ECI"} size={8} style={style.padd2} />
+                                    <CText label={"NCGI"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
                                     <CText label={item.euTranCell != undefined ? item.euTranCell.toString() : null} size={14} type={'bold'} />

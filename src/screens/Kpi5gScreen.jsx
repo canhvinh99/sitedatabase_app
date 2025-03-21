@@ -277,14 +277,14 @@ function Kpi5gScreen({ navigation }) {
                         <CText
                             type='bold'
                             size={15}
-                            label={"ECI:"}
+                            label={"NCGI:"}
                         />
                     </View>
                     <Input
                         style={styles.rightRow}
                         value={euTranCell}
                         onChangeText={setEuTranCell}
-                        placeholder={"ECI"}
+                        placeholder={"NCGI"}
                         placeholderTextColor={colors.gray}
                         keyboardType="numeric"
                     />
@@ -294,14 +294,14 @@ function Kpi5gScreen({ navigation }) {
                         <CText
                             type='bold'
                             size={15}
-                            label={"eNodeB id :"}
+                            label={"gNodeB id:"}
                         />
                     </View>
                     <Input
                         style={styles.rightRow}
                         value={eNodeBid}
                         onChangeText={setENodeBid}
-                        placeholder={"eNodeBid"}
+                        placeholder={"gNodeBid"}
                         placeholderTextColor={colors.gray}
                         keyboardType="numeric"
                     />
