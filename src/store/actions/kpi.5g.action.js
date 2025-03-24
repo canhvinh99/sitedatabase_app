@@ -206,7 +206,7 @@ export const fetchCellData5g = (body, trendKpiConfig) => {
                                 valueTextSize: 10,
                                 fillColor: processColor('white'),
                                 fillAlpha: 0,
-                                valueFormatter: "###.##",
+                                // valueFormatter: "###.##",
                                 circleColor: processColor(color),
                             }
                         });
