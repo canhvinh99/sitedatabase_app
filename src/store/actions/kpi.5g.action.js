@@ -1,7 +1,7 @@
 import { processColor } from 'react-native';
 import { filterCellName, getAllCell5g, getCellData, getCellData5g, getTrendKPIConfig } from '../../services/kpi.service.js';
 import { TYPES } from '../types.js';
-import { convertDMYHMS, generateRandomColor } from '../../utils/helper.js';
+import { convertDMYHMS, generateRandomColor, isValid } from '../../utils/helper.js';
 import configureStore from '../index.js';
 const { store } = configureStore();
 
@@ -36,8 +36,8 @@ export const fetchAllCell5g = (body, getNew) => {
 };
 const COLOR_SHOW = ["#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9'];
 
-export const fetchCellData5g = (body, kpiType) => {
-    console.log(kpiType);
+export const fetchCellData5g = (body, trendKpiConfig) => {
+    console.log(trendKpiConfig);
 
     var lstDataChart = store.getState().kpiState.kpiMimo5gChartData;
     return async (dispatch) => {
@@ -71,86 +71,107 @@ export const fetchCellData5g = (body, kpiType) => {
                             //     }
                             // }
 
-                            switch (String(kpiType || "").trim().toLowerCase()) {
+                            switch (String(trendKpiConfig?.name || "").trim().toLowerCase()) {
                                 case 'thrput dl':
-                                    if (items[i].thrputDl) {
+                                    if (isValid(items[i].thrputDl)) {
                                         values.push({
                                             x: 1, y: items[i].thrputDl,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].thrputDl + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].thrputDl + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'mimo dl rank1':
-                                    if (items[i].dlRank1) {
+                                    if (isValid(items[i].dlRank1)) {
                                         values.push({
                                             x: 1, y: items[i].dlRank1,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].dlRank1 + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].dlRank1 + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'endc cdr':
-                                    if (items[i].snDropRate) {
+                                    if (isValid(items[i].snDropRate)) {
                                         values.push({
                                             x: 1, y: items[i].snDropRate,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].snDropRate + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].snDropRate + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'endc ssr':
-                                    if (items[i].snAdditionSr) {
+                                    if (isValid(items[i].snAdditionSr)) {
                                         values.push({
                                             x: 1, y: items[i].snAdditionSr,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].snAdditionSr + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].snAdditionSr + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'mimo dl rank2':
-                                    if (items[i].dlRank2) {
+                                    if (isValid(items[i].dlRank2)) {
                                         values.push({
                                             x: 1, y: items[i].dlRank2,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].dlRank2 + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].dlRank2 + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'mimo dl rank3':
-                                    if (items[i].dlRank3) {
+                                    if (isValid(items[i].dlRank3)) {
                                         values.push({
                                             x: 1, y: items[i].dlRank3,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].dlRank3 + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].dlRank3 + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'mimo dl rank4':
-                                    if (items[i].dlRank4) {
+                                    if (isValid(items[i].dlRank4)) {
                                         values.push({
                                             x: 1, y: items[i].dlRank4,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].dlRank4 + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].dlRank4 + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'tu rbsym':
-                                    if (items[i].tu) {
+                                    if (isValid(items[i].tu)) {
                                         values.push({
                                             x: 1, y: items[i].tu,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].tu + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].tu + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'inter sgnb change sr':
+                                    if (isValid(items[i].interSgnbChangeSr)) {
+                                        values.push({
+                                            x: 1, y: items[i].interSgnbChangeSr,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].interSgnbChangeSr + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'intra sgnb change sr':
+                                    if (isValid(items[i].intraSgnbChangeSr)) {
+                                        values.push({
+                                            x: 1, y: items[i].intraSgnbChangeSr,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].intraSgnbChangeSr + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                             }
-
 
                             if (!(dateArray.some((item) => item == items[i].collectTime))) {
                                 dateArray.push(items[i].collectTime);
                             }
 
+                        }
+                        if (!values) {
+                            dispatch({ type: TYPES.GET_KPI_MIMO_5G_CHART_FAIL, payload: { message: store.getState().languageState.languageData.NO_RESULT } });
+                            return;
                         }
 
                         values.sort((a, b) => new Date(a.collectTime) - new Date(b.collectTime));
@@ -288,3 +309,4 @@ export const selecteCell5g = (index, value) => {
 //         }
 //     };
 // };
+

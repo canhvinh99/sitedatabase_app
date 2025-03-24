@@ -63,7 +63,7 @@ function KpiMimo5gScreen({ navigation, route }) {
     };
     const [trendKpiConfig, setTrendKpiConfig] = useState(kpiState.listTrendKpiConfig?.find(item => item?.name?.toLowerCase() == "MIMO DL Rank1".toLowerCase()));
     // console.log(kpiState.listTrendKpiConfig?.find(item => item?.name?.toLowerCase() == "MIMO DL Rank1".toLowerCase()));
-    
+
     const listFilter = [
         {
             label: languageData.TO_DAY,
@@ -156,9 +156,10 @@ function KpiMimo5gScreen({ navigation, route }) {
             // cellName: props.cellName ? props.cellName : '',
             lstCellName: props.lstCellName
         }
-        dispatch(fetchCellData5g(body, !isEmpty(trendKpiConfig) ? trendKpiConfig?.name : 'MIMO DL Rank1'));
+        dispatch(fetchCellData5g(body, trendKpiConfig));
         dispatch(fetchTrendKPIConfig({ type: 2 })); //type =2 : 5g
     }
+    
     return (
         <Container style={{
             flex: 1,
@@ -167,7 +168,7 @@ function KpiMimo5gScreen({ navigation, route }) {
             <ScrollView>
                 <TopNavigation
                     style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
-                    title={'KPI MIMO 5G (%)'}
+                    title={'KPI 5G Realtime'}
                     leftAction={(
                         <TouchableOpacity onPress={() => { navigation.goBack() }}>
                             <Icon name={"chevron-left"} size={30} color={colors.white} />
@@ -384,8 +385,8 @@ function KpiMimo5gScreen({ navigation, route }) {
                 <Divider />
                 <KpiMimo5GChart
                     // limitLine={props.type == 1 ? true : false}
-                    chartName={languageData.KPI_MIMO_CHART}
                     target={trendKpiConfig?.target || null}
+                    trendKpiConfig={trendKpiConfig || {}}
                 />
                 <DatePicker
                     maximumDate={toDate}

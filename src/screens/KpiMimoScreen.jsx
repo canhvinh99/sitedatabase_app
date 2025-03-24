@@ -162,7 +162,7 @@ function KpiMimoScreen({ navigation, route }) {
             // cellName: props.cellName ? props.cellName : '',
             lstCellName: props.lstCellName,
         }
-        dispatch(fetchCellData(body, !isEmpty(trendKpiConfig) ? trendKpiConfig?.name : 'MIMO'));
+        dispatch(fetchCellData(body, trendKpiConfig));
         dispatch(fetchTrendKPIConfig({ type: 1 })); //4g
     }
 
@@ -174,7 +174,7 @@ function KpiMimoScreen({ navigation, route }) {
             <ScrollView>
                 <TopNavigation
                     style={{ backgroundColor: '#f49e2b', paddingHorizontal: 5 }}
-                    title={'KPI MIMO 4G (%)'}
+                    title={'KPI 4G Realtime'}
                     leftAction={(
                         <TouchableOpacity onPress={() => { navigation.goBack() }}>
                             <Icon name={"chevron-left"} size={30} color={colors.white} />
@@ -391,8 +391,8 @@ function KpiMimoScreen({ navigation, route }) {
                 <Divider />
                 <KpiMimoChart
                     // limitLine={props.type == 1 ? true : false}
-                    chartName={languageData.KPI_MIMO_CHART}
                     target={trendKpiConfig?.target}
+                    trendKpiConfig={trendKpiConfig || {}}
                 />
                 <DatePicker
                     maximumDate={toDate}

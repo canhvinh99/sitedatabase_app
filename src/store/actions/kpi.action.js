@@ -1,7 +1,7 @@
 import { processColor } from 'react-native';
 import { filterCellName, getAllCell, getCellData, getTrendKPIConfig } from '../../services/kpi.service.js';
 import { TYPES } from '../types.js';
-import { convertDMYHMS, generateRandomColor } from '../../utils/helper.js';
+import { convertDMYHMS, generateRandomColor, isValid } from '../../utils/helper.js';
 import configureStore from '../index.js';
 const { store } = configureStore();
 
@@ -36,7 +36,9 @@ export const fetchAllCell = (body, getNew) => {
 };
 const COLOR_SHOW = ["#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9', "#ff0000", '#05f599', '#ffa200', '#44ff00', '#00fffb', '#002fff', '#fbff00', '#aa00ff', '#f505d9'];
 
-export const fetchCellData = (body, kpiType) => {
+export const fetchCellData = (body, trendKpiConfig) => {
+    console.log(trendKpiConfig);
+
     var lstDataChart = store.getState().kpiState.kpiMimoChartData;
     return async (dispatch) => {
         try {
@@ -69,67 +71,67 @@ export const fetchCellData = (body, kpiType) => {
                             //     }
                             // }
 
-                            switch (String(kpiType || "").trim().toLowerCase()) {
+                            switch (String(trendKpiConfig?.name || "").trim().toLowerCase()) {
                                 case 'mimo':
-                                    if (items[i].value) {
+                                    if (isValid(items[i].value)) {
                                         values.push({
                                             x: 1, y: items[i].value,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].value + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].value + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'tu prb dl':
-                                    if (items[i].tu) {
+                                    if (isValid(items[i].tu)) {
                                         values.push({
                                             x: 1, y: items[i].tu,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].tu + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].tu + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'thrput dl':
-                                    if (items[i].thrputDl) {
+                                    if (isValid(items[i].thrputDl)) {
                                         values.push({
                                             x: 1, y: items[i].thrputDl,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].thrputDl + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].thrputDl + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'rtwp':
-                                    if (items[i].rtwp) {
+                                    if (isValid(items[i].rtwp)) {
                                         values.push({
                                             x: 1, y: items[i].rtwp,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].rtwp + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].rtwp + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'eps cssr':
-                                    if (items[i].epsCssr) {
+                                    if (isValid(items[i].epsCssr)) {
                                         values.push({
                                             x: 1, y: items[i].epsCssr,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].epsCssr + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].epsCssr + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'eps cdr':
-                                    if (items[i].epsCdr) {
+                                    if (isValid(items[i].epsCdr)) {
                                         values.push({
                                             x: 1, y: items[i].epsCdr,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].epsCdr + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].epsCdr + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
                                 case 'csfb cssr':
-                                    if (items[i].csfbCssr) {
+                                    if (isValid(items[i].csfbCssr)) {
                                         values.push({
                                             x: 1, y: items[i].csfbCssr,
                                             collectTime: items[i].collectTime,
-                                            marker: items[i].cellName + "\n" + items[i].csfbCssr + "%" + "\n" + items[i].labelTime
+                                            marker: items[i].cellName + "\n" + items[i].csfbCssr + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
                                         });
                                     }
                                     break;
@@ -141,7 +143,10 @@ export const fetchCellData = (body, kpiType) => {
                             }
 
                         }
-
+                        if (!values) {
+                            dispatch({ type: TYPES.GET_KPI_MIMO_5G_CHART_FAIL, payload: { message: store.getState().languageState.languageData.NO_RESULT } });
+                            return;
+                        }
                         values.sort((a, b) => new Date(a.collectTime) - new Date(b.collectTime));
                         values.forEach((item, index) => {
                             item.x = index + 1;

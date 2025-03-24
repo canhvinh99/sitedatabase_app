@@ -48,7 +48,7 @@ const KpiMimo5GChart = (props) => {
                     props?.target ? [
                         {
                             limit: parseInt(props?.target),
-                            label: languageData.TARGET + " " + parseInt(props?.target) + "%",
+                            label: languageData.TARGET + " " + parseInt(props?.target) + (props?.trendKpiConfig?.unit || ""),
                             lineColor: processColor('green'),
                             lineWidth: 2,
                             valueTextColor: processColor('green'),
@@ -73,8 +73,7 @@ const KpiMimo5GChart = (props) => {
             drawAxisLine: true,
         },
     });
-    console.log(chartData);
-    
+
     useEffect(() => {
         const size = 80;
         setChartData(
@@ -95,13 +94,13 @@ const KpiMimo5GChart = (props) => {
                     left: {
                         $set: {
                             ...chartData.yAxis.left,
-                            axisMaximum: (kpiState.kpiMimo5gChartData[0]?.maxY ?? 0) > (props?.target ?? 0) ? (kpiState.kpiMimo5gChartData[0]?.maxY ?? 0) + 5 : (props?.target ?? 0) + 5,
-                            axisMinimum: (kpiState.kpiMimo5gChartData[0]?.minY ?? 0) < (props?.target ?? 0) ? (kpiState.kpiMimo5gChartData[0]?.minY ?? 0) - 5 : (props?.target ?? 0) - 5,
+                            axisMaximum: (kpiState.kpiMimo5gChartData[0]?.maxY ?? 0) > (props?.target ?? 0) ? (kpiState.kpiMimo5gChartData[0]?.maxY ?? 0) + 10 : (props?.target ?? 0) + 10,
+                            axisMinimum: (kpiState.kpiMimo5gChartData[0]?.minY ?? 0) < (props?.target ?? 0) ? (kpiState.kpiMimo5gChartData[0]?.minY ?? 0) - 10 : (props?.target ?? 0) - 10,
                             limitLines: props?.target
                                 ? [
                                     {
                                         limit: parseInt(props?.target),
-                                        label: languageData.TARGET + " " + parseInt(props?.target) + "%",
+                                        label: languageData.TARGET + " " + parseInt(props?.target) + (props?.trendKpiConfig?.unit || ""),
                                         lineColor: processColor('green'),
                                         lineWidth: 2,
                                         valueTextColor: processColor('green'),
@@ -123,7 +122,7 @@ const KpiMimo5GChart = (props) => {
                         ? <LineChart
                             style={styles.chart}
                             data={chartData.data}
-                            chartDescription={{ text: props.chartName + "%", textSize: 14 }}
+                            chartDescription={{ text: "KPI " + props?.trendKpiConfig?.name + "(" + props?.trendKpiConfig?.unit + ")", textSize: 10 }}
                             legend={chartData.legend}
                             marker={chartData.marker}
                             borderWidth={1}

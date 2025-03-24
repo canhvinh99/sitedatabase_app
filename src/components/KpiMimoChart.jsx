@@ -48,7 +48,7 @@ const KpiMimoChart = (props) => {
                     props?.target ? [
                         {
                             limit: parseInt(props?.target),
-                            label: languageData.TARGET + " " + parseInt(props?.target) + "%",
+                            label: languageData.TARGET + " " + parseInt(props?.target) + (props?.trendKpiConfig?.unit || ""),
                             lineColor: processColor('green'),
                             lineWidth: 2,
                             valueTextColor: processColor('green'),
@@ -94,13 +94,13 @@ const KpiMimoChart = (props) => {
                     left: {
                         $set: {
                             ...chartData.yAxis.left,
-                            axisMaximum: (kpiState.kpiMimoChartData[0]?.maxY ?? 0) > (props?.target ?? 0) ? (kpiState.kpiMimoChartData[0]?.maxY ?? 0) + 5 : (props?.target ?? 0) + 5,
-                            axisMinimum: (kpiState.kpiMimoChartData[0]?.minY ?? 0) < (props?.target ?? 0) ? (kpiState.kpiMimoChartData[0]?.minY ?? 0) - 5 : (props?.target ?? 0) - 5,
+                            axisMaximum: (kpiState.kpiMimoChartData[0]?.maxY ?? 0) > (props?.target ?? 0) ? (kpiState.kpiMimoChartData[0]?.maxY ?? 0) + 10 : (props?.target ?? 0) + 10,
+                            axisMinimum: (kpiState.kpiMimoChartData[0]?.minY ?? 0) < (props?.target ?? 0) ? (kpiState.kpiMimoChartData[0]?.minY ?? 0) - 10 : (props?.target ?? 0) - 10,
                             limitLines: props?.target
                                 ? [
                                     {
                                         limit: parseInt(props?.target),
-                                        label: languageData.TARGET + " " + parseInt(props?.target) + "%",
+                                        label: languageData.TARGET + " " + props?.target + (" " + props?.trendKpiConfig?.unit || ""),
                                         lineColor: processColor('green'),
                                         lineWidth: 2,
                                         valueTextColor: processColor('green'),
@@ -122,7 +122,7 @@ const KpiMimoChart = (props) => {
                         ? <LineChart
                             style={styles.chart}
                             data={chartData.data}
-                            chartDescription={{ text: props.chartName + "%", textSize: 14 }}
+                            chartDescription={{ text: "KPI " + props?.trendKpiConfig?.name + "(" + props?.trendKpiConfig?.unit + ")", textSize: 10 }}
                             legend={chartData.legend}
                             marker={chartData.marker}
                             borderWidth={1}

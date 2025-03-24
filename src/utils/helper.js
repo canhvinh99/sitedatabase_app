@@ -297,3 +297,7 @@ export function isEmpty(obj) {
     ? Object.keys(obj).length === 0
     : true;
 }
+
+export function isValid(value) {
+  return value !== null && value !== undefined;
+}
