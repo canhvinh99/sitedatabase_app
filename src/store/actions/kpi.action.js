@@ -1,4 +1,4 @@
-import { processColor } from 'react-native';
+import { processColor, Platform } from 'react-native';
 import { filterCellName, getAllCell, getCellData, getTrendKPIConfig } from '../../services/kpi.service.js';
 import { TYPES } from '../types.js';
 import { convertDMYHMS, generateRandomColor, isValid } from '../../utils/helper.js';
@@ -135,6 +135,42 @@ export const fetchCellData = (body, trendKpiConfig) => {
                                         });
                                     }
                                     break;
+                                case 'rrc congestion':
+                                    if (isValid(items[i].rrcCongestion)) {
+                                        values.push({
+                                            x: 1, y: items[i].rrcCongestion,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].rrcCongestion + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'erab congestion':
+                                    if (isValid(items[i].erabCongestion)) {
+                                        values.push({
+                                            x: 1, y: items[i].erabCongestion,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].erabCongestion + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'ps traffic':
+                                    if (isValid(items[i].psTraffic)) {
+                                        values.push({
+                                            x: 1, y: items[i].psTraffic,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].psTraffic + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'max user':
+                                    if (isValid(items[i].maxUser)) {
+                                        values.push({
+                                            x: 1, y: items[i].maxUser,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].maxUser + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
                             }
 
 
@@ -179,7 +215,7 @@ export const fetchCellData = (body, trendKpiConfig) => {
                                 valueTextSize: 10,
                                 fillColor: processColor('white'),
                                 fillAlpha: 0,
-                                // valueFormatter: "###.##",
+                                valueFormatter: Platform.OS == 'android' ? "###.##" : null,
                                 circleColor: processColor(color),
                             }
                         });

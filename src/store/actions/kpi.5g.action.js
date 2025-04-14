@@ -1,4 +1,4 @@
-import { processColor } from 'react-native';
+import { processColor, Platform } from 'react-native';
 import { filterCellName, getAllCell5g, getCellData, getCellData5g, getTrendKPIConfig } from '../../services/kpi.service.js';
 import { TYPES } from '../types.js';
 import { convertDMYHMS, generateRandomColor, isValid } from '../../utils/helper.js';
@@ -162,6 +162,33 @@ export const fetchCellData5g = (body, trendKpiConfig) => {
                                         });
                                     }
                                     break;
+                                    case 'rtwp':
+                                        if (isValid(items[i].rtwp)) {
+                                            values.push({
+                                                x: 1, y: items[i].rtwp,
+                                                collectTime: items[i].collectTime,
+                                                marker: items[i].cellName + "\n" + items[i].rtwp + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
+                                            });
+                                        }
+                                        break;
+                                        case 'nr ps traffic':
+                                            if (isValid(items[i].psTraffic)) {
+                                                values.push({
+                                                    x: 1, y: items[i].psTraffic,
+                                                    collectTime: items[i].collectTime,
+                                                    marker: items[i].cellName + "\n" + items[i].psTraffic + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
+                                                });
+                                            }
+                                            break;
+                                            case 'max user':
+                                                if (isValid(items[i].maxUser)) {
+                                                    values.push({
+                                                        x: 1, y: items[i].maxUser,
+                                                        collectTime: items[i].collectTime,
+                                                        marker: items[i].cellName + "\n" + items[i].maxUser + (" " + trendKpiConfig?.unit ?? "") + "\n" + items[i].labelTime
+                                                    });
+                                                }
+                                                break;
                             }
 
                             if (!(dateArray.some((item) => item == items[i].collectTime))) {
@@ -206,7 +233,7 @@ export const fetchCellData5g = (body, trendKpiConfig) => {
                                 valueTextSize: 10,
                                 fillColor: processColor('white'),
                                 fillAlpha: 0,
-                                // valueFormatter: "###.##",
+                                valueFormatter: Platform.OS == 'android' ? "###.##" : null,
                                 circleColor: processColor(color),
                             }
                         });
