@@ -398,7 +398,7 @@ function Kpi5gScreen({ navigation }) {
                         sizeText={10}
                     /> */}
                     <Button
-                        label={"Trend KPI"}
+                        label={"KPI Trend"}
                         style={{ width: sizes.width / 2.5, height: sizes.height / 18, marginHorizontal: 7 }}
                         onPress={() => { onViewMulCell(2) }}
                         // loading={kpiState.loading}

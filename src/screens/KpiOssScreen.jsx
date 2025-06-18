@@ -396,14 +396,14 @@ function KpiOssScreen({ navigation }) {
                         sizeText={10}
                     /> */}
                     <Button
-                        label={"Trend KPI"}
+                        label={"KPI Trend"}
                         style={{ width: sizes.width / 2.5, height: sizes.height / 18, marginHorizontal: 7 }}
                         onPress={() => { onViewMulCell(2) }}
                         // loading={kpiState.loading}
                         sizeText={10}
                     />
                     <Button
-                        label={"Config Cell"}
+                        label={"Cell Configuration"}
                         style={{ width: sizes.width / 2.555, height: sizes.height / 18, marginHorizontal: 7 }}
                         onPress={() => { onGetConfigCellPress() }}
                         // loading={kpiState.loading}
