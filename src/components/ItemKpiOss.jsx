@@ -94,7 +94,7 @@ const ItemKpiOss = ({
                     <View style={style.oneRow}>
                         <View style={style.oneCol}>
                             <View style={style.top}>
-                                <CText label={"CQI_Average: "} size={8} />
+                                <CText label={"CQI Average: "} size={8} />
                             </View>
                             <View style={style.bot}>
                                 <CText label={safeToString(item.cqiAverage)} size={14} type={'bold'} />
@@ -121,7 +121,7 @@ const ItemKpiOss = ({
                                 <CText label={"DL traffic CA: "} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={safeToString(item.dlTrafficCa) != null ?safeToString(item.dlTrafficCa): languageData.NOT_AVAILABLE } size={14} type={'bold'} />
+                                <CText label={safeToString(item.dlTrafficCa) != null ? safeToString(item.dlTrafficCa) : languageData.NOT_AVAILABLE} size={14} type={'bold'} />
                             </View>
                         </View>
                     </View>
