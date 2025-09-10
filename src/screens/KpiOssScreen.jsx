@@ -1,38 +1,35 @@
-import React, { useState } from 'react';
+import { FlashList } from '@shopify/flash-list';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-    View,
+    ActivityIndicator,
     StyleSheet,
-    TouchableOpacity,
     Text,
-    ActivityIndicator
+    TouchableOpacity,
+    View
 } from 'react-native';
-import { colors, fonts, sizes } from '../constants/theme';
-import CText from '../components/Text.jsx';
+import DatePicker from 'react-native-date-picker';
+import SelectDropdown from 'react-native-select-dropdown';
+import { Toast } from 'react-native-toast-message/lib/src/Toast.js';
+import Icon from 'react-native-vector-icons/Feather';
+import IconFontAwesome from 'react-native-vector-icons/FontAwesome';
+import IconIonicons from 'react-native-vector-icons/Ionicons';
+import { useDispatch, useSelector } from 'react-redux';
+import Button from '../components/Button.jsx';
+import Combobox from '../components/Combobox.jsx';
 import Container from '../components/Container.jsx';
+import Divider from '../components/Divider.jsx';
+import Input from '../components/Input.jsx';
+import ItemKpiOss from '../components/ItemKpiOss.jsx';
+import LoadingIndicator from '../components/LoadingIndicator.jsx';
+import SizedBox from '../components/SizedBox.jsx';
+import CText from '../components/Text.jsx';
 import TopNavigation from '../components/TopNavigation.jsx';
 import TopNavigationIcon from '../components/TopNavigationIcon.jsx';
-import Divider from '../components/Divider.jsx';
-import { changealias, convert, convertYMD } from '../utils/helper.js';
-import { useSelector, useDispatch } from 'react-redux';
-import Combobox from '../components/Combobox.jsx';
-import Icon from 'react-native-vector-icons/Feather';
-import IconIonicons from 'react-native-vector-icons/Ionicons';
-import IconFontAwesome from 'react-native-vector-icons/FontAwesome';
-import IconAntDesign from 'react-native-vector-icons/AntDesign';
-import DatePicker from 'react-native-date-picker';
-import { FlashList } from '@shopify/flash-list';
-import SizedBox from '../components/SizedBox.jsx';
-import { getAllCell, getConfigCell } from '../services/kpi.service.js';
+import { colors, fonts, sizes } from '../constants/theme';
+import { getConfigCell } from '../services/kpi.service.js';
 import { fetchAllCell, fetchFilterCellName, fetchTrendKPIConfig } from '../store/actions/kpi.action.js';
-import Button from '../components/Button.jsx';
-import ItemKpiOss from '../components/ItemKpiOss.jsx';
-import { useEffect } from 'react';
-import SelectDropdown from 'react-native-select-dropdown';
-import { useRef } from 'react';
-import LoadingIndicator from '../components/LoadingIndicator.jsx';
-import { Toast } from 'react-native-toast-message/lib/src/Toast.js';
-import Input from '../components/Input.jsx';
 import { TYPES } from '../store/types.js';
+import { changealias, convert, convertYMD } from '../utils/helper.js';
 
 var isDay = new Date();
 const PAGE_SIZE = 40;

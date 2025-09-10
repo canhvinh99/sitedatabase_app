@@ -249,4 +249,5 @@ export const LA = {
   REQUIRE_CHOISE_PROBLEM: 'ຕ້ອງການເລືອກ/ໃສ່ບັນຫາໃນເວລາເລືອກກຸ່ມບັນຫາ',
   KPI_TYPE: "ປະເພດ KPI",
   KPI_5G_REALTIME: "KPI 5G ໃນເວລາຈິງ",
+  NOT_AVAILABLE: "ບໍ່ພ້ອມໃຊ້ງານ"
 };

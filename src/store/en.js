@@ -249,4 +249,5 @@ export const EN = {
   REQUIRE_CHOISE_PROBLEM: 'Requires selecting/entering an issue when selecting an problem group',
   KPI_TYPE: "KPI type",
   KPI_5G_REALTIME: "KPI 5G Realtime",
+  NOT_AVAILABLE: "Not available"
 };

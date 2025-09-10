@@ -301,3 +301,36 @@ export function isEmpty(obj) {
 export function isValid(value) {
   return value !== null && value !== undefined;
 }
+
+export function safeToString(value, fallback = null) {
+  try {
+    if (value === null || value === undefined) return fallback;
+
+    if (typeof value === 'string') return value.trim();
+
+    if (typeof value === 'number') {
+      return isNaN(value) ? fallback : String(value);
+    }
+
+    if (typeof value === 'boolean') {
+      return value ? 'true' : 'false';
+    }
+
+    if (value instanceof Date) {
+      return value.toISOString();
+    }
+
+    if (Array.isArray(value)) {
+      return JSON.stringify(value);
+    }
+
+    if (typeof value === 'object') {
+      return JSON.stringify(value);
+    }
+
+    return String(value);
+  } catch (err) {
+    console.error('safeToString error:', err);
+    return fallback;
+  }
+}

@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import CText from './Text.jsx';
 import { Divider } from 'react-native-paper';
-import { generateRandomColor } from '../utils/helper.js';
+import { safeToString } from '../utils/helper.js';
 import { useRef } from 'react';
 import CheckBox from '@react-native-community/checkbox';
 import { TYPES } from '../store/types.js';
@@ -92,7 +92,48 @@ const ItemKpiOss = ({
 
                     </View>
                     <View style={style.oneRow}>
-
+                        <View style={style.oneCol}>
+                            <View style={style.top}>
+                                <CText label={"CQI_Average: "} size={8} />
+                            </View>
+                            <View style={style.bot}>
+                                <CText label={safeToString(item.cqiAverage)} size={14} type={'bold'} />
+                            </View>
+                        </View>
+                        <View style={style.oneCol}>
+                            <View style={style.top}>
+                                <CText label={"%CQI<10: "} size={8} />
+                            </View>
+                            <View style={style.bot}>
+                                <CText label={safeToString(item.cqiLessThan10)} size={14} type={'bold'} />
+                            </View>
+                        </View>
+                        <View style={style.oneCol}>
+                            <View style={style.top}>
+                                <CText label={"%CQi<7: "} size={8} />
+                            </View>
+                            <View style={style.bot}>
+                                <CText label={safeToString(item.cqiLessThan7)} size={14} type={'bold'} />
+                            </View>
+                        </View>
+                        <View style={style.oneCol}>
+                            <View style={style.top}>
+                                <CText label={"DL traffic CA: "} size={8} />
+                            </View>
+                            <View style={style.bot}>
+                                <CText label={safeToString(item.dlTrafficCa) != null ?safeToString(item.dlTrafficCa): languageData.NOT_AVAILABLE } size={14} type={'bold'} />
+                            </View>
+                        </View>
+                    </View>
+                    <View style={style.oneRow}>
+                        <View style={style.oneCol}>
+                            <View style={style.top}>
+                                <CText label={"Target CQI: "} size={8} />
+                            </View>
+                            <View style={style.bot}>
+                                <CText label={item.targetCqi != undefined ? item.targetCqi : null} size={14} type={'bold'} />
+                            </View>
+                        </View>
                         <View style={style.oneCol}>
                             <View style={style.top}>
                                 <CText label={"Target MIMO: "} size={8} />

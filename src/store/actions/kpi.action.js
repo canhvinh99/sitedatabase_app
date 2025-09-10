@@ -171,6 +171,42 @@ export const fetchCellData = (body, trendKpiConfig) => {
                                         });
                                     }
                                     break;
+                                case 'cqi average':
+                                    if (isValid(items[i].cqiAverage)) {
+                                        values.push({
+                                            x: 1, y: items[i].cqiAverage,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].cqiAverage + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'cqi < 10':
+                                    if (isValid(items[i].cqiLessThan10)) {
+                                        values.push({
+                                            x: 1, y: items[i].cqiLessThan10,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].cqiLessThan10 + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'cqi < 7':
+                                    if (isValid(items[i].cqiLessThan7)) {
+                                        values.push({
+                                            x: 1, y: items[i].cqiLessThan7,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].cqiLessThan7 + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                    break;
+                                case 'dl traffic ca':
+                                    if (isValid(items[i].dlTrafficCa)) {
+                                        values.push({
+                                            x: 1, y: items[i].dlTrafficCa,
+                                            collectTime: items[i].collectTime,
+                                            marker: items[i].cellName + "\n" + items[i].dlTrafficCa + (" " + trendKpiConfig?.unit || "") + "\n" + items[i].labelTime
+                                        });
+                                    }
+                                break;
                             }
 
 
