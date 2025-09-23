@@ -48,7 +48,7 @@ const KpiMimoChart = (props) => {
                     props?.target ? [
                         {
                             limit: parseInt(props?.target),
-                            label: languageData.TARGET + " " + parseInt(props?.target) + (props?.trendKpiConfig?.unit || ""),
+                            label: `${languageData.TARGET} ${parseInt(props?.target)}${props?.trendKpiConfig?.unit ? " " + props?.trendKpiConfig?.unit : ""}`,
                             lineColor: processColor('green'),
                             lineWidth: 2,
                             valueTextColor: processColor('green'),
@@ -100,7 +100,7 @@ const KpiMimoChart = (props) => {
                                 ? [
                                     {
                                         limit: parseInt(props?.target),
-                                        label: languageData.TARGET + " " + props?.target + (" " + props?.trendKpiConfig?.unit || ""),
+                                        label: `${languageData.TARGET} ${parseInt(props?.target)}${props?.trendKpiConfig?.unit ? " " + props?.trendKpiConfig?.unit : ""}`,
                                         lineColor: processColor('green'),
                                         lineWidth: 2,
                                         valueTextColor: processColor('green'),
@@ -122,7 +122,10 @@ const KpiMimoChart = (props) => {
                         ? <LineChart
                             style={styles.chart}
                             data={chartData.data}
-                            chartDescription={{ text: "KPI " + props?.trendKpiConfig?.name + "(" + props?.trendKpiConfig?.unit + ")", textSize: 10 }}
+                            chartDescription={{
+                                text: `KPI ${props?.trendKpiConfig?.name}${props?.trendKpiConfig?.unit ? ` (${props?.trendKpiConfig?.unit})` : ""}`,
+                                textSize: 10
+                            }}
                             legend={chartData.legend}
                             marker={chartData.marker}
                             borderWidth={1}
