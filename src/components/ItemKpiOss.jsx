@@ -141,20 +141,29 @@ const ItemKpiOss = ({
                             </View>
                         </View>
 
+
                         <View style={style.oneCol}>
                             <View style={style.top}>
-                                <CText label={"Target CQI"} size={8} />
+                                <CText label={"TU PRB DL (%)"} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.targetCqi != undefined ? item.targetCqi : null} size={14} type={'bold'} />
+                                <CText label={typeof item.tu != "undefined" ? item.tu.toString() : null} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
                             <View style={style.top}>
-                                <CText label={"Target MIMO"} size={8} />
+                                <CText label={"RTWP (dBm)"} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.target != undefined ? item.target : null} size={14} type={'bold'} />
+                                <CText label={item.rtwp != undefined ? item.rtwp.toString() : null} size={14} type={'bold'} />
+                            </View>
+                        </View>
+                        <View style={style.oneCol}>
+                            <View style={style.top}>
+                                <CText label={"%RI2 Report "} size={8} />
+                            </View>
+                            <View style={style.bot}>
+                                <CText label={typeof item.value != "undefined" ? item.value.toString() : null} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -177,23 +186,6 @@ const ItemKpiOss = ({
 
                         </View>
                         <View style={style.oneRow}>
-
-                            <View style={style.oneCol}>
-                                <View style={style.top}>
-                                    <CText label={"TU PRB DL (%)"} size={8} />
-                                </View>
-                                <View style={style.bot}>
-                                    <CText label={typeof item.tu != "undefined" ? item.tu.toString() : null} size={14} type={'bold'} />
-                                </View>
-                            </View>
-                            <View style={style.oneCol}>
-                                <View style={style.top}>
-                                    <CText label={"%RI2 Report "} size={8} />
-                                </View>
-                                <View style={style.bot}>
-                                    <CText label={typeof item.value != "undefined" ? item.value.toString() : null} size={14} type={'bold'} />
-                                </View>
-                            </View>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
                                     <CText label={"CQI Average "} size={8} />
@@ -216,6 +208,22 @@ const ItemKpiOss = ({
                                 </View>
                                 <View style={style.bot}>
                                     <CText label={safeToString(item.cqiLessThan7)} size={14} type={'bold'} />
+                                </View>
+                            </View>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={"Target CQI"} size={8} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.targetCqi != undefined ? item.targetCqi : null} size={14} type={'bold'} />
+                                </View>
+                            </View>
+                            <View style={style.oneCol}>
+                                <View style={style.top}>
+                                    <CText label={"Target MIMO"} size={8} />
+                                </View>
+                                <View style={style.bot}>
+                                    <CText label={item.target != undefined ? item.target : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                         </View>
@@ -252,14 +260,7 @@ const ItemKpiOss = ({
                                     <CText label={item.erabCongestion != undefined ? item.erabCongestion.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
-                            <View style={style.oneCol}>
-                                <View style={style.top}>
-                                    <CText label={"RTWP (dBm)"} size={8} style={style.padd2} />
-                                </View>
-                                <View style={style.bot}>
-                                    <CText label={item.rtwp != undefined ? item.rtwp.toString() : null} size={14} type={'bold'} />
-                                </View>
-                            </View>
+
                         </View>
                     </View>
                 </TouchableOpacity>
