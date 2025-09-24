@@ -231,9 +231,9 @@ const ItemKpiOss = ({
                                     <CText label={"Result CQI "} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.cqiAverage >= item.resultCqi ? languageData.NOT_PASS : languageData.PASS}
+                                    <CText label={item.cqiAverage >= item.resultCqi ? languageData.PASS : languageData.NOT_PASS}
                                         size={14} type={'bold'}
-                                        color={item.cqiAverage > item.resultCqi ? "red" : "green"} />
+                                        color={item.cqiAverage >= item.resultCqi ? "green": "red"} />
                                 </View>
                             </View>
                         </View>

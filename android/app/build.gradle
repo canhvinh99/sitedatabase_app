@@ -138,8 +138,8 @@ android {
         applicationId "com.sitedatabase"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 37
-        versionName "4.6"
+        versionCode 38
+        versionName "4.7"
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
         missingDimensionStrategy 'react-native-camera', 'general'
         if (isNewArchitectureEnabled()) {
