@@ -292,7 +292,7 @@ export const mappingValueLanguage = (item, langCode) => {
 
 export function isEmpty(obj) {
   console.log(obj);
-  
+
   return obj && typeof obj === "object" && !Array.isArray(obj)
     ? Object.keys(obj).length === 0
     : true;
@@ -306,29 +306,29 @@ export function safeToString(value, fallback = null) {
   try {
     if (value === null || value === undefined) return fallback;
 
-    if (typeof value === 'string') return value.trim();
+    let str;
 
-    if (typeof value === 'number') {
-      return isNaN(value) ? fallback : String(value);
+    if (typeof value === 'string') {
+      str = value.trim();
+    } else if (typeof value === 'number') {
+      str = isNaN(value) ? fallback : String(value);
+    } else if (typeof value === 'boolean') {
+      str = value ? 'true' : 'false';
+    } else if (value instanceof Date) {
+      str = value.toISOString();
+    } else if (Array.isArray(value)) {
+      str = JSON.stringify(value);
+    } else if (typeof value === 'object') {
+      str = JSON.stringify(value);
+    } else {
+      str = String(value);
     }
 
-    if (typeof value === 'boolean') {
-      return value ? 'true' : 'false';
+    if (typeof str === 'string') {
+      str = str.replace(/<=/g, '≤').replace(/>=/g, '≥');
     }
 
-    if (value instanceof Date) {
-      return value.toISOString();
-    }
-
-    if (Array.isArray(value)) {
-      return JSON.stringify(value);
-    }
-
-    if (typeof value === 'object') {
-      return JSON.stringify(value);
-    }
-
-    return String(value);
+    return str;
   } catch (err) {
     console.error('safeToString error:', err);
     return fallback;

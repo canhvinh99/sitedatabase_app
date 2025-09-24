@@ -66,10 +66,18 @@ const ItemKpiOss = ({
                     <View style={style.oneRow}>
                         <View style={style.oneCol}>
                             <View style={style.top}>
+                                <CText label={"Vendor "} size={8} />
+                            </View>
+                            <View style={style.bot}>
+                                <CText label={safeToString(item.vendor)} size={14} type={'bold'} />
+                            </View>
+                        </View>
+                        <View style={style.oneCol}>
+                            <View style={style.top}>
                                 <CText label={languageData.NODE_ID} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.nodeId != undefined ? item.nodeId.toString() : null} size={14} type={'bold'} />
+                                <CText label={safeToString(item.nodeId)} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -77,7 +85,7 @@ const ItemKpiOss = ({
                                 <CText label={languageData.CELL_ID} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.cellId != undefined ? item.cellId.toString() : null} size={14} type={'bold'} />
+                                <CText label={safeToString(item.cellId)} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -85,7 +93,7 @@ const ItemKpiOss = ({
                                 <CText label={"ECI"} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.euTranCell != undefined ? item.euTranCell.toString() : null} size={14} type={'bold'} />
+                                <CText label={safeToString(item.euTranCell)} size={14} type={'bold'} />
                             </View>
                         </View>
                     </View>
@@ -95,7 +103,7 @@ const ItemKpiOss = ({
                                 <CText label={"PS Traffic (MB)"} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.psTraffic != undefined ? item.psTraffic.toString() : null} size={14} type={'bold'} />
+                                <CText label={safeToString(item.psTraffic)} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -111,7 +119,7 @@ const ItemKpiOss = ({
                                 <CText label={"ePS CSSR (%)"} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.epsCssr != undefined ? item.epsCssr.toString() : null} size={14} type={'bold'} />
+                                <CText label={safeToString(item.epsCssr)} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -119,7 +127,7 @@ const ItemKpiOss = ({
                                 <CText label={"ePS CDR (%)"} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.epsCdr != undefined ? item.epsCdr.toString() : null} size={14} type={'bold'} />
+                                <CText label={safeToString(item.epsCdr)} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -127,7 +135,7 @@ const ItemKpiOss = ({
                                 <CText label={"CSFB CSSR (%)"} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.csfbCssr != undefined ? item.csfbCssr.toString() : null} size={14} type={'bold'} />
+                                <CText label={safeToString(item.csfbCssr)} size={14} type={'bold'} />
                             </View>
                         </View>
                     </View>
@@ -137,7 +145,7 @@ const ItemKpiOss = ({
                                 <CText label={"Thrput DL (Mbps)"} size={8} style={style.padd2} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={item.thrputDl != undefined ? item.thrputDl.toString() : null} size={14} type={'bold'} />
+                                <CText label={safeToString(item.thrputDl)} size={14} type={'bold'} />
                             </View>
                         </View>
 
@@ -147,15 +155,7 @@ const ItemKpiOss = ({
                                 <CText label={"TU PRB DL (%)"} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={typeof item.tu != "undefined" ? item.tu.toString() : null} size={14} type={'bold'} />
-                            </View>
-                        </View>
-                        <View style={style.oneCol}>
-                            <View style={style.top}>
-                                <CText label={"RTWP (dBm)"} size={8} style={style.padd2} />
-                            </View>
-                            <View style={style.bot}>
-                                <CText label={item.rtwp != undefined ? item.rtwp.toString() : null} size={14} type={'bold'} />
+                                <CText label={safeToString(item.tu)} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -163,7 +163,15 @@ const ItemKpiOss = ({
                                 <CText label={"%RI2 Report "} size={8} />
                             </View>
                             <View style={style.bot}>
-                                <CText label={typeof item.value != "undefined" ? item.value.toString() : null} size={14} type={'bold'} />
+                                <CText label={safeToString(item.value)} size={14} type={'bold'} />
+                            </View>
+                        </View>
+                        <View style={style.oneCol}>
+                            <View style={style.top}>
+                                <CText label={"Target MIMO (%RI2 Report)"} size={8} />
+                            </View>
+                            <View style={style.bot}>
+                                <CText label={safeToString(item.target)} size={14} type={'bold'} />
                             </View>
                         </View>
                         <View style={style.oneCol}>
@@ -215,25 +223,27 @@ const ItemKpiOss = ({
                                     <CText label={"Target CQI"} size={8} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.targetCqi != undefined ? item.targetCqi : null} size={14} type={'bold'} />
+                                    <CText label={safeToString(item.targetCqi)} size={14} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
-                                    <CText label={"Target MIMO"} size={8} />
+                                    <CText label={"Result CQI "} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.target != undefined ? item.target : null} size={14} type={'bold'} />
+                                    <CText label={item.cqiAverage >= item.resultCqi ? languageData.NOT_PASS : languageData.PASS}
+                                        size={14} type={'bold'}
+                                        color={item.cqiAverage > item.resultCqi ? "red" : "green"} />
                                 </View>
                             </View>
                         </View>
                         <View style={style.oneRow}>
                             <View style={style.oneCol}>
                                 <View style={style.top}>
-                                    <CText label={"Vendor "} size={8} />
+                                    <CText label={"RTWP (dBm)"} size={8} style={style.padd2} />
                                 </View>
                                 <View style={style.bot}>
-                                    <CText label={item.vendor != undefined ? item.vendor : null} size={14} type={'bold'} />
+                                    <CText label={item.rtwp != undefined ? item.rtwp.toString() : null} size={14} type={'bold'} />
                                 </View>
                             </View>
                             <View style={style.oneCol}>
