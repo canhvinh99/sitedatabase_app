@@ -43,8 +43,10 @@ import { Chip } from 'react-native-paper';
 import SelectedProblemGroup from '../components/groupProblem/SelectedProblemGroup.jsx';
 import DatePicker from 'react-native-date-picker';
 import Combobox from '../components/Combobox.jsx';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 var isDay = new Date();
 function AddStationHouseScreen({ navigation }) {
+    const insets = useSafeAreaInsets();
     const dispatch = useDispatch();
     React.useEffect(() => {
         dispatch(getLstProvince());
@@ -706,7 +708,7 @@ function AddStationHouseScreen({ navigation }) {
     }
 
     return (
-        <Container style={styles.container}>
+        <Container style={[styles.container,{ paddingBottom: insets.bottom }]}>
             <TopNavigation
                 style={{ paddingHorizontal: sizes.padding, backgroundColor: '#f49e2b' }}
                 title={languageData.ADD_STATION_HOUSE_DATA}

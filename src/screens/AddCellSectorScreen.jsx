@@ -47,9 +47,11 @@ import { Chip } from 'react-native-paper';
 import CheckBox from '@react-native-community/checkbox';
 import DatePicker from 'react-native-date-picker';
 import Combobox from '../components/Combobox.jsx';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 var isDay = new Date();
 function AddCellSectorScreen({ navigation }) {
+    const insets = useSafeAreaInsets();
     const dispatch = useDispatch();
     React.useEffect(() => {
         dispatch(getLstProvince());
@@ -847,7 +849,7 @@ function AddCellSectorScreen({ navigation }) {
     }
 
     return (
-        <Container style={styles.container}>
+        <Container style={[styles.container, { paddingBottom: insets.bottom }]}>
             <TopNavigation
                 style={{ paddingHorizontal: sizes.padding, backgroundColor: '#f49e2b' }}
                 title={languageData.ADD_CELL_SECTOR_DATA}

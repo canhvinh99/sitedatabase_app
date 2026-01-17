@@ -35,27 +35,28 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 import Container from '../components/Container.jsx';
 import { getListCommune, getListDistrict, getListProvince } from '../services/location.service';
 import { Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 function LoginScreen({ navigation }) {
   const [appVersionCH, setAppVersionCH] = useState();
-  console.log('curent', VersionCheck.getCurrentVersion());
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     VersionCheck.needUpdate()
-    .then(async res => {
-      console.log(res.isNeeded);    // true
-      if (res.isNeeded) {
-        Alert.alert(languageData.NOTIFICATION, languageData.UPDATE_APP, [
-          {
-            text: languageData.UPDATE,
-            onPress: async () => {
-              await AsyncStorage.removeItem('token');
-              dispatch(authActions.logOut());
-              Platform.OS == 'android' ? Linking.openURL('https://play.google.com/store/apps/details?id=com.sitedatabase&pli=1') : Linking.openURL('https://apps.apple.com/us/app/sitedatabase/id6449591156');
-            },
-          }
-        ]);
-      }
-    });
+      .then(async res => {
+        console.log(res.isNeeded);    // true
+        if (res.isNeeded) {
+          Alert.alert(languageData.NOTIFICATION, languageData.UPDATE_APP, [
+            {
+              text: languageData.UPDATE,
+              onPress: async () => {
+                await AsyncStorage.removeItem('token');
+                dispatch(authActions.logOut());
+                Platform.OS == 'android' ? Linking.openURL('https://play.google.com/store/apps/details?id=com.sitedatabase&pli=1') : Linking.openURL('https://apps.apple.com/us/app/sitedatabase/id6449591156');
+              },
+            }
+          ]);
+        }
+      });
   }, []);
   const { languageData, code, name, flag } = useSelector((state) => state.languageState);
   const { listProvince, listDistrict, templistProvince, templistDistrict } = useSelector((state) => state.locationState);
@@ -138,7 +139,7 @@ function LoginScreen({ navigation }) {
         style={style.layout}
       >
         <ScrollView style={style.container} >
-          <View style={{ flex: 0.10, marginTop: 10, justifyContent: 'flex-start', alignItems: 'flex-end' }}>
+          <View style={{ flex: 0.10, marginTop: insets.top, justifyContent: 'flex-start', alignItems: 'flex-end' }}>
             <TouchableOpacity onPress={() => { setVisibleModalLang(true) }}>
               <Image
                 source={flag}

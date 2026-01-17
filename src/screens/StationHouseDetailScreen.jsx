@@ -211,6 +211,7 @@ export default function StationHouseDetailScreen({ navigation, route }) {
                     visible={visibleModalImage}
                     transparent={true}
                     onRequestClose={() => { setVisibleModalImage(!visibleModalImage), setImage([]) }}
+                    statusBarTranslucent
                 >
                     <ImageViewer
                         style={{ height: sizes.height / 2, width: sizes.width }}

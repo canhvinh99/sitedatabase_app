@@ -36,7 +36,6 @@ import { getCbxLstStationHouse } from '../store/actions/stationhouse.action';
 import { TYPES } from '../store/types.js';
 import { changealias, convert, mappingValueLanguage } from '../utils/helper.js';
 import { request, PERMISSIONS } from 'react-native-permissions';
-import RNFetchBlob from 'rn-fetch-blob';
 import ImageResizer from 'react-native-image-resizer';
 import { Chip } from 'react-native-paper';
 import CheckBox from '@react-native-community/checkbox';
@@ -46,9 +45,11 @@ import icons from '../constants/icons.js';
 import DatePicker from 'react-native-date-picker';
 import Combobox from '../components/Combobox.jsx';
 import moment from 'moment';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 var isDay = new Date();
 function EditCellSectorScreen({ navigation, route }) {
+    const insets = useSafeAreaInsets();
     const { cellSectorDTO } = route.params;
     const props = route.params;
     const dispatch = useDispatch();
@@ -879,7 +880,7 @@ function EditCellSectorScreen({ navigation, route }) {
     }
 
     return (
-        <Container style={styles.container}>
+        <Container style={[styles.container, { paddingBottom: insets.bottom }]}>
             <TopNavigation
                 style={{ paddingHorizontal: sizes.padding, backgroundColor: '#f49e2b' }}
                 title={props.updateDetailProgress ? languageData.UPDATE_DETAIL_PROGESS_CELL_SECTOR : languageData.EDIT_CELL_SECTOR_DATA}

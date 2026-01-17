@@ -26,40 +26,40 @@ export default Input = React.forwardRef(
     },
     ref
   ) => {
-  const passedStyles = Array.isArray(style)
-    ? Object.assign({}, ...style)
-    : style;
+    const passedStyles = Array.isArray(style)
+      ? Object.assign({}, ...style)
+      : style;
 
-  return (
-    <View style={[styles.inputContainer, { ...passedStyles }]}>
-      {leftAction && <View style={{ marginRight: 10 }}>{leftAction}</View>}
-      <TextInput
-        onBlur={onBlur}
-        keyboardType={keyboardType}
-        placeholder={placeholder}
-        style={[styles.input, { flex: 1 }, inputStyle]}
-        value={value}
-        onChangeText={onChangeText}
-        secureTextEntry={isSecure}
-        placeholderStyle={{...styles.input, color: colors.black}}
-        editable={editable}
-        placeholderTextColor={placeholderTextColor}
-        onFocus={onFocus}
-        maxLength={maxLength}
-        numberOfLines={numberOfLines}
-        multiline={multiline}
-        onSubmitEditing={onSubmitEditing}
-        onKeyPress={onKeyPress}
-        ref={ref}
-      />
-      {rightAction && <View style={{ marginLeft: 10 }}>{rightAction}</View>}
-    </View>
-  );
-})
+    return (
+      <View style={[styles.inputContainer, { ...passedStyles }]}>
+        {leftAction && <View style={{ marginRight: 10 }}>{leftAction}</View>}
+        <TextInput
+          onBlur={onBlur}
+          keyboardType={keyboardType}
+          placeholder={placeholder}
+          style={[styles.input, { flex: 1 }, inputStyle]}
+          value={value}
+          onChangeText={onChangeText}
+          secureTextEntry={isSecure}
+          placeholderStyle={{ ...styles.input, color: colors.black }}
+          editable={editable}
+          placeholderTextColor={placeholderTextColor}
+          onFocus={onFocus}
+          maxLength={maxLength}
+          numberOfLines={numberOfLines}
+          multiline={multiline}
+          onSubmitEditing={onSubmitEditing}
+          onKeyPress={onKeyPress}
+          ref={ref}
+        />
+        {rightAction && <View style={{ marginLeft: 10 }}>{rightAction}</View>}
+      </View>
+    );
+  })
 
 const styles = StyleSheet.create({
   inputContainer: {
-    height: sizes.height/20,
+    height: sizes.height / 17,
     paddingHorizontal: sizes.base,
     backgroundColor: colors.lightGray,
     borderRadius: 30,
@@ -69,6 +69,6 @@ const styles = StyleSheet.create({
   },
   input: {
     color: colors.black,
-    fontSize: 15,
+    fontSize: 13,
   },
 });

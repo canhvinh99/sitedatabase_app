@@ -197,7 +197,7 @@ function Kpi5gScreen({ navigation }) {
                             <IconFontAwesome name='calendar' size={15} style={{ marginRight: 5 }} color={'green'} />
                         }
                     />
-                    <View style={{ justifyContent: 'center' }}><Text> --- </Text></View>
+                    <View style={{ justifyContent: 'center' }}><Text>---</Text></View>
                     <Combobox
                         style={styles.rightRow}
                         value={convert(toDate)}
@@ -208,7 +208,7 @@ function Kpi5gScreen({ navigation }) {
                         }
                     />
                 </View>
-                <View style={styles.row} >
+                {/* <View style={styles.row} >
                     <View style={styles.leftRow}>
                         <CText
                             type='bold'
@@ -271,8 +271,88 @@ function Kpi5gScreen({ navigation }) {
                             onSearchCellName(value);
                         }}
                     />
+                </View> */}
+                <View style={{ flexDirection: 'row', paddingHorizontal: 8 }}>
+                    <View style={{ flex: 1, marginRight: 5 }}>
+                        <CText
+                            type='bold'
+                            size={15}
+                            label={languageData.CELL_CODE + ":"}
+                        />
+                        <SelectDropdown
+                            ref={dropdownRef}
+                            data={cbxCellName}
+                            // onFocus={() => { dispatch(fetchFilterCellName({})); }}
+                            // defaultValueByIndex={1}
+                            defaultValue={cellCode}
+                            onSelect={(item, index) => {
+                                setCellCode(item);
+                            }}
+                            defaultButtonText={cellCode ? cellCode : languageData.DEFAULT}
+                            buttonTextAfterSelection={(selectedItem, index) => {
+                                return selectedItem;
+                            }}
+                            rowTextForSelection={(item, index) => {
+                                return item;
+                            }}
+                            buttonStyle={[{
+                                backgroundColor: colors.lightGray,
+                                borderRadius: 15,
+                                alignItems: 'center',
+                                width: '100%',
+                                height: sizes.height / 17,
+                            }]}
+                            buttonTextStyle={{
+                                fontFamily: 'HelveticaNeue',
+                                color: colors.black,
+                                fontSize: 14,
+                                textAlign: 'left',
+                                marginLeft: 3,
+                                opacity: cellCode ? 1 : 0.4
+                            }}
+                            renderDropdownIcon={isOpened => {
+                                return <TouchableOpacity onPress={() => {
+                                    dropdownRef.current.reset(), setCellCode()
+                                }}>
+                                    <IconIonicons name={'refresh'} color={'green'} size={23} />
+                                </TouchableOpacity>
+                            }}
+                            dropdownIconPosition={'right'}
+                            // dropdownStyle={styles.dropdown1DropdownStyle}
+                            rowStyle={{ backgroundColor: colors.white }}
+                            rowTextStyle={styles.dropdown1RowTxtStyle}
+                            // selectedRowStyle={{ backgroundColor: '#FFE4E1' }}
+                            search
+                            searchInputStyle={styles.dropdown1searchInputStyleStyle}
+                            searchPlaceHolder={languageData.TYPE}
+                            searchPlaceHolderColor={'darkgrey'}
+                            renderSearchInputLeftIcon={() => {
+                                return <TouchableOpacity onPress={() => { dispatch(fetchFilterCellName({ cellName: cellCode })) }}>
+                                    {kpiState.loadingCbx ? <LoadingIndicator size={20} color={colors.primary} /> : <Icon name={'search'} color={colors.green} size={18} />}
+                                </TouchableOpacity>
+                            }}
+                            onChangeSearchInputText={(value) => {
+                                onSearchCellName(value);
+                            }}
+                        />
+                    </View>
+                    <View style={{ flex: 1, marginLeft: 5 }}>
+                        <CText
+                            type='bold'
+                            size={15}
+                            label={"NCGI:"}
+                        />
+                        <Input
+                            style={{ flex: undefined, borderRadius: 15 }}
+                            value={euTranCell}
+                            onChangeText={setEuTranCell}
+                            placeholder={"NCGI"}
+                            placeholderTextColor={colors.gray}
+                            keyboardType="numeric"
+                        />
+                    </View>
                 </View>
-                <View style={styles.row} >
+                {/* <View style={styles.row} >
                     <View style={styles.leftRow}>
                         <CText
                             type='bold'
@@ -288,8 +368,41 @@ function Kpi5gScreen({ navigation }) {
                         placeholderTextColor={colors.gray}
                         keyboardType="numeric"
                     />
+                </View> */}
+
+                <View style={{ flexDirection: 'row', paddingHorizontal: 8 }}>
+                    <View style={{ flex: 1, marginRight: 5 }}>
+                        <CText
+                            type='bold'
+                            size={15}
+                            label={"gNodeB id:"}
+                        />
+                        <Input
+                            style={{ flex: undefined, borderRadius: 15 }}
+                            value={eNodeBid}
+                            onChangeText={setENodeBid}
+                            placeholder={"gNodeBid"}
+                            placeholderTextColor={colors.gray}
+                            keyboardType="numeric"
+                        />
+                    </View>
+                    <View style={{ flex: 1, marginLeft: 5 }}>
+                        <CText
+                            type='bold'
+                            size={15}
+                            label={"Cell id:"}
+                        />
+                        <Input
+                            style={{ flex: undefined, borderRadius: 15 }}
+                            value={cellId}
+                            onChangeText={setCellId}
+                            placeholder={"cellId"}
+                            placeholderTextColor={colors.gray}
+                            keyboardType="numeric"
+                        />
+                    </View>
                 </View>
-                <View style={styles.row} >
+                {/* <View style={styles.row} >
                     <View style={styles.leftRow}>
                         <CText
                             type='bold'
@@ -322,11 +435,11 @@ function Kpi5gScreen({ navigation }) {
                         placeholderTextColor={colors.gray}
                         keyboardType="numeric"
                     />
-                </View>
+                </View> */}
                 <View style={{ alignItems: 'center', marginVertical: 5, flexDirection: 'row', justifyContent: 'space-evenly' }}>
                     <Button
                         label={languageData.SEARCH}
-                        style={{ width: sizes.width / 2, height: sizes.height / 20 }}
+                        style={{ width: sizes.width / 2, height: sizes.height / 17 }}
                         onPress={() => {
                             setPageSize(prev => {
                                 if (prev == PAGE_SIZE) {
@@ -339,6 +452,24 @@ function Kpi5gScreen({ navigation }) {
                         sizeText={12}
                     />
                 </View>
+                <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
+                    <Button
+                        label={"KPI Trend"}
+                        color={colors.primary}
+                        style={styles.button_sub}
+                        onPress={() => { onViewMulCell(2) }}
+                        // loading={kpiState.loading}
+                        sizeText={10}
+                    />
+                    <Button
+                        label={checkAll ? languageData.UN_SELECT_ALL : languageData.SELECT_ALL}
+                        color={colors.primary}
+                        style={styles.button_sub}
+                        onPress={() => { selectAllPress() }}
+                        // loading={kpiState.loading}
+                        sizeText={10}
+                    />
+                </View>
             </View>
 
             <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }} onPress={() => setShowSearchTab(!showSearchTab)}>
@@ -348,11 +479,12 @@ function Kpi5gScreen({ navigation }) {
                         ? <Icon name={"chevron-down"} size={28} color={colors.black} />
                         : <Icon name={"chevron-up"} size={28} color={colors.black} />
                 }
-                <View style={{ marginHorizontal: 20, flex: 1, alignItems: 'flex-end' }}>
+                <CText label={""} style={{ marginHorizontal: 20, flex: 1, textAlign: 'left' }} />
+                {/* <View style={{ marginHorizontal: 20, flex: 1, alignItems: 'flex-end' }}>
                     <TouchableOpacity onPress={() => { selectAllPress() }} disabled={kpiState.loading} style={{ backgroundColor: colors.primaryLight, padding: 10, borderRadius: 10 }}>
                         <CText label={checkAll ? languageData.UN_SELECT_ALL : languageData.SELECT_ALL} type={'bold'} />
                     </TouchableOpacity>
-                </View>
+                </View> */}
 
             </TouchableOpacity>
             {/* <Divider /> */}
@@ -388,15 +520,8 @@ function Kpi5gScreen({ navigation }) {
                     kpiState.loading && <LoadingIndicator />
                 }
             />
-            <View style={styles.tabButtonKPI}>
+            {/* <View style={styles.tabButtonKPI}>
                 <View style={{ marginVertical: 5, flexDirection: 'row', backgroundColor: null }}>
-                    {/* <Button
-                        label={"Trend KPI MIMO"}
-                        style={{ width: sizes.width / 3.5, height: sizes.height / 18, marginHorizontal: 7 }}
-                        onPress={() => { onViewMulCell(1) }}
-                        // loading={kpiState.loading}
-                        sizeText={10}
-                    /> */}
                     <Button
                         label={"KPI Trend"}
                         style={{ width: sizes.width / 2.5, height: sizes.height / 18, marginHorizontal: 7 }}
@@ -404,15 +529,8 @@ function Kpi5gScreen({ navigation }) {
                         // loading={kpiState.loading}
                         sizeText={10}
                     />
-                    {/* <Button
-                        label={"Config Cell"}
-                        style={{ width: sizes.width / 2.555, height: sizes.height / 18, marginHorizontal: 7 }}
-                        onPress={() => { onGetConfigCellPress() }}
-                        // loading={kpiState.loading}
-                        sizeText={10}
-                    /> */}
                 </View>
-            </View>
+            </View> */}
             <DatePicker
                 maximumDate={toDate}
                 modal
@@ -494,7 +612,7 @@ const styles = StyleSheet.create({
         flex: 1
     },
     rightRow: {
-        flex: 2
+        flex: 2, borderRadius: 15
     },
     dropdown1RowTxtStyle: {
         fontFamily: 'HelveticaNeue-Medium',
@@ -502,7 +620,8 @@ const styles = StyleSheet.create({
         fontSize: 13,
         textAlign: 'left'
     },
-    tabButtonKPI: { position: 'absolute', bottom: 0, right: 0, left: 0, justifyContent: 'center', alignItems: 'center' }
+    tabButtonKPI: { position: 'absolute', bottom: 0, right: 0, left: 0, justifyContent: 'center', alignItems: 'center' },
+    button_sub: { width: "40%", height: sizes.height / 17, marginHorizontal: 4, borderWidth: 2, borderColor: colors.primary, backgroundColor: colors.white }
 });
 
 export default Kpi5gScreen;

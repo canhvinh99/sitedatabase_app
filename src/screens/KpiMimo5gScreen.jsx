@@ -24,11 +24,13 @@ import { colors, fonts, sizes } from '../constants/theme.js';
 import { convertDMYHMS, convertYMDHMS, isEmpty } from '../utils/helper.js';
 import { fetchCellData5g } from '../store/actions/kpi.5g.action.js';
 import { fetchTrendKPIConfig } from '../store/actions/kpi.action.js';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 var isDay = new Date();
 const PAGE_SIZE = 10;
 function KpiMimo5gScreen({ navigation, route }) {
     // console.log(moment().format('YYYY-MM-DDTHH:mm:ss'));
+    const insets = useSafeAreaInsets();
     const props = route.params;
     const dispatch = useDispatch();
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
@@ -163,7 +165,8 @@ function KpiMimo5gScreen({ navigation, route }) {
     return (
         <Container style={{
             flex: 1,
-            backgroundColor: colors.white
+            backgroundColor: colors.white,
+            paddingBottom: insets.bottom
         }}>
             <ScrollView>
                 <TopNavigation

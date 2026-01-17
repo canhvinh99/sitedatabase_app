@@ -38,14 +38,15 @@ import icons from '../constants/icons.js';
 import Image from 'react-native-image-progress';
 import ProgressBar from 'react-native-progress/Bar';
 import { request, PERMISSIONS } from 'react-native-permissions';
-import RNFetchBlob from 'rn-fetch-blob';
 import ImageResizer from 'react-native-image-resizer';
 import { Chip } from 'react-native-paper';
 import Combobox from '../components/Combobox.jsx';
 import DatePicker from 'react-native-date-picker';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 var isDay = new Date();
 function EditStationHouseScreen({ navigation, route }) {
+    const insets = useSafeAreaInsets();
     const { stationHouseDTO } = route.params;
     const props = route.params;
     const dispatch = useDispatch();
@@ -102,10 +103,10 @@ function EditStationHouseScreen({ navigation, route }) {
     const [fromDate, setFromDate] = useState(new Date(isDay.getFullYear(), isDay.getMonth(), isDay.getDate() - 10));
     const [toDate, setToDate] = useState(isDay);
     const [createdDatetime, setCreatedDatetime] = useState(
-        ()=>{
-            try{
+        () => {
+            try {
                 return moment(stationHouseDTO.createdDatetime, "DD/MM/YYYY HH:mm:ss").toDate();
-            }catch(e){
+            } catch (e) {
                 return isDay;
             }
         }
@@ -779,7 +780,7 @@ function EditStationHouseScreen({ navigation, route }) {
     }
 
     return (
-        <Container style={styles.container}>
+        <Container style={[styles.container, { paddingBottom: insets.bottom }]}>
             <TopNavigation
                 style={{ paddingHorizontal: sizes.padding, backgroundColor: '#f49e2b' }}
                 title={props.updateDetailProgress ? languageData.UPDATE_DETAIL_PROGESS_STATION_HOUSE : languageData.EDIT_STATION_HOUSE_DATA}

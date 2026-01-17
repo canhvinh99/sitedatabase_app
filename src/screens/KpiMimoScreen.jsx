@@ -31,11 +31,13 @@ import { useRef } from 'react';
 import SelectDropdown from 'react-native-select-dropdown';
 import { TYPES } from '../store/types.js';
 import moment from 'moment';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 var isDay = new Date();
 const PAGE_SIZE = 10;
 function KpiMimoScreen({ navigation, route }) {
     // console.log(moment().format('YYYY-MM-DDTHH:mm:ss'));
+    const insets = useSafeAreaInsets();
     const props = route.params;
     const dispatch = useDispatch();
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
@@ -169,7 +171,8 @@ function KpiMimoScreen({ navigation, route }) {
     return (
         <Container style={{
             flex: 1,
-            backgroundColor: colors.white
+            backgroundColor: colors.white,
+            paddingBottom: insets.bottom
         }}>
             <ScrollView>
                 <TopNavigation

@@ -2,6 +2,7 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { colors, sizes } from '../constants/theme.js';
 import CText from './Text.jsx';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TopNavigation({
   leftAction,
@@ -17,9 +18,10 @@ export default function TopNavigation({
   } else {
     justifyContent = 'space-between';
   }
+  const insets = useSafeAreaInsets()
 
   return (
-    <View style={[styles.container, { justifyContent: justifyContent }, style]}>
+    <View style={[styles.container, { justifyContent: justifyContent, paddingTop: insets.top }, style]}>
       {leftAction ? (
         leftAction
       ) : (
@@ -30,7 +32,7 @@ export default function TopNavigation({
           ]}
         />
       )}
-      {title ? <CText type='bold' size={20} label={title} color={colorTitle||'white'} /> : null}
+      {title ? <CText type='bold' size={20} label={title} color={colorTitle || 'white'} /> : null}
       {rightAction ? (
         rightAction
       ) : (
@@ -49,7 +51,7 @@ const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
     flexDirection: 'row',
-    height: sizes.height/14,
+    // height: sizes.height / 14,
   },
   iconContainer: {
     borderRadius: 25,

@@ -23,14 +23,19 @@ const ItemFunction = ({
     const { languageData, code, name, flag } = useSelector((state) => state.languageState);
 
     return (
-        <Pressable style={{ opacity: item.hide ? 0 : 1, margin: 15, height: sizes.width / 3, width: sizes.width / 3, borderColor: colors.white, borderWidth: 2, borderRadius: 20, justifyContent: 'center', alignItems: 'center', backgroundColor: '#ff8330' }}
+        <Pressable style={{
+            opacity: item.hide ? 0 : 1, margin: 15, height: sizes.width / 3, width: sizes.width / 3,
+            borderColor: colors.white, borderWidth: 2, borderRadius: 20,
+            justifyContent: 'center', alignItems: 'center', backgroundColor: '#ff8330',
+            padding: 1
+        }}
             disabled={item.hide}
             onPress={() => { navigation.navigate(item.screenName) }}
         >
             <View style={[style.toptext, { flex: 2, justifyContent: 'center', alignItems: 'center' }]}>
                 <Icon name={item.iconName} color={colors.white} size={40} type={item.iconType} />
             </View>
-            <View style={{ flex: 1, justifyContent:'flex-start' ,alignItems: 'center' }}>
+            <View style={{ flex: 1, justifyContent: 'flex-start', alignItems: 'center' }}>
                 <CText type='bold' size={13} label={item.label} color={'white'} style={[style.bottomtext]} />
             </View>
         </Pressable>
