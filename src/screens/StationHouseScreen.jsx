@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { ActivityIndicator, Modal, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Image, Modal, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import DatePicker from 'react-native-date-picker';
 import ImageViewer from 'react-native-image-zoom-viewer';
 import Icon from 'react-native-vector-icons/Feather';
@@ -21,7 +21,6 @@ import { changealias, convert, mappingResolveStatus, mappingStatus } from '../ut
 import SelectDropdown from 'react-native-select-dropdown';
 import { fetchRootCbx } from '../store/actions/cbx.action.js';
 import TopNavigationIcon from '../components/TopNavigationIcon.jsx';
-import FastImage from 'react-native-fast-image';
 import { getLstProvince } from '../store/actions/location.action.js';
 import { FlashList } from '@shopify/flash-list';
 var isDay = new Date();
@@ -751,14 +750,15 @@ function StationHouseScreen({ navigation, route }) {
                         </SafeAreaView>
                     }}
                     renderImage={(props) => {
-                        return <FastImage
+                        return <Image
                             ref={imageRef}
-                            style={{ flex: 1, width: '100%', height: "100%" }}
-                            source={{
-                                uri: props.source.uri,
-                                priority: FastImage.priority.high,
-                            }}
-                            resizeMode={FastImage.resizeMode.contain}
+                            style={{ flex: 1, width: '100%', height: '100%' }}
+                            source={
+                                props.source?.uri
+                                    ? { uri: props.source.uri }
+                                    : require('../assets/images/pls_wait.png')
+                            }
+                            resizeMode="contain"
                             defaultSource={require('../assets/images/pls_wait.png')}
                         />
                     }}

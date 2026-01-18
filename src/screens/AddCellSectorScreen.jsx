@@ -34,7 +34,6 @@ import { getCbxLstStationHouse, getLstStationHouse } from '../store/actions/stat
 import { TYPES } from '../store/types.js';
 import { changealias, convert, mappingValueLanguage } from '../utils/helper.js';
 import Geolocation from 'react-native-geolocation-service';
-import Marker from 'react-native-image-marker';
 import moment from 'moment/moment.js';
 import icons from '../constants/icons.js';
 import { fetchCbxOptionSetValue } from '../store/actions/cbx.action';
@@ -2111,6 +2110,7 @@ function AddCellSectorScreen({ navigation }) {
                 visible={visibleModalImage}
                 transparent={true}
                 onRequestClose={() => { setVisibleModalImage(!visibleModalImage), setImage([]) }}
+                statusBarTranslucent
             >
                 <ImageViewer
                     style={{ height: sizes.height / 2, width: sizes.width }}

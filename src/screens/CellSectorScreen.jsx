@@ -1,8 +1,7 @@
 import { FlashList } from '@shopify/flash-list';
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Modal, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Image, Modal, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import DatePicker from 'react-native-date-picker';
-import FastImage from 'react-native-fast-image';
 import ImageViewer from 'react-native-image-zoom-viewer';
 import SelectDropdown from 'react-native-select-dropdown';
 import Icon from 'react-native-vector-icons/Feather';
@@ -941,14 +940,15 @@ function CellSectorScreen({ navigation, route }) {
                         </SafeAreaView>
                     }}
                     renderImage={(props) => {
-                        return <FastImage
+                        return <Image
                             ref={imageRef}
-                            style={{ flex: 1, width: '100%', height: "100%" }}
-                            source={{
-                                uri: props.source.uri,
-                                priority: FastImage.priority.high,
-                            }}
-                            resizeMode={FastImage.resizeMode.contain}
+                            style={{ flex: 1, width: '100%', height: '100%' }}
+                            source={
+                                props.source?.uri
+                                    ? { uri: props.source.uri }
+                                    : require('../assets/images/pls_wait.png')
+                            }
+                            resizeMode="contain"
                             defaultSource={require('../assets/images/pls_wait.png')}
                         />
                     }}

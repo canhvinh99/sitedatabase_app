@@ -34,7 +34,11 @@ import { getCbxLstStationHouse, getLstStationHouse } from '../store/actions/stat
 import { TYPES } from '../store/types.js';
 import { changealias, convert, mappingValueLanguage } from '../utils/helper.js';
 import Geolocation from 'react-native-geolocation-service';
-import Marker from 'react-native-image-marker';
+import ImageMarker, {
+    Position,
+    TextBackgroundType,
+    ImageFormat,
+} from 'react-native-image-marker';
 import moment from 'moment/moment.js';
 import icons from '../constants/icons.js';
 import { request, PERMISSIONS } from 'react-native-permissions';
@@ -149,7 +153,7 @@ function AddStationHouseScreen({ navigation }) {
                 },
                 {
                     enableHighAccuracy: true, // Whether to use high accuracy mode or not
-                    timeout: 3000, // Request timeout
+                    timeout: 10000, // Request timeout
                     maximumAge: 10000 // How long previous location will be cached
                 }
             )
@@ -292,26 +296,25 @@ function AddStationHouseScreen({ navigation }) {
 
                     //         setLatitude(position.coords.latitude.toString());
                     //         setLongitude(position.coords.longitude.toString());
-                    Marker.markText({
-                        src: response.assets[0].uri,
-                        text: moment().format('HH:mm:s DD/MM/YYYY') + "\n" + latitude + " " + longitude + "\n" + stationHouseCode,
-                        position: 'topRight',
-                        color: '#ffffff',// '#ff0000aa' '#f0aa'
-                        fontName: 'Arial-BoldItalicMT',
-                        fontSize: 100,
-                        // shadowStyle: {
-                        //     dx: 10.5,
-                        //     dy: 20.8,
-                        //     radius: 20.9,
-                        //     color: '#ff00ff' // '#ff00ffad'
-                        // },
-                        // textBackgroundStyle: {
-                        //     type: 'stretchX',
-                        //     paddingX: 10,
-                        //     paddingY: 10,
-                        //     color: '#0f0' // '#0f0a'
-                        // },
-                        scale: 1,
+                    ImageMarker.markText({
+                        backgroundImage: {
+                            src: response.assets[0].uri,
+                            scale: 1
+                        },
+                        watermarkTexts: [
+                            {
+                                text: moment().format('HH:mm:s DD/MM/YYYY') + "\n" + latitude + " " + longitude + "\n" + stationHouseCode,
+                                positionOptions: {
+                                    position: Position.topRight,
+                                },
+                                style: {
+                                    color: '#ffffff',
+                                    fontSize: 70,
+                                    fontName: 'Arial-BoldItalicMT',  
+                                    textAlign: 'left',
+                                },
+                            }
+                        ],
                         quality: 100
                     }).then((res) => {
                         ImageResizer.createResizedImage("file://" + res, response.assets[0].width, response.assets[0].height, 'JPEG', 60, 0)
@@ -708,7 +711,7 @@ function AddStationHouseScreen({ navigation }) {
     }
 
     return (
-        <Container style={[styles.container,{ paddingBottom: insets.bottom }]}>
+        <Container style={[styles.container, { paddingBottom: insets.bottom }]}>
             <TopNavigation
                 style={{ paddingHorizontal: sizes.padding, backgroundColor: '#f49e2b' }}
                 title={languageData.ADD_STATION_HOUSE_DATA}
@@ -1517,6 +1520,7 @@ function AddStationHouseScreen({ navigation }) {
                 visible={visibleModalImage}
                 transparent={true}
                 onRequestClose={() => { setVisibleModalImage(!visibleModalImage), setImage([]) }}
+                statusBarTranslucent
             >
                 <ImageViewer
                     style={{ height: sizes.height / 2, width: sizes.width }}

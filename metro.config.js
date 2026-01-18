@@ -1,11 +1,13 @@
-/**
- * Metro configuration for React Native
- * https://github.com/facebook/react-native
- *
- * @format
- */
+const {getDefaultConfig, mergeConfig} = require('@react-native/metro-config');
 
-module.exports = {
+ 
+/**
+ * Metro configuration
+ * https://reactnative.dev/docs/metro
+ *
+ * @type {import('@react-native/metro-config').MetroConfig}
+ */
+const config = {
   transformer: {
     getTransformOptions: async () => ({
       transform: {
@@ -16,13 +18,15 @@ module.exports = {
   },
   resolver: {
     sourceExts: [
-      'js', // note this has to be defined first or you get an error
+      'js',     // đặt ở đầu để tránh lỗi
       'json',
       'jsx',
       'mjs',
-      // required because the react-native cli ignores `resolverMainFields`
       'ts',
       'tsx',
+      'cjs',
     ],
   },
 };
+
+module.exports = mergeConfig(getDefaultConfig(__dirname), config);

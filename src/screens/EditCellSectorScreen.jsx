@@ -2178,6 +2178,7 @@ function EditCellSectorScreen({ navigation, route }) {
                 visible={visibleModalImage}
                 transparent={true}
                 onRequestClose={() => { setVisibleModalImage(!visibleModalImage), setImage([]), setIndexImg(0) }}
+                statusBarTranslucent
             >
                 <ImageViewer
                     style={{ height: sizes.height / 2, width: sizes.width }}

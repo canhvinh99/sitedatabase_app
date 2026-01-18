@@ -18,7 +18,6 @@ import { convert, mappingColorStatus, mappingResolveStatus, mappingStatus } from
 import { TYPES } from '../store/types.js';
 import StationHouseMap from '../components/StationHouseMap.jsx';
 import ImageViewer from 'react-native-image-zoom-viewer';
-import FastImage from 'react-native-fast-image';
 import { Toast } from 'react-native-toast-message/lib/src/Toast.js';
 import { getLstStationHouse } from '../store/actions/stationhouse.action.js';
 import Input from '../components/Input.jsx';
@@ -262,14 +261,15 @@ export default function CellSectorDetailScreen({ navigation, route }) {
                             </SafeAreaView>
                         }}
                         renderImage={(props) => {
-                            return <FastImage
+                            return <Image
                                 ref={imageRef}
-                                style={{ flex: 1, width: '100%', height: "100%" }}
-                                source={{
-                                    uri: props.source.uri,
-                                    priority: FastImage.priority.high,
-                                }}
-                                resizeMode={FastImage.resizeMode.contain}
+                                style={{ flex: 1, width: '100%', height: '100%' }}
+                                source={
+                                    props.source?.uri
+                                        ? { uri: props.source.uri }
+                                        : require('../assets/images/pls_wait.png')
+                                }
+                                resizeMode="contain"
                                 defaultSource={require('../assets/images/pls_wait.png')}
                             />
                         }}

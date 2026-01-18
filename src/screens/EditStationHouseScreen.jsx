@@ -32,7 +32,11 @@ import { getCbxLstStationHouse, getLstStationHouse } from '../store/actions/stat
 import { TYPES } from '../store/types.js';
 import { changealias, convert, mappingValueLanguage } from '../utils/helper.js';
 import Geolocation from 'react-native-geolocation-service';
-import Marker from 'react-native-image-marker';
+import ImageMarker, {
+    Position,
+    TextBackgroundType,
+    ImageFormat,
+} from 'react-native-image-marker';
 import moment from 'moment/moment.js';
 import icons from '../constants/icons.js';
 import Image from 'react-native-image-progress';
@@ -327,25 +331,25 @@ function EditStationHouseScreen({ navigation, route }) {
 
                     //         setLatitude(position.coords.latitude.toString());
                     //         setLongitude(position.coords.longitude.toString());
-                    Marker.markText({
-                        src: response.assets[0].uri,
-                        text: moment().format('DD/MM/YY HH:mm:s') + "\n" + latitude + " " + longitude + "\n" + stationHouseCode,
-                        position: 'topRight',
-                        color: '#ffffff', // '#ff0000aa' '#f0aa'
-                        fontName: 'Arial-BoldItalicMT',
-                        fontSize: 100,
-                        // shadowStyle: {
-                        //     dx: 10.5,
-                        //     dy: 20.8,
-                        //     radius: 20.9,
-                        //     color: '#ff00ff' // '#ff00ffad'
-                        // },
-                        // textBackgroundStyle: {
-                        //     type: 'stretchX',
-                        //     paddingX: 10,
-                        //     paddingY: 10,
-                        //     color: '#0f0' // '#0f0a'
-                        // },
+                    ImageMarker.markText({
+                        backgroundImage: {
+                            src: response.assets[0].uri,
+                            scale: 1
+                        },
+                        watermarkTexts: [
+                            {
+                                text: moment().format('DD/MM/YY HH:mm:s') + "\n" + latitude + " " + longitude + "\n" + stationHouseCode,
+                                positionOptions: {
+                                    position: Position.topRight,
+                                },
+                                style: {
+                                    color: '#ffffff',
+                                    fontSize: 70,                 
+                                    fontName: 'Arial-BoldItalicMT',  
+                                    textAlign: 'left',
+                                },
+                            }
+                        ],
                         scale: 1,
                         quality: 100
                     }).then((res) => {
@@ -1688,6 +1692,7 @@ function EditStationHouseScreen({ navigation, route }) {
                 visible={visibleModalImage}
                 transparent={true}
                 onRequestClose={() => { setVisibleModalImage(!visibleModalImage), setImage([]), setIndexImg(0) }}
+                statusBarTranslucent
             >
                 <ImageViewer
                     style={{ height: sizes.height / 2, width: sizes.width }}
